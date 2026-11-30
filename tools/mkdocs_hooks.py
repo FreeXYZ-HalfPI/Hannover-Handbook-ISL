@@ -49,23 +49,42 @@ def _admonition(kind, body, collapsed=False, css=""):
 
 
 def _disclaimer(match):
-    """First alert in the box: collapsed, titled with its warning and date. Others: as usual."""
+    """The disclaimer box moves to the end of the page as a quiet «about this page» block
+    (its first sentence is also offered, folded, under the title: see _page_head).
+    Other alerts in the box (e.g. the medical disclaimer) stay on top as usual."""
     block = match.group(1)
     first = ALERT.search(block)
     if not first:
         return block
-    body = first.group(2)
-    lines = [re.sub(r"^> ?", "", line) for line in body.rstrip("\n").split("\n")]
+    lines = [re.sub(r"^> ?", "", line) for line in first.group(2).rstrip("\n").split("\n")]
     headings = [line[4:].strip() for line in lines if line.startswith("### ")]
-    rest = [line for line in lines if not line.startswith("### ")]
-    # Drop blank lines left where the headings were, but keep paragraph breaks.
-    cleaned = []
-    for line in rest:
-        if line.strip() or (cleaned and cleaned[-1].strip()):
-            cleaned.append(line)
-    title_body = "### " + " · ".join(headings) + "\n" + "\n".join(cleaned)
-    out = _admonition(first.group(1), title_body, collapsed=True, css="isl-disclaimer")
-    return out + ALERT.sub(lambda m: _admonition(m.group(1), m.group(2)), block[first.end():])
+    paras = [line.strip() for line in lines if line.strip() and not line.startswith("### ")]
+    title = re.sub(r"^\W+", "", headings[0]) if headings else ""
+    updated = next((h for h in headings[1:] if DATE.search(h)), "")
+    links = next((p for p in paras if p.startswith("💬")), "")
+    rest = [p for p in paras if p is not links]
+    out = ['<div class="isl-about" id="isl-about" markdown="1">', ""]
+    if title:
+        out += [f"**{title}.** {rest.pop(0) if rest else ''}", "{: .isl-about__lead }", ""]
+    if links:
+        out += [re.sub(r"^💬\s*", "", links), "{: .isl-about__links }", ""]
+    if updated:
+        out += [f"آخرین به‌روزرسانی این صفحه: {_date(DATE.search(updated))}", ""]
+    out += [p + "\n" for p in rest] + ["</div>", ""]
+    _about[0] = "\n".join(out) + "\n"
+    return ALERT.sub(lambda m: _admonition(m.group(1), m.group(2)), block[first.end():])
+
+
+MONTHS = ["ژانویه", "فوریه", "مارس", "آوریل", "مه", "ژوئن", "ژوئیه", "اوت", "سپتامبر", "اکتبر", "نوامبر", "دسامبر"]
+DATE = re.compile(r"(\d{4})-(\d{2})-(\d{2})")
+_about = [""]
+
+
+def _date(m):
+    """2026-10-23 → «۲۳ اکتبر ۲۰۲۶» (ISO dates break apart in right-to-left text)."""
+    y, mo, d = int(m.group(1)), int(m.group(2)), int(m.group(3))
+    fa = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
+    return f'<time datetime="{m.group(0)}">{str(d).translate(fa)} {MONTHS[mo - 1]} {str(y).translate(fa)}</time>'
 
 
 def _outside_link(page, config):
@@ -108,23 +127,38 @@ def _num(n):
 
 META_KEYS = ("**تاریخ آخرین بررسی:**", "**Last reviewed:**")
 LEGEND = re.compile(r" · (\*\*(?:راهنما|Key):\*\*.*)$")
+META_PART = re.compile(r"\*\*([^*]+):\*\*\s*(.*)")
 
 
 def _meta_alert(kind, body):
-    """The 'last reviewed / section / key' tip on every page becomes a quiet one-line header."""
+    """The 'last reviewed / section / key' tip on every page becomes one quiet line under
+    the title; the key to the ⚠️/ℹ️ marks goes to the «about this page» block at the end."""
     if kind != "TIP":
         return None
     lines = [re.sub(r"^> ?", "", line).strip() for line in body.rstrip("\n").split("\n")]
     text = " ".join(line for line in lines if line)
     if not text.startswith(META_KEYS):
         return None
-    text = re.sub(r"(\d{4})-(\d{2})-(\d{2})", "\\1\u2011\\2\u2011\\3", text)  # dates must not break at the hyphens
     legend = LEGEND.search(text)
-    meta = text[: legend.start()] if legend else text
-    out = meta + "\n{: .isl-meta }\n\n"
     if legend:
-        out += legend.group(1) + "\n{: .isl-legend }\n\n"
-    return out
+        text = text[: legend.start()]
+        _about[0] = _about[0].replace("</div>", re.sub(r"^\*\*[^*]+:\*\*", "نشانه‌ها:", legend.group(1)) + "\n\n</div>", 1)
+    parts = []
+    for part in text.split(" · "):
+        m = META_PART.match(part.strip())
+        if not m:
+            parts.append(part.strip())
+            continue
+        key, value = m.group(1), DATE.sub(_date, m.group(2))
+        if key.startswith(("تاریخ آخرین بررسی", "Last reviewed")):
+            parts.append(f"بررسی‌شده: {value}")
+        elif key.startswith(("بخش", "Section")):
+            parts.append(value)
+        elif "منابع" in key or "Accessed" in key:
+            parts.append(f"منابع: {value}")
+        else:
+            parts.append(f"{key}: {value}")
+    return " · ".join(parts) + "\n{: .isl-meta }\n\n"
 
 
 STAGES = [
@@ -224,24 +258,64 @@ def _calm_home(html):
     return html
 
 
-def _page_toc(html, page):
-    """A folded «in this page» list on top (the side column is hidden: one navigation is enough)."""
-    top = page.toc.items[0].children if page.toc.items and page.toc.items[0].level == 1 else page.toc.items
-    if len(top) < 4:
+H2 = re.compile(r'<h2 id="([^"]*)">([۰-۹0-9]+)\.\s*')
+PROCEDURE = re.compile(r'(<h2 id="[^"]*">(?:(?!</h2>).)*مراحل(?:(?!</h2>).)*</h2>\s*)<ol>', re.S)
+SOURCES = re.compile(r'<h2 id="[^"]*">(?:(?!</h2>).)*منابع و پیوندهای رسمی(?:(?!</h2>).)*</h2>', re.S)
+META_P = re.compile(r'<p class="isl-meta">(.*?)</p>\s*', re.S)
+
+
+def _section_end(html, start):
+    nxt = html.find("<h2", start)
+    return len(html) if nxt == -1 else nxt
+
+
+def _page_head(html):
+    """Under the title: one quiet line (reviewed · section · sources) and a folded
+    «this is a guide, not official advice» note with the disclaimer's first sentence."""
+    meta = META_P.search(html)
+    about = re.search(r'<p class="isl-about__lead">(.*?)</p>', html, re.S)
+    if not meta:
         return html
-    links = "".join(f'<li><a href="{t.url}">{t.title}</a></li>' for t in top)
-    box = f'<details class="isl-pagetoc"><summary>در این صفحه</summary><ol>{links}</ol></details>'
-    first = html.find("<h2")
-    return html if first == -1 else html[:first] + box + html[first:]
+    html = html[: meta.start()] + html[meta.end():]
+    note = ""
+    if about:
+        note = ('<details class="isl-caveat"><summary>راهنماست، نه مشاوره رسمی</summary>'
+                f'<p>{about.group(1)} <a href="#isl-about">بیشتر</a></p></details>')
+    head = f'<div class="isl-pagehead"><p class="isl-meta">{meta.group(1)}</p>{note}</div>'
+    h1 = html.find("</h1>")
+    return html if h1 == -1 else html[: h1 + 5] + head + html[h1 + 5:]
+
+
+def _reading(html):
+    """Calmer body: numbered headings, the steps as a timeline, the sources folded."""
+    html = H2.sub(lambda m: f'<h2 id="{m.group(1)}"><span class="isl-n">{m.group(2)}.</span> ', html)
+    html = PROCEDURE.sub(r'\1<ol class="isl-procedure">', html, count=1)
+    src = SOURCES.search(html)
+    if src:
+        end = _section_end(html, src.end())
+        body = html[src.end():end]
+        hr = body.rfind("<hr")
+        tail = ""
+        if hr != -1:
+            body, tail = body[:hr], body[hr:]
+        rows = max(len(re.findall(r"<tr>", body)) - 1, 0)
+        label = f"فهرست {_num(rows)} منبع و نتیجه بررسی پیوندها" if rows else "فهرست منابع"
+        html = (html[: src.end()] + f'<details class="isl-sources"><summary>{label}</summary>{body}</details>'
+                + tail + html[end:])
+    return html
 
 
 def on_page_markdown(markdown, page, config, files, **kwargs):
-    # one navigation is enough: the right-hand «on this page» column is replaced by a folded list
-    hide = list(page.meta.get("hide", []))
-    hide += [h for h in ("toc",) + (("navigation",) if page.file.src_uri == "README.md" else ()) if h not in hide]
-    page.meta["hide"] = hide
+    # Home page: one column. Reading pages: section menu on one side, «on this page» on the other.
+    if page.file.src_uri == "README.md":
+        hide = list(page.meta.get("hide", []))
+        hide += [h for h in ("toc", "navigation") if h not in hide]
+        page.meta["hide"] = hide
+    _about[0] = ""
     markdown = DISCLAIMER.sub(_disclaimer, markdown)
     markdown = ALERT.sub(lambda m: _meta_alert(m.group(1), m.group(2)) or _admonition(m.group(1), m.group(2)), markdown)
+    if _about[0]:
+        markdown = markdown.rstrip("\n") + "\n\n" + _about[0]
     return LINK.sub(_outside_link(page, config), markdown)
 
 
@@ -260,20 +334,25 @@ COMMENTS = """
 
 
 def on_page_content(html, page, config, files, **kwargs):
-    """Put the comment box at the end of the «تجربه دانشجویان» section."""
-    if page.file.src_uri == "README.md":
+    """Home: hero and map. Reading pages: calm header and body. Every page: the comment
+    box at the end of the «تجربه دانشجویان» section."""
+    home = page.file.src_uri == "README.md"
+    if home:
         html = re.sub(r"<h1[^>]*>.*?</h1>", lambda m: _hero(), html, count=1, flags=re.S)
         html = _calm_home(html)
     else:
-        html = _page_toc(html, page)
+        html = _page_head(html)
     heading = EXPERIENCES.search(html)
-    if not heading:
-        return html
-    nxt = html.find("<h2", heading.end())
-    cut = len(html) if nxt == -1 else nxt
-    form = f"{GITHUB}/issues/new?template=experience.md&title=%5Bhandbook/{page.file.src_uri}%5D%20"
-    box = COMMENTS.format(repo=GITHUB.split("github.com/")[1], github=GITHUB, form=form)
-    return html[:cut] + box + html[cut:]
+    if heading:
+        cut = _section_end(html, heading.end())
+        for end in ("<hr", '<div class="isl-about"'):   # inside the section, above the page footer
+            pos = html.find(end, heading.end(), cut)
+            if pos != -1:
+                cut = pos
+        form = f"{GITHUB}/issues/new?template=experience.md&title=%5Bhandbook/{page.file.src_uri}%5D%20"
+        box = COMMENTS.format(repo=GITHUB.split("github.com/")[1], github=GITHUB, form=form)
+        html = html[:cut] + box + html[cut:]
+    return html if home else _reading(html)
 
 
 def on_nav(nav, config, files, **kwargs):
@@ -303,6 +382,19 @@ def on_nav(nav, config, files, **kwargs):
             item.title = title
             _cards[-1][0] = title
     return nav
+
+
+ELLIPSIS = re.compile(r'(<(?:span|div) class="md-ellipsis">\s*)([^<]*?)(\s+(?:[—–]\s+[^<]*?|\([^<)]*\)))(\s*</(?:span|div)>)')
+
+
+def on_post_page(output, page, config, **kwargs):
+    """Side menu and prev/next links: the German or English tail of a long title
+    («— Anmeldung / Bürgeramt», «(Arriving in Hannover)») is marked so CSS can hide it."""
+    def tail(m):
+        if not re.search(r"[A-Za-zÄÖÜäöüß]", m.group(3)):
+            return m.group(0)
+        return f'{m.group(1)}{m.group(2)}<span class="isl-tail">{m.group(3)}</span>{m.group(4)}'
+    return ELLIPSIS.sub(tail, output)
 
 
 DIGITS = str.maketrans("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩", "01234567890123456789")

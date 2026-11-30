@@ -1,15 +1,10 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
 /* Copyleft 🄯 2026 ISL and contributors — styles for the website only (mkdocs.yml) */
 
-/* Tables with many columns scroll inside themselves instead of widening the page. */
-.md-typeset table:not([class]) { font-size: .72rem; }
 .md-typeset__table { max-width: 100%; }
 
 /* Long URLs and German compound words must not push the page wider than a phone. */
 .md-typeset a, .md-typeset td { overflow-wrap: anywhere; }
-
-/* The disclaimer box on top of every page: keep its title readable when collapsed. */
-.md-typeset details.isl-disclaimer > summary { font-weight: 700; }
 
 /* Comment box under «تجربه دانشجویان». */
 .isl-comments { margin-top: 1.5rem; padding: 0.8rem 1rem; border: 1px solid var(--md-default-fg-color--lightest); border-radius: 0.4rem; }
@@ -36,28 +31,13 @@ body[data-md-color-scheme="slate"] {
 .md-header { box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08); }
 
 /* Reading comfort */
-.md-typeset { font-size: 0.82rem; line-height: 1.85; }
-.md-typeset h1 { font-weight: 700; font-size: 1.7em; letter-spacing: 0; color: var(--md-default-fg-color); margin-bottom: 0.9em; }
-.md-typeset h2 { font-weight: 700; margin-top: 2em; padding-bottom: 0.25em; border-bottom: 1px solid var(--md-default-fg-color--lightest); }
-.md-typeset h3 { font-weight: 600; }
+.md-typeset { font-size: 0.9rem; line-height: 1.9; }
 .md-typeset a { text-underline-offset: 0.18em; }
 
-/* Quiet one-line header under each page title (reviewed, section, accessed) */
-.md-typeset p.isl-meta { margin: -0.4em 0 0.2em; font-size: 0.72rem; color: var(--md-default-fg-color--light); line-height: 1.6; }
-.md-typeset p.isl-legend { margin: 0 0 1.2em; padding-bottom: 0.7em; font-size: 0.68rem; color: var(--md-default-fg-color--lighter); border-bottom: 1px dashed var(--md-default-fg-color--lightest); }
 
-/* Disclaimer: visible but not shouting */
-.md-typeset details.isl-disclaimer { border-radius: 0.6rem; margin-bottom: 1rem; font-size: 0.74rem; box-shadow: none; }
-.md-typeset details.isl-disclaimer > summary { font-size: 0.74rem; padding-block: 0.45rem; }
-
-/* Admonitions: rounder, flatter */
-.md-typeset .admonition, .md-typeset details { border-radius: 0.6rem; box-shadow: none; }
-
-/* Tables: header tint, zebra rows, rounded frame */
-.md-typeset table:not([class]) { border-radius: 0.6rem; border: 1px solid var(--md-default-fg-color--lightest); font-size: 0.74rem; box-shadow: none; }
-.md-typeset table:not([class]) th { background: color-mix(in srgb, var(--md-primary-fg-color) 10%, transparent); font-weight: 700; }
-.md-typeset table:not([class]) tbody tr:nth-child(even) { background: color-mix(in srgb, var(--md-default-fg-color) 3%, transparent); }
-.md-typeset table:not([class]) td, .md-typeset table:not([class]) th { padding: 0.55em 0.8em; }
+/* Folded «more» list on the home page */
+.md-typeset details.isl-more { border: 1px solid var(--md-default-fg-color--lightest); border-radius: 0.7rem; padding: 0 1rem; margin: 0.6rem 0 1.2rem; }
+.md-typeset details.isl-more > summary { cursor: pointer; font-weight: 600; min-height: 2.6rem; padding: 0.5rem 0; }
 
 /* Home page hero */
 .md-typeset .isl-hero {
@@ -114,7 +94,6 @@ body[data-md-color-scheme="slate"] {
 /* ===== Calm home page, visible search, phone comfort (2026-11) ============= */
 
 /* Home: one column, no side navigation (hidden in tools/mkdocs_hooks.py). */
-.md-typeset { font-size: 0.9rem; }
 .md-typeset .isl-hero { padding: 2.2rem 1.6rem 1.8rem; }
 .md-typeset .isl-hero__lead { font-size: 1rem; }
 
@@ -178,10 +157,6 @@ body[data-md-color-scheme="slate"] {
 .isl-tree__pages li { padding-inline-start: 1.1rem; }
 .md-typeset .isl-tree__pages a { display: block; padding: 0.35rem 0; min-height: 2.2rem; line-height: 1.6; }
 
-/* Folded helpers */
-.md-typeset details.isl-more, .md-typeset details.isl-pagetoc { border: 1px solid var(--md-default-fg-color--lightest); border-radius: 0.7rem; padding: 0 1rem; margin: 0.6rem 0 1.2rem; }
-.md-typeset details.isl-more > summary, .md-typeset details.isl-pagetoc > summary { cursor: pointer; font-weight: 600; min-height: 2.6rem; padding: 0.5rem 0; }
-.md-typeset details.isl-pagetoc ol { margin-block: 0 0.8rem; }
 
 /* Floating search button (all pages) — thumb-reachable on phones */
 .isl-fab {
@@ -224,7 +199,6 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
   .md-typeset .isl-hero__actions .md-button { margin: 0; }
   .md-typeset .isl-search-btn { padding: 0.85rem 0.9rem; font-size: 0.9rem; }
   .md-typeset .isl-hero__actions .md-button { flex: 1 1 100%; justify-content: center; }
-  .md-typeset table:not([class]) { font-size: 0.8rem; }
   .md-typeset a.isl-chip { flex: 1 1 100%; }
   body { padding-bottom: 4.5rem; }                          /* room under the floating button */
 }
@@ -248,3 +222,92 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
   .isl-tree__pages li { padding-inline-start: 0.8rem; }
   .md-typeset .isl-tree__pages a { font-size: 0.88rem; }
 }
+
+/* ===== Reading pages: calm, easy to scan (2026-11) ========================== */
+/* Layout: section menu on the right, «on this page» on the left, text in the middle.
+   The page header is the title plus one quiet line; the disclaimer is a folded note
+   there and an «about this page» block at the end (tools/mkdocs_hooks.py). */
+
+/* Title and the quiet line under it */
+.md-typeset h1 { font-weight: 800; font-size: 1.75em; line-height: 1.45; letter-spacing: 0; color: var(--md-default-fg-color); margin: 0 0 0.35em; }
+.isl-pagehead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.9rem; margin: 0 0 2rem; padding-bottom: 1.1rem; border-bottom: 1px solid var(--md-default-fg-color--lightest); font-size: 0.74rem; color: var(--md-default-fg-color--light); }
+.md-typeset .isl-pagehead p.isl-meta { margin: 0; line-height: 1.8; }
+.md-typeset .isl-pagehead a { color: inherit; text-decoration: underline; text-decoration-color: var(--md-default-fg-color--lighter); }
+.md-typeset .isl-pagehead a:hover { color: var(--md-accent-fg-color); }
+.md-typeset details.isl-caveat { margin: 0; padding: 0; border: 0; background: none; font-size: inherit; }
+.md-typeset details.isl-caveat > summary { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.1rem 0.6rem; min-height: 0; border-radius: 1rem; background: color-mix(in srgb, var(--md-default-fg-color) 6%, transparent); color: var(--md-default-fg-color--light); font-weight: 500; cursor: pointer; list-style: none; }
+.md-typeset details.isl-caveat > summary::-webkit-details-marker { display: none; }
+.md-typeset details.isl-caveat > summary::before { content: "i"; position: static; display: inline-grid; place-items: center; width: 1.05em; height: 1.05em; border-radius: 50%; border: 1.5px solid currentColor; background: none; mask: none; -webkit-mask: none; font: 700 0.8em/1 serif; transform: none; }
+.md-typeset details.isl-caveat > summary::after { content: none; display: none; }
+.md-typeset details.isl-caveat > summary:hover, .md-typeset details.isl-caveat > summary:focus-visible { color: var(--md-default-fg-color); }
+.md-typeset details.isl-caveat[open] { flex-basis: 100%; }
+.md-typeset details.isl-caveat > p { margin: 0.6rem 0 0; padding: 0.7rem 0.9rem; border-radius: 0.5rem; background: color-mix(in srgb, var(--md-default-fg-color) 4%, transparent); color: var(--md-default-fg-color--light); line-height: 1.9; }
+
+/* Headings: no rules, the number in a quiet colour */
+.md-typeset h2 { font-weight: 700; font-size: 1.3em; margin: 2.4em 0 0.7em; padding: 0; border: 0; }
+.md-typeset h3 { font-weight: 700; font-size: 1.05em; }
+.md-typeset h2 .isl-n { color: var(--md-default-fg-color--lighter); font-weight: 600; margin-inline-end: 0.15em; }
+.md-typeset .headerlink { opacity: 0; }
+.md-typeset :is(h2, h3):hover .headerlink, .md-typeset .headerlink:focus { opacity: 1; }
+
+/* Steps («مراحل انجام کار») as a numbered line */
+.md-typeset ol.isl-procedure { list-style: none; counter-reset: isl-step; margin: 1rem 0 0; padding: 0; }
+.md-typeset ol.isl-procedure > li { position: relative; counter-increment: isl-step; margin: 0; padding: 0 2.6rem 1.15rem 0; }
+.md-typeset ol.isl-procedure > li::before { content: counter(isl-step, persian); position: absolute; inset-inline-start: 0; top: 0.15rem; display: grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: color-mix(in srgb, var(--md-primary-fg-color) 12%, var(--md-default-bg-color)); color: var(--md-primary-fg-color); font-size: 0.8rem; font-weight: 700; }
+.md-typeset ol.isl-procedure > li:not(:last-child)::after { content: ""; position: absolute; inset-inline-start: 0.83rem; top: 2.1rem; bottom: 0.25rem; border-inline-start: 2px solid var(--md-default-fg-color--lightest); }
+[dir="rtl"] .md-typeset ol.isl-procedure > li { padding: 0 2.6rem 1.15rem 0; }
+[dir="ltr"] .md-typeset ol.isl-procedure > li { padding: 0 0 1.15rem 2.6rem; }
+[data-md-color-scheme="slate"] .md-typeset ol.isl-procedure > li::before { color: #9ec3f0; background: color-mix(in srgb, #4a78b3 30%, var(--md-default-bg-color)); }
+
+/* Tables: light rules instead of boxes and stripes */
+.md-typeset table:not([class]) { font-size: 0.8rem; line-height: 1.75; border: 0; border-radius: 0; box-shadow: none; background: none; }
+.md-typeset table:not([class]) th { background: none; font-weight: 700; font-size: 0.74rem; color: var(--md-default-fg-color--light); border-bottom: 2px solid var(--md-default-fg-color--lightest); }
+.md-typeset table:not([class]) td, .md-typeset table:not([class]) th { padding: 0.6em 0.75em; vertical-align: top; }
+.md-typeset table:not([class]) td { border-top: 1px solid var(--md-default-fg-color--lightest); }
+.md-typeset table:not([class]) tbody tr:hover { background: color-mix(in srgb, var(--md-default-fg-color) 3%, transparent); box-shadow: none; }
+.md-typeset table:not([class]) td:first-child { font-weight: 600; }
+
+/* Notes and warnings: a coloured line at the side, no heavy boxes */
+.md-typeset .admonition, .md-typeset details:not(.isl-caveat) { border: 0; border-inline-start: 3px solid; border-radius: 0.4rem; box-shadow: none; font-size: 0.82rem; background: color-mix(in srgb, var(--md-default-fg-color) 3%, transparent); }
+.md-typeset .admonition > .admonition-title, .md-typeset details:not(.isl-caveat) > summary { background: none; font-weight: 700; }
+.md-typeset .admonition.note { border-color: #4a78b3; }
+.md-typeset .admonition.tip { border-color: #2e8b6a; }
+.md-typeset .admonition.info { border-color: #2f7d8c; }
+.md-typeset .admonition.warning { border-color: #d08a1e; }
+.md-typeset .admonition.danger { border-color: #c2453d; }
+
+/* Sources: folded, opened when wanted */
+.md-typeset details.isl-sources { border-color: var(--md-default-fg-color--lighter); background: none; font-size: inherit; }
+.md-typeset details.isl-sources > summary { font-weight: 600; color: var(--md-default-fg-color--light); }
+.md-typeset details.isl-sources > summary::before { background-color: currentColor; }
+.md-typeset details.isl-sources table:not([class]) td:first-child { font-weight: 400; color: var(--md-default-fg-color--light); }
+@media print { .md-typeset details.isl-sources > *:not(summary) { display: block !important; } }
+
+/* End of the page: signature, then «about this page» */
+.md-typeset hr { margin: 2.5rem 0 1.5rem; border-bottom-color: var(--md-default-fg-color--lightest); }
+.md-typeset hr + blockquote { border: 0; padding: 0; margin: 0 0 1rem; color: var(--md-default-fg-color--light); font-size: 0.72rem; line-height: 1.7; }
+.md-typeset hr + blockquote p { margin: 0; }
+.md-typeset .isl-about { margin: 1.5rem 0 0; padding: 1rem 1.2rem; border-radius: 0.6rem; background: color-mix(in srgb, var(--md-default-fg-color) 4%, transparent); font-size: 0.74rem; line-height: 1.85; color: var(--md-default-fg-color--light); scroll-margin-top: 4rem; }
+.md-typeset .isl-about p { margin: 0 0 0.5em; }
+.md-typeset .isl-about p:last-child { margin: 0; }
+.md-typeset .isl-about strong { color: var(--md-default-fg-color); }
+.md-typeset .isl-about__links { font-weight: 600; }
+.md-typeset .isl-about:target { outline: 2px solid var(--md-accent-fg-color); outline-offset: 2px; }
+.isl-comments { border-radius: 0.6rem; }
+
+/* Side menu (right) and «on this page» (left): one line per item, roomy */
+@media (min-width: 76.25em) {
+  .md-nav--primary > .md-nav__title { display: none; }
+  .md-sidebar--primary .md-nav__link, .md-sidebar--secondary .md-nav__link { margin-top: 0.15em; padding-block: 0.3em; line-height: 1.55; }
+  .md-sidebar--primary .md-nav { font-size: 0.68rem; }
+  .md-sidebar--secondary .md-nav { font-size: 0.66rem; }
+  .md-sidebar--secondary .md-nav__title { font-size: 0.66rem; color: var(--md-default-fg-color--light); font-weight: 700; padding-top: 0; }
+  .md-sidebar--primary .md-nav__item--active > .md-nav__link { font-weight: 700; }
+  .md-sidebar--primary .md-nav__link--active { color: var(--md-primary-fg-color); }
+}
+.md-sidebar .isl-tail, .md-footer .isl-tail { display: none; }
+[data-md-color-scheme="slate"] .md-sidebar--primary .md-nav__link--active { color: var(--md-accent-fg-color); }
+.md-typeset ol.isl-procedure > li > p { margin: 0 0 0.4em; }
+.md-typeset details.isl-more > summary { padding-inline-start: 1.8rem; }
+.md-typeset details.isl-more > summary::before { inset-inline-start: 0; }
+.md-typeset details.isl-sources td:nth-last-child(2) { white-space: nowrap; }
