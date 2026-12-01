@@ -629,6 +629,10 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
 
 /* Less empty space between the last section (the folded sources) and the footer */
 .md-content__inner { padding-bottom: 0.4rem; }
+/* Less empty space between the header and the page title (all screens) */
+.md-main__inner { margin-top: 0.5rem; }
+.md-content__inner { padding-top: 0.4rem; }
+.md-content__inner::before { height: 0; }
 .md-typeset details.isl-srcfold > summary > h2 { margin-bottom: 0.4em; }
 .md-footer { margin-top: 1rem; }
 
