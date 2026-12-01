@@ -420,7 +420,7 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
 [data-md-color-scheme="slate"] .md-typeset .isl-mark--info { color: #6cc3d1; }
 [data-md-color-scheme="slate"] .md-typeset .isl-mark--warn { color: #f0b54a; }
 [data-md-color-scheme="slate"] .md-typeset .isl-mark--people { color: #b8a2f0; }
-.isl-tip { position: fixed; z-index: 10; max-width: 18rem; padding: 0.3rem 0.65rem; border-radius: 0.45rem; background: #1f2937; color: #fff; font-size: 0.66rem; line-height: 1.6; pointer-events: none; opacity: 0; transition: opacity 0.12s ease; direction: rtl; font-family: inherit; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2); }
+.isl-tip { position: fixed; z-index: 10; max-width: 20rem; padding: 0.45rem 0.75rem; border-radius: 0.45rem; background: #1f2937; color: #fff; font-size: 0.66rem; line-height: 1.8; pointer-events: none; opacity: 0; transition: opacity 0.12s ease; direction: rtl; font-family: inherit; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2); }
 .isl-tip.is-on { opacity: 1; }
 [data-md-color-scheme="slate"] .isl-tip { background: #e5e7eb; color: #111827; }
 .md-typeset .isl-key { flex: none; width: 1.4rem; text-align: center; }
