@@ -207,8 +207,10 @@ def _meta_alert(kind, body):
     if legend:
         text = text[: legend.start()]
         key = re.sub(r"^\*\*[^*]+:\*\*\s*", "", legend.group(1))
-        marks = "".join(f'<li><span class="isl-mark">{m.group(1)}</span>{m.group(2).strip()}</li>'
-                        for m in re.finditer(r"(\S+)\s*=\s*([^؛]+)", key))
+        marks = (f'<li><span class="isl-key">{_mark("warn", WARN_DEFAULT)}</span>نیازمند تأیید یا تکمیل</li>'
+                 f'<li><span class="isl-key">{_mark(*INFO_DEFAULT)}</span>توضیح تکمیلی</li>'
+                 f'<li><span class="isl-key">{_mark("people", EXPERIENCE)}</span>تجربه دانشجویان</li>'
+                 '<li class="isl-tile__hint">موس را روی هر آیکون نگه دارید تا توضیحش را ببینید.</li>')
         _about[0] = _about[0].replace("<!--isl-legend-->", f'<div class="isl-tile"><p class="isl-tile__k">{_svg("info")}نشانه‌ها</p><ul class="isl-tile__marks">{marks}</ul></div>', 1)
     parts = []
     for part in text.split(" · "):
@@ -583,6 +585,71 @@ def _nav_look(nav):
 ELLIPSIS = re.compile(r'(<(?:span|div) class="md-ellipsis">\s*)([^<]*?)(\s+(?:[—–]\s+[^<]*?|\([^<)]*\)))(\s*</(?:span|div)>)')
 
 
+# ℹ️ and ⚠️ in the text become small icons with a tooltip (assets/marks.js) saying what
+# they mean; a label right after the icon («تجربه دانشجویان», «توضیح عمومی ISL») moves
+# into the tooltip instead of standing in the text.
+MARK_ICON = {
+    "info": '<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>',
+    "warn": '<path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
+    "people": '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+}
+ISL_VIEW = "این توضیح را انجمن (ISL) بر پایه منابع همین صفحه نوشته است و متن رسمی نیست. ملاک نهایی همیشه نهاد مسئول است."
+EXPERIENCE = "این مورد از تجربه دانشجویان است: غیررسمی است و برای همه یکسان نیست. قاعده عمومی یا مشاوره رسمی به شمار نمی‌آید."
+# A label right after the icon: it moves into the tooltip and leaves the text.
+MARK_LABELS = {"تجربه دانشجویان": ("people", EXPERIENCE), "تجربه عمومی": ("people", EXPERIENCE),
+               "تجربه تکراری گروه": ("people", EXPERIENCE),
+               "توضیح عمومی ISL": ("info", ISL_VIEW), "پیشنهاد ISL": ("info", "این پیشنهاد انجمن (ISL) است، نه الزام رسمی. می‌توانید راه دیگری هم انتخاب کنید.")}
+LABEL_AFTER = re.compile(r"\s*(?:<strong>)?(" + "|".join(MARK_LABELS) + r")\s*([.:؛—–-])?\s*(?:</strong>)?\s?")
+# Otherwise the tooltip says what kind of note follows, from its words.
+INFO_KINDS = [
+    (r"تجربه|تجربی", ("people", EXPERIENCE)),
+    (r"\bISL\b", ("info", ISL_VIEW)),
+    (r"هر ترم|هر سال|ترم بعد|سال بعد|دوره بعد|۲۰۲[۰-۹]|20[23]\d|عوض می‌شود|تغییر می‌کند|هنوز", ("info", "این اطلاعات زمان‌دار است و ممکن است برای ترم یا سال بعد تغییر کند. پیش از اقدام، تاریخ‌ها و مبالغ را در منبع رسمی دوباره بررسی کنید.")),
+    (r"بپرسید|بررسی کنید|مشورت|بخوانید", ("info", "این مورد برای هر نفر ممکن است فرق کند. پیش از اقدام، از نهاد مسئول بپرسید یا منبع رسمی را بررسی کنید.")),
+    (r"متفاوت|فرق|برخی|ممکن است|معمولاً|بسته به|اغلب", ("info", "این مورد بسته به شرایط شما (نوع اقامت، رشته، قرارداد یا نهاد) فرق می‌کند. آن را با وضعیت خودتان تطبیق دهید.")),
+]
+WARN_KINDS = [
+    (r"منبع غیررسمی|غیررسمی", "این اطلاعات از منبع غیررسمی آمده و هنوز با منبع رسمی تأیید نشده است. پیش از اقدام آن را بررسی کنید."),
+    (r"به‌زودی", "این بخش هنوز آماده نیست و به‌زودی تکمیل می‌شود."),
+    (r"خطای سرور|پاسخ نداد|باز نشد", "این پیوند در روز بررسی باز نشد. ممکن است موقتاً در دسترس نباشد؛ بعداً دوباره امتحان کنید."),
+]
+WARN_DEFAULT = "این مورد هنوز با منبع رسمی تأیید یا تکمیل نشده است. پیش از اقدام، از نهاد مسئول بپرسید."
+INFO_DEFAULT = ("info", "توضیح تکمیلی انجمن (ISL) برای روشن‌تر شدن موضوع است و متن رسمی نیست.")
+
+
+def _mark(kind, tip):
+    return (f'<span class="isl-mark isl-mark--{kind}" role="img" tabindex="0" aria-label="{tip}" data-tip="{tip}">'
+            f'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" '
+            f'stroke-linecap="round" stroke-linejoin="round">{MARK_ICON[kind]}</svg></span>')
+
+
+def _marks(html):
+    """Each ℹ️ / ⚠️ in the text (not in tag attributes) → an icon whose tooltip explains it,
+    chosen from the words that follow it (or, for an icon that closes a sentence, before it)."""
+    out, last = [], 0
+    for m in re.finditer("ℹ️|⚠️", html):
+        if m.start() < last or html.rfind("<", 0, m.start()) > html.rfind(">", 0, m.start()):
+            continue
+        end = m.end()
+        label = LABEL_AFTER.match(html, end)
+        block_end = min([i for i in (html.find(t, end) for t in ("</li>", "</p>", "</td>", "<li", "<ul", "<ol")) if i != -1] or [len(html)])
+        after = _plain(html[end:min(block_end, end + 600)])[:90]
+        if m.group(0) == "⚠️":
+            tip = next((t for k, t in WARN_KINDS if re.search(k, after[:40])), WARN_DEFAULT)
+            icon = _mark("warn", tip)
+        elif label:
+            icon, end = _mark(*MARK_LABELS[label.group(1)]), label.end()
+        else:
+            nothing_after = not after or after[0] in "←|"
+            start = max(html.rfind(t, 0, m.start()) for t in ("<li>", "<p>", "<td", "</li>", "</ul>", "</ol>"))
+            context = _plain(html[max(start, m.start() - 600):m.start()])[-120:] if nothing_after else after
+            kind = ("info", ISL_VIEW) if nothing_after else next((v for k, v in INFO_KINDS if re.search(k, context)), INFO_DEFAULT)
+            icon = _mark(*kind)
+        out.append(html[last:m.start()] + icon)
+        last = end
+    return "".join(out) + html[last:]
+
+
 EXTERNAL_A = re.compile(r'<a\s(?=[^>]*\bhref="https?://)(?![^>]*\btarget=)([^>]*)>')
 
 
@@ -611,7 +678,7 @@ def on_post_page(output, page, config, **kwargs):
     if page.file.src_uri != "README.md":
         start, end = output.find("<article"), output.find("</article>")
         if start != -1 and end > start:
-            output = output[:start] + _citations(output[start:end]) + output[end:]
+            output = output[:start] + _marks(_citations(output[start:end])) + output[end:]
     output = _new_tab(output, config["site_url"] or "")
     start, end = output.find('md-nav--primary'), output.find('md-sidebar--secondary')
     if start != -1 and end > start:
