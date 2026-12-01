@@ -564,7 +564,11 @@ def _citations(html):
     cut = head.start() if head else len(body)
     text, tail = body[:cut], body[cut:]
     text = CITE_GROUP.sub(lambda m: _cite_links(m.group(1), found), text)
-    text = CELL_LINKS.sub(lambda m: m.group(1) + _cite_links(m.group(2), found) + m.group(3), text)
+    # A cell that only holds links becomes source numbers — except in directory tables
+    # (a «وب‌سایت» or map column), where the links are the content itself.
+    text = re.sub(r"<table>.*?</table>", lambda t: t.group(0) if re.search(r"<th[^>]*>[^<]*(?:وب‌سایت|نقشه)", t.group(0))
+                  else CELL_LINKS.sub(lambda m: m.group(1) + _cite_links(m.group(2), found) + m.group(3), t.group(0)),
+                  text, flags=re.S)
     # a PDF link left in running text still says it is a download
     text = re.sub(r'(<a href="https?://[^"]+\.pdf"[^>]*>)(.*?)(</a>)',
                   lambda m: m.group(0) if "isl-cite" in m.group(1) else m.group(1) + m.group(2) + '<span class="isl-pdf">PDF</span>' + m.group(3),
