@@ -390,20 +390,12 @@ def on_nav(nav, config, files, **kwargs):
 
 NAV_SECTION = re.compile(r'<span class="md-ellipsis">\s*بخش\s*([۰-۹0-9]+)\s*[—–-]\s*')
 NAV_PAGE = re.compile(r'<span class="md-ellipsis">\s*([۰-۹0-9]+)\.\s*')
-NAV_HOME = re.compile(r'<span class="md-ellipsis">\s*(صفحه اصلی)')
 
 
 def _nav_look(nav):
-    """Side menu: an icon for each section (its title without «بخش N —», which becomes a
-    small label) and a number badge for each page."""
-    def section(m):
-        n = m.group(1).translate(DIGITS)
-        icon = ICONS.get(n.zfill(2), "📄")
-        return (f'<span class="md-ellipsis isl-nav-sec"><span class="isl-nav-ico" aria-hidden="true">{icon}</span>'
-                f'<small class="isl-nav-part">بخش {m.group(1)}</small> ')
-    nav = NAV_SECTION.sub(section, nav)
-    nav = NAV_PAGE.sub(lambda m: f'<span class="md-ellipsis isl-nav-page"><span class="isl-nav-num">{m.group(1)}</span> ', nav)
-    return NAV_HOME.sub(r'<span class="md-ellipsis isl-nav-sec"><span class="isl-nav-ico" aria-hidden="true">📖</span>\1', nav)
+    """Side menu: «بخش N — title» and «N. title» become a quiet number and the title."""
+    nav = NAV_SECTION.sub(lambda m: f'<span class="md-ellipsis isl-nav-sec"><span class="isl-nav-num">{m.group(1)}</span> ', nav)
+    return NAV_PAGE.sub(lambda m: f'<span class="md-ellipsis isl-nav-page"><span class="isl-nav-num">{m.group(1)}</span> ', nav)
 
 
 ELLIPSIS = re.compile(r'(<(?:span|div) class="md-ellipsis">\s*)([^<]*?)(\s+(?:[—–]\s+[^<]*?|\([^<)]*\)))(\s*</(?:span|div)>)')
