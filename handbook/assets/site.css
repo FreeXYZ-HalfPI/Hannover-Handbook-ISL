@@ -304,9 +304,23 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
 .md-typeset .isl-about__links { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1rem !important; }
 .md-typeset .isl-about__links a { display: inline-flex; align-items: center; min-height: 2rem; padding: 0.15rem 0.85rem; border: 1px solid var(--md-default-fg-color--lighter); border-radius: 2rem; color: var(--md-default-fg-color); font-weight: 600; text-decoration: none; background: var(--md-default-bg-color); }
 .md-typeset .isl-about__links a:hover, .md-typeset .isl-about__links a:focus-visible { border-color: var(--md-accent-fg-color); color: var(--md-accent-fg-color); }
-/* the facts: label column + value, aligned */
-.md-typeset .isl-about__row { padding-inline-start: 6.5rem; text-indent: -6.5rem; margin-bottom: 0.15rem !important; }
-.md-typeset .isl-about__k { display: inline-block; width: 6.5rem; text-indent: 0; color: var(--md-default-fg-color); font-weight: 600; }
+/* the facts: four small tiles (tools/mkdocs_hooks.py, _about_tiles) */
+.md-typeset .isl-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.6rem; margin-top: 0.2rem; }
+.md-typeset .isl-tile { padding: 0.75rem 0.9rem; border-radius: 0.7rem; background: var(--md-default-bg-color); border: 1px solid var(--md-default-fg-color--lightest); line-height: 1.75; }
+.md-typeset .isl-tile p, .md-typeset .isl-tile li { margin: 0; font-size: 0.7rem; }
+.md-typeset .isl-tile__k { display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.4rem !important; font-size: 0.68rem; font-weight: 700; color: var(--md-default-fg-color--light); }
+.md-typeset .isl-tile__k .isl-ico { color: var(--md-primary-fg-color); }
+.md-typeset .isl-tile p.isl-tile__v { font-size: 0.95rem; font-weight: 700; color: var(--md-default-fg-color); }
+.md-typeset .isl-tile p.isl-tile__note { margin-top: 0.35rem !important; font-size: 0.66rem; color: var(--md-default-fg-color--lighter); }
+.md-typeset .isl-tile ul { list-style: none; margin: 0; padding: 0; }
+.md-typeset .isl-tile li { margin: 0 0 0.25rem; padding: 0; }
+.md-typeset .isl-tile__links a { font-size: 0.72rem; display: inline-flex; align-items: center; gap: 0.45rem; font-weight: 600; text-decoration: none; }
+.md-typeset .isl-tile__links a:hover { text-decoration: underline; }
+.md-typeset .isl-tile__marks li { display: flex; align-items: center; gap: 0.5rem; }
+.md-typeset .isl-mark { flex: none; width: 1.2rem; text-align: center; }
+.isl-ico { flex: none; width: 1em; height: 1em; }
+@media (min-width: 60em) { .md-typeset .isl-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+[data-md-color-scheme="slate"] .md-typeset .isl-tile__k .isl-ico { color: #9ec3f0; }
 .md-typeset .isl-about:target { outline: 2px solid var(--md-accent-fg-color); outline-offset: 2px; }
 .isl-comments { border-radius: 0.6rem; }
 

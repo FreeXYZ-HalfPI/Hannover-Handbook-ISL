@@ -71,22 +71,60 @@ def _disclaimer(match):
         found = re.findall(r"\[([^\]]+)\]\(([^)]+)\)", links)
         out += [" ".join(f"[{re.sub(r'^[^\w]+', '', t).strip()}]({u})" for t, u in found),
                 "{: .isl-about__links }", ""]
-    rows = []
-    if updated:
-        rows.append(("به‌روزرسانی", _date(DATE.search(updated))))
-    for para in rest:
-        head = re.match(r"([^:\[\]()]{2,30}):\s*(.*)", para)
-        if para.startswith("کپی‌لفت"):
-            rows.append(("مجوز", para))
-        elif head:
-            rows.append(({"از تغییرات بعدی باخبر شوید": "باخبر شوید"}.get(head.group(1).strip(), head.group(1).strip()), head.group(2)))
-        else:
-            rows.append(("", para))
-    for key, value in rows:
-        out += [f'<span class="isl-about__k">{key}</span> {value}', "{: .isl-about__row }", ""]
+    out += [_about_tiles(updated, rest), ""]
     out += ["</div>", ""]
     _about[0] = "\n".join(out) + "\n"
     return ALERT.sub(lambda m: _admonition(m.group(1), m.group(2)), block[first.end():])
+
+
+ICON = {   # small line icons (Feather, MIT) for the «about this page» tiles
+    "clock": '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+    "list": '<line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>',
+    "eye": '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>',
+    "send": '<line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>',
+    "unlock": '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/>',
+    "bell": '<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',
+    "info": '<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>',
+}
+MD_LINK = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
+
+
+def _svg(name):
+    return (f'<svg class="isl-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" '
+            f'stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{ICON[name]}</svg>')
+
+
+def _gh(url):
+    """A link of the disclaimer box, made absolute: ../../CHANGELOG.md → GitHub."""
+    return url if re.match(r"^[a-z]+:", url) else f"{GITHUB}/blob/main/{url.rsplit('/', 1)[-1]}"
+
+
+def _about_tiles(updated, paras):
+    """The facts at the end of the page as four small tiles: last update, how to follow
+    changes, the licence, and (added by _meta_alert) the key to the marks."""
+    def tile(icon, title, body):
+        return (f'<div class="isl-tile"><p class="isl-tile__k">{_svg(icon)}{title}</p>{body}</div>')
+    tiles = []
+    if updated:
+        tiles.append(tile("clock", "آخرین به‌روزرسانی", f'<p class="isl-tile__v">{_date(DATE.search(updated))}</p>'))
+    for para in paras:
+        links = MD_LINK.findall(para)
+        if para.startswith("کپی‌لفت"):
+            lic = links[0] if links else ("GNU GPL", "../../LICENSE")
+            tiles.append(tile("unlock", "مجوز آزاد",
+                              '<p>آزاد برای استفاده، پخش و تغییر</p>'
+                              f'<p><a href="{_gh(lic[1])}">{lic[0]}</a></p>'
+                              '<p class="isl-tile__note">کپی‌لفت 🄯 ISL و مشارکت‌کنندگان</p>'))
+        elif "باخبر" in para:
+            items = []
+            for text, url in links:
+                icon = "send" if "t.me" in url else "list"
+                items.append(f'<li><a href="{_gh(url)}">{_svg(icon)}{re.sub(r"\s*\(CHANGELOG\)", "", text)}</a></li>')
+            if "Watch" in para:
+                items.insert(1, f'<li><a href="{GITHUB}">{_svg("eye")}پیگیری در GitHub</a></li>')
+            items.sort(key=lambda li: "t.me" not in li)   # the Telegram channel first
+            tiles.append(tile("bell", "باخبر شوید", f'<ul class="isl-tile__links">{"".join(items)}</ul>'))
+    return f'<div class="isl-tiles" data-search-exclude>{"".join(tiles)}<!--isl-legend--></div>'
 
 
 MONTHS = ["ژانویه", "فوریه", "مارس", "آوریل", "مه", "ژوئن", "ژوئیه", "اوت", "سپتامبر", "اکتبر", "نوامبر", "دسامبر"]
@@ -157,7 +195,9 @@ def _meta_alert(kind, body):
     if legend:
         text = text[: legend.start()]
         key = re.sub(r"^\*\*[^*]+:\*\*\s*", "", legend.group(1))
-        _about[0] = _about[0].replace("</div>", f'<span class="isl-about__k">نشانه‌ها</span> {key}\n{{: .isl-about__row }}\n\n</div>', 1)
+        marks = "".join(f'<li><span class="isl-mark">{m.group(1)}</span>{m.group(2).strip()}</li>'
+                        for m in re.finditer(r"(\S+)\s*=\s*([^؛]+)", key))
+        _about[0] = _about[0].replace("<!--isl-legend-->", f'<div class="isl-tile"><p class="isl-tile__k">{_svg("info")}نشانه‌ها</p><ul class="isl-tile__marks">{marks}</ul></div>', 1)
     parts = []
     for part in text.split(" · "):
         m = META_PART.match(part.strip())
