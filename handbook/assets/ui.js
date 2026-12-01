@@ -172,6 +172,8 @@
       map.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(person.address);
       map.target = "_blank";
       map.rel = "noopener";
+      map.target = "_blank";
+      map.rel = "noopener";
       map.tabIndex = -1;
       map.setAttribute("aria-label", "نشانی " + person.fa + " روی نقشه");
       map.innerHTML = ICON_PIN;
