@@ -122,6 +122,7 @@ def _about_tiles(updated, paras):
                 items.append(f'<li><a href="{_gh(url)}">{_svg(icon)}{re.sub(r"\s*\(CHANGELOG\)", "", text)}</a></li>')
             if "Watch" in para:
                 items.insert(1, f'<li><a href="{GITHUB}">{_svg("eye")}پیگیری در GitHub</a></li>')
+            items.sort(key=lambda li: "t.me" not in li)   # the Telegram channel first
             tiles.append(tile("bell", "باخبر شوید", f'<ul class="isl-tile__links">{"".join(items)}</ul>'))
     return f'<div class="isl-tiles" data-search-exclude>{"".join(tiles)}<!--isl-legend--></div>'
 
