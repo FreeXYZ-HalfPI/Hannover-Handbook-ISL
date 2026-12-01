@@ -409,3 +409,19 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
 /* the sources list at the end: the number column quiet */
 .md-typeset table:not([class]) tr[id^="src-"] td:first-child { width: 1%; font-weight: 400; color: var(--md-default-fg-color--lighter); }
 .md-typeset table:not([class]):has(td:last-child > sup.isl-cites:only-child) th:last-child { width: 1%; white-space: nowrap; text-align: end; }
+
+/* ℹ / ⚠ / people icons in the text, with a tooltip (tools/mkdocs_hooks.py _marks, assets/marks.js) */
+.md-typeset .isl-mark { display: inline-grid; place-items: center; width: 1.15em; height: 1.15em; margin-inline: 0.15em; vertical-align: -0.18em; border-radius: 50%; cursor: help; }
+.md-typeset .isl-mark svg { width: 100%; height: 100%; }
+.md-typeset .isl-mark:focus-visible { outline: 2px solid var(--md-accent-fg-color); outline-offset: 2px; }
+.md-typeset .isl-mark--info { color: #2f7d8c; }
+.md-typeset .isl-mark--warn { color: #c77d0a; }
+.md-typeset .isl-mark--people { color: #7a5cc4; }
+[data-md-color-scheme="slate"] .md-typeset .isl-mark--info { color: #6cc3d1; }
+[data-md-color-scheme="slate"] .md-typeset .isl-mark--warn { color: #f0b54a; }
+[data-md-color-scheme="slate"] .md-typeset .isl-mark--people { color: #b8a2f0; }
+.isl-tip { position: fixed; z-index: 10; max-width: 18rem; padding: 0.3rem 0.65rem; border-radius: 0.45rem; background: #1f2937; color: #fff; font-size: 0.66rem; line-height: 1.6; pointer-events: none; opacity: 0; transition: opacity 0.12s ease; direction: rtl; font-family: inherit; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2); }
+.isl-tip.is-on { opacity: 1; }
+[data-md-color-scheme="slate"] .isl-tip { background: #e5e7eb; color: #111827; }
+.md-typeset .isl-key { flex: none; width: 1.4rem; text-align: center; }
+@media print { .isl-tip { display: none; } }

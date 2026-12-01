@@ -207,7 +207,7 @@ def _meta_alert(kind, body):
     if legend:
         text = text[: legend.start()]
         key = re.sub(r"^\*\*[^*]+:\*\*\s*", "", legend.group(1))
-        marks = "".join(f'<li><span class="isl-mark">{m.group(1)}</span>{m.group(2).strip()}</li>'
+        marks = "".join(f'<li><span class="isl-key">{m.group(1)}</span>{m.group(2).strip()}</li>'
                         for m in re.finditer(r"(\S+)\s*=\s*([^؛]+)", key))
         _about[0] = _about[0].replace("<!--isl-legend-->", f'<div class="isl-tile"><p class="isl-tile__k">{_svg("info")}نشانه‌ها</p><ul class="isl-tile__marks">{marks}</ul></div>', 1)
     parts = []
@@ -583,6 +583,38 @@ def _nav_look(nav):
 ELLIPSIS = re.compile(r'(<(?:span|div) class="md-ellipsis">\s*)([^<]*?)(\s+(?:[—–]\s+[^<]*?|\([^<)]*\)))(\s*</(?:span|div)>)')
 
 
+# ℹ️ and ⚠️ in the text become small icons with a tooltip (assets/marks.js) saying what
+# they mean; a label right after the icon («تجربه دانشجویان», «توضیح عمومی ISL») moves
+# into the tooltip instead of standing in the text.
+MARK_ICON = {
+    "info": '<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>',
+    "warn": '<path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
+    "people": '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+}
+MARK_LABELS = {"تجربه دانشجویان": ("people", "تجربه دانشجویان — غیررسمی، نه قاعده عمومی"),
+               "توضیح عمومی ISL": ("info", "توضیح عمومی ISL"),
+               "پیشنهاد ISL": ("info", "پیشنهاد ISL")}
+MARK = re.compile(r"(ℹ️|⚠️)(?:\s*(" + "|".join(MARK_LABELS) + r")\s*([.:—–-])?(?=\s|$)\s?)?")
+MARK_STRONG = re.compile(r"(ℹ️|⚠️)\s*<strong>(" + "|".join(MARK_LABELS) + r")\s*[.:—–-]?\s*</strong>\s?")
+
+
+def _mark(kind, tip):
+    return (f'<span class="isl-mark isl-mark--{kind}" role="img" tabindex="0" aria-label="{tip}" data-tip="{tip}">'
+            f'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" '
+            f'stroke-linecap="round" stroke-linejoin="round">{MARK_ICON[kind]}</svg></span>')
+
+
+def _marks(html):
+    def fix(m):
+        if m.group(2):
+            kind, tip = MARK_LABELS[m.group(2)]
+            return _mark(kind, tip) + ("" if m.group(3) in (None, ".", ":", "—", "–", "-") else m.group(3))
+        return _mark("info", "نکته") if m.group(1) == "ℹ️" else _mark("warn", "نیازمند تأیید یا تکمیل")
+    html = MARK_STRONG.sub(lambda m: _mark(*MARK_LABELS[m.group(2)]), html)
+    # only in text, never inside a tag's attributes
+    return re.sub(r">[^<]*", lambda t: MARK.sub(fix, t.group(0)), html)
+
+
 EXTERNAL_A = re.compile(r'<a\s(?=[^>]*\bhref="https?://)(?![^>]*\btarget=)([^>]*)>')
 
 
@@ -611,7 +643,7 @@ def on_post_page(output, page, config, **kwargs):
     if page.file.src_uri != "README.md":
         start, end = output.find("<article"), output.find("</article>")
         if start != -1 and end > start:
-            output = output[:start] + _citations(output[start:end]) + output[end:]
+            output = output[:start] + _marks(_citations(output[start:end])) + output[end:]
     output = _new_tab(output, config["site_url"] or "")
     start, end = output.find('md-nav--primary'), output.find('md-sidebar--secondary')
     if start != -1 and end > start:
