@@ -462,3 +462,9 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
 [data-md-color-scheme="slate"] .md-typeset a.isl-more { background: rgba(158, 195, 240, 0.14); color: #9ec3f0; }
 [data-md-color-scheme="slate"] .md-typeset a.isl-more:hover { background: #4a78b3; color: #fff; }
 @media print { .md-typeset a.isl-more::after { content: " (" attr(data-tip) ")"; font-weight: 400; } }
+
+/* Desktop: everything one step smaller (body 15px instead of 16px) by scaling the root size
+   Material sets (125% / 137.5% / 150%); text, menus, spacing keep their proportions. */
+@media (min-width: 60em) { html { font-size: 117.5%; } }
+@media (min-width: 100em) { html { font-size: 129%; } }
+@media (min-width: 125em) { html { font-size: 141%; } }
