@@ -322,6 +322,7 @@ def _page_head(html):
     tools = ""
     if actions:   # «this is an open handbook — you can help»: right under the title
         html = html[: actions.start()] + html[actions.end():]
+        html = re.sub(r'<div class="isl-about" id="isl-about">\s*</div>', "", html)   # nothing left in it
         tools = (f'<p class="isl-open"><span class="isl-open__k">{_svg("edit")}کتابچه آزاد؛ شما هم می‌توانید:</span> '
                  f'{actions.group(1)}</p>')
     head = f'<div class="isl-pagehead"><p class="isl-meta">{meta.group(1)}</p>{tools}{note}</div>'
