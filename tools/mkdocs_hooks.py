@@ -104,44 +104,7 @@ def _gh(url):
     return url if re.match(r"^[a-z]+:", url) else f"{GITHUB}/blob/main/{url.rsplit('/', 1)[-1]}"
 
 
-def _about_tiles(updated, paras):
-    """The facts at the end of the page as four small tiles: last update, how to follow
-    changes, the licence, and (added by _meta_alert) the key to the marks."""
-    def tile(icon, title, body):
-        return (f'<div class="isl-tile"><p class="isl-tile__k">{_svg(icon)}{title}</p>{body}</div>')
-    tiles = []
-    if updated:
-        tiles.append(tile("clock", "آخرین به‌روزرسانی", f'<p class="isl-tile__v">{_date(DATE.search(updated))}</p>'))
-    for para in paras:
-        links = MD_LINK.findall(para)
-        if para.startswith("کپی‌لفت"):
-            lic = links[0] if links else ("GNU GPL", "../../LICENSE")
-            tiles.append(tile("unlock", "مجوز آزاد",
-                              '<p>آزاد برای استفاده، پخش و تغییر</p>'
-                              f'<p><a href="{_gh(lic[1])}">{lic[0]}</a></p>'
-                              '<p class="isl-tile__note">کپی‌لفت 🄯 ISL و مشارکت‌کنندگان</p>'))
-        elif "باخبر" in para:
-            items = []
-            for text, url in links:
-                icon = "send" if "t.me" in url else "list"
-                items.append(f'<li><a href="{_gh(url)}">{_svg(icon)}{re.sub(r"\s*\(CHANGELOG\)", "", text)}</a></li>')
-            if "Watch" in para:
-                items.insert(1, f'<li><a href="{GITHUB}">{_svg("eye")}پیگیری در GitHub</a></li>')
-            items.sort(key=lambda li: "t.me" not in li)   # the Telegram channel first
-            tiles.append(tile("bell", "باخبر شوید", f'<ul class="isl-tile__links">{"".join(items)}</ul>'))
-    return f'<div class="isl-tiles" data-search-exclude>{"".join(tiles)}<!--isl-legend--></div>'
-
-
 SIGNATURE = re.compile(r"\n-{3,}\s*\n+> تهیه و تنظیم: \*\*(.+?)\*\*\s*\n(?:>\s*\n)?> \*(.+?)\*\s*\n(?:>\s*\n)?> \*(.+?)\*\s*(?=\n|$)")
-
-
-def _signature(m):
-    """«تهیه و تنظیم: ISL» with its German and English names → one quiet signature line:
-    a monogram, the Persian name, and the German name (the English one on hover)."""
-    fa, de, en = (x.strip() for x in m.groups())
-    return (f'<div class="isl-sign" data-search-exclude><span class="isl-sign__mark" aria-hidden="true">ISL</span>'
-            f'<p><span class="isl-sign__by">تهیه و تنظیم</span><strong>{fa}</strong>'
-            f'<span class="isl-sign__de" lang="de" dir="ltr" title="{htmllib.escape(en)}">{re.sub(r"\s*\(ISL\)$", "", de)}</span></p></div>')
 
 
 MONTHS = ["ژانویه", "فوریه", "مارس", "آوریل", "مه", "ژوئن", "ژوئیه", "اوت", "سپتامبر", "اکتبر", "نوامبر", "دسامبر"]
@@ -211,12 +174,6 @@ def _meta_alert(kind, body):
     legend = LEGEND.search(text)
     if legend:
         text = text[: legend.start()]
-        key = re.sub(r"^\*\*[^*]+:\*\*\s*", "", legend.group(1))
-        marks = (f'<li><span class="isl-key">{_mark("warn", WARN_DEFAULT)}</span>نیازمند تأیید یا تکمیل</li>'
-                 f'<li><span class="isl-key">{_mark(*INFO_DEFAULT)}</span>توضیح تکمیلی</li>'
-                 f'<li><span class="isl-key">{_mark("people", EXPERIENCE)}</span>تجربه دانشجویان</li>'
-                 '<li class="isl-tile__hint">هر نشانه آخر جمله‌ای می‌آید که به آن مربوط است.</li>')
-        _about[0] = _about[0].replace("<!--isl-legend-->", f'<div class="isl-tile"><p class="isl-tile__k">{_svg("info")}نشانه‌ها</p><ul class="isl-tile__marks">{marks}</ul></div>', 1)
     parts = []
     for part in text.split(" · "):
         m = META_PART.match(part.strip())
@@ -401,10 +358,9 @@ def on_page_markdown(markdown, page, config, files, **kwargs):
     markdown = DISCLAIMER.sub(_disclaimer, markdown)
     markdown = ALERT.sub(lambda m: _meta_alert(m.group(1), m.group(2)) or _admonition(m.group(1), m.group(2)), markdown)
     sign = SIGNATURE.search(markdown)
-    if sign and _about[0]:   # the «تهیه و تنظیم» line closes the «about this page» box
+    if sign:   # the «تهیه و تنظیم» line is in the site footer (overrides/partials/copyright.html)
         markdown = markdown[: sign.start()] + markdown[sign.end():]
-        _about[0] = _about[0][: _about[0].rfind("</div>")] + _signature(sign) + "\n\n</div>\n"
-    if _about[0]:
+    if re.sub(r"<[^>]+>|\s", "", _about[0]):
         markdown = markdown.rstrip("\n") + "\n\n" + _about[0]
     return LINK.sub(_outside_link(page, config), markdown)
 
@@ -745,6 +701,9 @@ def _new_tab(output, site_url):
     return EXTERNAL_A.sub(fix, output)
 
 
+_BUILD = str(int(__import__("time").time()))
+
+
 def on_post_page(output, page, config, **kwargs):
     """Side menu and prev/next links: the German or English tail of a long title
     («— Anmeldung / Bürgeramt», «(Arriving in Hannover)») is marked so CSS can hide it."""
@@ -760,6 +719,9 @@ def on_post_page(output, page, config, **kwargs):
             body = XREF.sub(_xref, body)
             output = output[:start] + body + output[end:]
     output = _new_tab(output, config["site_url"] or "")
+    # a new build gets new URLs for our own styles and scripts, so no browser mixes a fresh
+    # page with yesterday's cached CSS (or the other way round)
+    output = re.sub(r'((?:href|src)="[^"]*assets/[\w-]+\.(?:css|js))"', r'\1?v=' + _BUILD + '"', output)
     start, end = output.find('md-nav--primary'), output.find('md-sidebar--secondary')
     if start != -1 and end > start:
         output = output[:start] + _nav_look(output[start:end]) + output[end:]

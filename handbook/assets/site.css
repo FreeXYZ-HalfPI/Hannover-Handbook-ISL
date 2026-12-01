@@ -457,3 +457,19 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
 .md-typeset .isl-pagehead p.isl-open a { color: var(--md-typeset-a-color); text-decoration: none; }
 .md-typeset .isl-pagehead p.isl-open a:hover { text-decoration: underline; }
 [data-md-color-scheme="slate"] .md-typeset .isl-open__k .isl-ico { color: #9ec3f0; }
+
+/* ===== Site footer: who made it and the licence on one side, where to follow on the other ===== */
+.md-footer-meta__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding: 1.2rem 0.8rem; }
+.md-footer-meta .isl-foot { margin: 0; padding: 0; font-size: 0.62rem; color: var(--md-footer-fg-color--light); }
+.isl-foot__sign { display: flex; align-items: center; gap: 0.65rem; }
+.isl-foot__sign p { display: flex; flex-direction: column; margin: 0; line-height: 1.55; }
+.isl-foot__mark { flex: none; display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: rgba(255, 255, 255, 0.14); color: #fff; font: 700 0.55rem/1 Roboto, sans-serif; letter-spacing: 0.05em; }
+.isl-foot__by { font-size: 0.56rem; color: var(--md-footer-fg-color--lighter); }
+.isl-foot__sign strong { font-size: 0.7rem; color: var(--md-footer-fg-color); }
+.isl-foot__de { font-size: 0.56rem; color: var(--md-footer-fg-color--lighter); text-align: right; }
+.md-footer-meta .isl-foot__licence { margin: 0.6rem 0 0; padding-inline-start: 2.85rem; font-size: 0.56rem; color: var(--md-footer-fg-color--lighter); }
+.md-footer-meta .isl-foot__social { display: flex; align-items: center; gap: 0.4rem; margin: 0; padding: 0; }
+.md-footer-meta .isl-foot__social .isl-foot__by { margin-inline-end: 0.3rem; }
+.md-footer-meta .md-social__link.isl-foot__link { display: inline-flex; align-items: center; gap: 0.35rem; width: auto; height: auto; padding: 0.3rem 0.7rem; border-radius: 2rem; background: rgba(255, 255, 255, 0.08); color: var(--md-footer-fg-color); font-size: 0.6rem; }
+.md-footer-meta .md-social__link.isl-foot__link svg { width: 0.85rem; height: 0.85rem; max-height: none; fill: currentColor; }
+.md-footer-meta .md-social__link.isl-foot__link:hover { background: rgba(255, 255, 255, 0.18); color: #fff; }
