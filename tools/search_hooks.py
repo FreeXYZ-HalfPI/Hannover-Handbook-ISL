@@ -30,7 +30,7 @@ PAGE_NOISE = [
     re.compile(r"⚠?این کتابچه فقط راهنما و حاصل تجربه دانشجویان است — نه قانون و نه مشاوره رسمی(?!\.)"),  # red note under the title
     re.compile(r"فهرست \S+ منبع و نتیجه بررسی پیوندها|فهرست منابع(?= )"),  # folded sources
     re.compile(r"<p>این کتابچه فقط راهنما و حاصل تجربه دانشجویان است.*?</p>", re.S),  # disclaimer, top and end
-    re.compile(r"<p>آخرین به‌روزرسانی این صفحه:.*?</p>", re.S),                       # «about this page»
+    re.compile(r"<p>(?:آخرین به‌روزرسانی این صفحه:|به‌روزرسانی )[^<]*</p>", re.S),    # «about this page»
     re.compile(r"<p>نشانه‌ها:.*?</p>", re.S),
 ]
 COMMON = 8       # a paragraph or list found on this many pages or more is boilerplate
