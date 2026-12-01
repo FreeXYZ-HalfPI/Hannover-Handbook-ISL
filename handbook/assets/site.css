@@ -429,16 +429,19 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
 
 /* The sentence an icon is about: softly tinted together with its icon, so it is clear
    whether the icon belongs to the sentence before or after it (tools/mkdocs_hooks.py _marks). */
-.md-typeset .isl-note { --isl-note: 47, 125, 140; text-decoration: underline dotted rgba(var(--isl-note), 0.35); text-decoration-thickness: 1px; text-underline-offset: 0.5em; text-decoration-skip-ink: none; border-radius: 0.25em; transition: background 0.12s ease; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.md-typeset .isl-note { --isl-note: 47, 125, 140; border-radius: 0.25em; transition: background 0.15s ease, box-shadow 0.15s ease; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .md-typeset .isl-note--warn { --isl-note: 199, 125, 10; }
 .md-typeset .isl-note--people { --isl-note: 122, 92, 196; }
-.md-typeset .isl-note:hover, .md-typeset .isl-note:focus-within { background: rgba(var(--isl-note), 0.07); text-decoration-color: rgba(var(--isl-note), 0.8); }
+/* nothing shows at rest; pointing at (or tabbing to) the icon lights up its sentence */
+.md-typeset .isl-note:has(> .isl-mark:hover), .md-typeset .isl-note:has(> .isl-mark:focus-visible) { background: rgba(var(--isl-note), 0.12); box-shadow: 0 0 0 0.15em rgba(var(--isl-note), 0.12); }
 .md-typeset .isl-note > .isl-mark:first-child { margin-inline-start: 0; }
 .md-typeset .isl-note > .isl-mark:last-child { margin-inline-end: 0; }
 [data-md-color-scheme="slate"] .md-typeset .isl-note--info { --isl-note: 108, 195, 209; }
 [data-md-color-scheme="slate"] .md-typeset .isl-note--warn { --isl-note: 240, 181, 74; }
 [data-md-color-scheme="slate"] .md-typeset .isl-note--people { --isl-note: 184, 162, 240; }
-@media print { .md-typeset .isl-note { background: none; text-decoration: none; } }
+.md-typeset .isl-mark { opacity: 0.75; transition: opacity 0.15s ease; }
+.md-typeset .isl-mark:hover, .md-typeset .isl-mark:focus-visible { opacity: 1; }
+@media print { .md-typeset .isl-note { background: none; box-shadow: none; } }
 
 /* Pages without side columns (the home page): keep the comfortable width, not the full screen */
 @media (min-width: 76.25em) {
