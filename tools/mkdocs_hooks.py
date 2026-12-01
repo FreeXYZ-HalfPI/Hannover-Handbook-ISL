@@ -337,13 +337,14 @@ def _section_end(html, start):
 
 
 def _page_head(html):
-    """Under the title: one quiet line (reviewed · section · sources) and a folded
-    «this is a guide, not official advice» note with the disclaimer's first sentence."""
+    """Under the title: one quiet line (reviewed · section · sources) and the red folded
+    «this is a guide, not official advice» note. The disclaimer is then shown only there,
+    not again in the «about this page» box at the end."""
     meta = META_P.search(html)
-    about = re.search(r'<p class="isl-about__lead">(.*?)</p>', html, re.S)
     if not meta:
         return html
     html = html[: meta.start()] + html[meta.end():]
+    about = re.search(r'<p class="isl-about__lead">(.*?)</p>', html, re.S)
     note = ""
     if about:
         lead = about.group(1)
@@ -351,7 +352,8 @@ def _page_head(html):
         title = first.group(1) if first else "این کتابچه فقط راهنماست — نه قانون و نه مشاوره رسمی"
         rest = lead[first.end():] if first else lead
         note = ('<details class="isl-warn"><summary><span class="isl-warn__icon" aria-hidden="true">⚠</span>'
-                f'<span>{title}</span></summary><p>{rest} <a href="#isl-about">بیشتر</a></p></details>')
+                f'<span>{title}</span></summary><p>{rest}</p></details>')
+        html = html[: about.start()] + html[about.end():]
     head = f'<div class="isl-pagehead"><p class="isl-meta">{meta.group(1)}</p>{note}</div>'
     h1 = html.find("</h1>")
     return html if h1 == -1 else html[: h1 + 5] + head + html[h1 + 5:]
