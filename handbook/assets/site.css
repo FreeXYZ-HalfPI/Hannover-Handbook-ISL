@@ -284,9 +284,9 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
 .md-typeset .isl-pagehead + details > summary > h2 { margin-top: 0; }
 /* Phones: a smaller reading size and calmer headings ("body" outranks the heading rules below) */
 @media (max-width: 44.9375em) {
-  .md-typeset { font-size: 0.85rem; line-height: 1.85; }
-  body .md-typeset h1 { font-size: 1.3em; line-height: 1.5; }
-  body .md-typeset h2 { font-size: 1.15em; }
+  .md-typeset { font-size: 0.775rem; line-height: 1.85; }
+  body .md-typeset h1 { font-size: 1.25em; line-height: 1.5; }
+  body .md-typeset h2 { font-size: 1.1em; }
   body .md-typeset h3 { font-size: 1em; }
 }
 .md-typeset .isl-pagehead a { color: inherit; text-decoration: underline; text-decoration-color: var(--md-default-fg-color--lighter); }
