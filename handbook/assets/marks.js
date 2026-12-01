@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
 /* Copyleft 🄯 2026 ISL and contributors — the small ℹ / ⚠ / people icons in the text
    (tools/mkdocs_hooks.py, _marks): on hover or keyboard focus a tooltip says what the icon
-   means («نکته», «نیازمند تأیید یا تکمیل», «تجربه دانشجویان»). The tooltip lives on <body>,
+   means; hovering the tinted sentence the icon belongs to shows it too. The tooltip lives on <body>,
    so a table that scrolls sideways does not cut it off. */
 (function () {
   "use strict";
@@ -27,7 +27,9 @@
 
   function init() {
     document.addEventListener("mouseover", function (e) {
-      var m = e.target.closest && e.target.closest(".isl-mark");
+      // hovering the icon or the tinted sentence it belongs to
+      var m = e.target.closest && (e.target.closest(".isl-mark") ||
+        (e.target.closest(".isl-note") && e.target.closest(".isl-note").querySelector(".isl-mark")));
       if (m) show(m); else hide();
     });
     document.addEventListener("focusin", function (e) { if (e.target.classList && e.target.classList.contains("isl-mark")) show(e.target); });

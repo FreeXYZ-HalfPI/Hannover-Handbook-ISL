@@ -623,31 +623,94 @@ def _mark(kind, tip):
             f'stroke-linecap="round" stroke-linejoin="round">{MARK_ICON[kind]}</svg></span>')
 
 
+BLOCK_END = ("</li>", "</p>", "</td>", "</th>", "<li", "<ul", "<ol", "<p>", "<p ")
+BLOCK_START = ("<li>", "<li ", "<p>", "<p ", "<td>", "<td ", "<th", "</ul>", "</ol>")
+STOP = re.compile(r"(?<![A-Za-z])[.؟!](?=\s|<|$)|(?<=[A-Za-z]{2})[.](?=\s+[\u0600-\u06FF]|<|$)")
+VOID = {"br", "img", "hr", "input", "wbr"}
+
+
+def _balanced(fragment):
+    stack = []
+    for tag in re.finditer(r"<(/?)([a-zA-Z][\w-]*)[^>]*?(/?)>", fragment):
+        name = tag.group(2).lower()
+        if tag.group(3) or name in VOID:
+            continue
+        if tag.group(1):
+            if not stack or stack.pop() != name:
+                return False
+        else:
+            stack.append(name)
+    return not stack
+
+
+def _stops(html, start, end):
+    """Sentence ends (., ؟, !) in the text between start and end, not inside tags."""
+    out = []
+    for m in STOP.finditer(html, start, end):
+        if html.rfind("<", 0, m.start()) > html.rfind(">", 0, m.start()):
+            continue
+        out.append(m.start())
+    return out
+
+
 def _marks(html):
     """Each ℹ️ / ⚠️ in the text (not in tag attributes) → an icon whose tooltip explains it,
-    chosen from the words that follow it (or, for an icon that closes a sentence, before it)."""
-    out, last = [], 0
+    chosen from the words that follow it (or, for an icon that closes a sentence, before it).
+    The sentence the icon belongs to is wrapped with it in a softly tinted span, so it is
+    clear which sentence it is about: the one after a leading icon, the one before a
+    trailing one."""
+    icons, ranges = [], []
     for m in re.finditer("ℹ️|⚠️", html):
-        if m.start() < last or html.rfind("<", 0, m.start()) > html.rfind(">", 0, m.start()):
+        if html.rfind("<", 0, m.start()) > html.rfind(">", 0, m.start()):
             continue
         end = m.end()
         label = LABEL_AFTER.match(html, end)
-        block_end = min([i for i in (html.find(t, end) for t in ("</li>", "</p>", "</td>", "<li", "<ul", "<ol")) if i != -1] or [len(html)])
+        block_end = min([i for i in (html.find(t, end) for t in BLOCK_END) if i != -1] or [len(html)])
+        block_start = max([html.rfind(t, 0, m.start()) for t in BLOCK_START] + [0])
+        block_start = html.find(">", block_start) + 1 if block_start else 0
         after = _plain(html[end:min(block_end, end + 600)])[:90]
+        nothing_after = not after or after[0] in "←|—"
         if m.group(0) == "⚠️":
-            tip = next((t for k, t in WARN_KINDS if re.search(k, after[:40])), WARN_DEFAULT)
-            icon = _mark("warn", tip)
+            kind, tip = "warn", next((t for k, t in WARN_KINDS if re.search(k, after[:40])), WARN_DEFAULT)
         elif label:
-            icon, end = _mark(*MARK_LABELS[label.group(1)]), label.end()
+            (kind, tip), end = MARK_LABELS[label.group(1)], label.end()
+            after = _plain(html[end:min(block_end, end + 600)])[:90]
+            nothing_after = not after or after[0] in "←|—"
         else:
-            nothing_after = not after or after[0] in "←|"
-            start = max(html.rfind(t, 0, m.start()) for t in ("<li>", "<p>", "<td", "</li>", "</ul>", "</ol>"))
-            context = _plain(html[max(start, m.start() - 600):m.start()])[-120:] if nothing_after else after
-            kind = ("info", ISL_VIEW) if nothing_after else next((v for k, v in INFO_KINDS if re.search(k, context)), INFO_DEFAULT)
-            icon = _mark(*kind)
-        out.append(html[last:m.start()] + icon)
-        last = end
-    return "".join(out) + html[last:]
+            context = _plain(html[max(block_start, m.start() - 600):m.start()])[-120:] if nothing_after else after
+            kind, tip = ("info", ISL_VIEW) if nothing_after else next((v for k, v in INFO_KINDS if re.search(k, context)), INFO_DEFAULT)
+        icons.append((m.start(), end, kind, tip))
+        if nothing_after:   # the icon closes the sentence before it
+            stops = [i for i in _stops(html, block_start, m.start()) if _plain(html[i + 1:m.start()])]
+            r = (stops[-1] + 1 if stops else block_start, end)
+        else:               # the icon opens the sentence after it
+            stops = _stops(html, end, block_end)
+            r = (m.start(), stops[0] + 1 if stops else block_end)
+        while r[0] < r[1] and html[r[0]].isspace():
+            r = (r[0] + 1, r[1])
+        ranges.append((r, kind, tip))
+    # wrap whole, non-overlapping, well-formed sentences; then put the icons in
+    edits, last_end = [], -1
+    for (start, end), kind, tip in ranges:
+        if start < last_end or not _balanced(html[start:end]):
+            continue
+        edits.append((start, f'<span class="isl-note isl-note--{kind}">'))
+        edits.append((end, "</span>"))
+        last_end = end
+    for start, end, kind, tip in icons:
+        edits.append((start, ("icon", end, _mark(kind, tip))))
+    edits.sort(key=lambda e: (e[0], 0 if isinstance(e[1], str) and e[1] == "</span>" else 1))
+    out, pos = [], 0
+    for at, what in edits:
+        out.append(html[pos:at])
+        if isinstance(what, tuple):
+            out.append(what[2])
+            pos = what[1]
+        else:
+            out.append(what)
+            pos = at
+    out.append(html[pos:])
+    return "".join(out)
 
 
 EXTERNAL_A = re.compile(r'<a\s(?=[^>]*\bhref="https?://)(?![^>]*\btarget=)([^>]*)>')
