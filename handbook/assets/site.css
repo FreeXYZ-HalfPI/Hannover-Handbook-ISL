@@ -451,11 +451,11 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
 .md-typeset .isl-about__lead > strong:first-child { color: var(--md-default-fg-color); }
 
 /* Under the title: «an open handbook — you can help» with the page's actions */
-.md-typeset .isl-pagehead p.isl-open { flex-basis: 100%; margin: 0; line-height: 1.9; color: var(--md-default-fg-color--lighter); }
+.md-typeset .isl-pagehead p.isl-open { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; margin: 0.15rem 0 0; line-height: 1; }
 .md-typeset .isl-open__k { display: inline-flex; align-items: center; gap: 0.3rem; margin-inline-end: 0.2rem; color: var(--md-default-fg-color--light); font-weight: 600; }
 .md-typeset .isl-open__k .isl-ico { color: var(--md-primary-fg-color); }
-.md-typeset .isl-pagehead p.isl-open a { color: var(--md-typeset-a-color); text-decoration: none; }
-.md-typeset .isl-pagehead p.isl-open a:hover { text-decoration: underline; }
+.md-typeset .isl-pagehead p.isl-open a { display: inline-flex; align-items: center; padding: 0.25rem 0.6rem; border: 1px solid var(--md-default-fg-color--lightest); border-radius: 1rem; color: var(--md-default-fg-color--light); font-size: 0.6rem; line-height: 1.3; text-decoration: none; transition: border-color 0.12s ease, color 0.12s ease; }
+.md-typeset .isl-pagehead p.isl-open a:hover, .md-typeset .isl-pagehead p.isl-open a:focus-visible { border-color: var(--md-accent-fg-color); color: var(--md-accent-fg-color); }
 [data-md-color-scheme="slate"] .md-typeset .isl-open__k .isl-ico { color: #9ec3f0; }
 
 /* ===== Site footer: who made it and the licence on one side, where to follow on the other ===== */

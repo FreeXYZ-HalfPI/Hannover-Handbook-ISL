@@ -324,7 +324,7 @@ def _page_head(html):
         html = html[: actions.start()] + html[actions.end():]
         html = re.sub(r'<div class="isl-about" id="isl-about">\s*</div>', "", html)   # nothing left in it
         tools = (f'<p class="isl-open"><span class="isl-open__k">{_svg("edit")}کتابچه آزاد؛ شما هم می‌توانید:</span> '
-                 f'{actions.group(1)}</p>')
+                 f'{re.sub(r"\s*·\s*", "", actions.group(1))}</p>')
     head = f'<div class="isl-pagehead"><p class="isl-meta">{meta.group(1)}</p>{tools}{note}</div>'
     h1 = html.find("</h1>")
     return html if h1 == -1 else html[: h1 + 5] + head + html[h1 + 5:]
