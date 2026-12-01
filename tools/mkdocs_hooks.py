@@ -431,7 +431,45 @@ def on_page_content(html, page, config, files, **kwargs):
             section = section[:empty.start()] + section[empty.end():]
             box = box.replace("این صفحه را با هم کامل‌تر کنیم", "هنوز کسی تجربه‌ای ننوشته؛ اولین نفر شما باشید")
         html = html[:heading.end()] + section + box + html[cut:]
-    return html if home else _reading(html)
+    return _contact_cards(html if home else _reading(html))
+
+
+CONTACT_LABELS = ("نام رسمی", "نشانی", "راه تماس")
+
+
+def _tap_links(text):
+    """Plain e-mail addresses and phone numbers (outside links) become mailto:/tel: links."""
+    chunks = re.split(r"(<a\b.*?</a>|<[^>]+>)", text, flags=re.S)
+    for i, c in enumerate(chunks):
+        if i % 2:
+            continue
+        c = re.sub(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+", lambda m: f'<a href="mailto:{m.group(0)}">{m.group(0)}</a>', c)
+        c = re.sub(r"\+\d[\d \-/]{6,}\d",
+                   lambda m: f'<a href="tel:{re.sub(r"[^+0-9]", "", m.group(0))}" dir="ltr">{m.group(0)}</a>', c)
+        chunks[i] = c
+    return "".join(chunks)
+
+
+def _contact_cards(html):
+    """«نهاد مسئول» lists (name, address, phone, source …) are facts, not prose: each item
+    becomes a small label over its value, and «a · b» values get one line per part.
+    Only lists whose every item starts with «**label:**» and that hold a contact label."""
+    def one_list(m):
+        items = re.findall(r"<li>(.*?)</li>", m.group(1), flags=re.S)
+        pairs = [re.match(r"\s*<strong>([^<]+?):</strong>\s*(.*)", it, flags=re.S) for it in items]
+        if len(items) < 2 or not all(pairs) or not any(p.group(1).strip() in CONTACT_LABELS for p in pairs):
+            return m.group(0)
+        rows = []
+        for p in pairs:
+            value = p.group(2).strip()
+            value = _tap_links(value)
+            parts = [x.strip() for x in value.split(" · ")]
+            if len(parts) > 1 and all(x.count("<a ") == x.count("</a>") for x in parts):
+                value = "".join(f'<span class="isl-kv__part">{x}</span>' for x in parts)
+            rows.append(f'<li><span class="isl-kv__k">{p.group(1).strip()}</span>'
+                        f'<span class="isl-kv__v">{value}</span></li>')
+        return '<ul class="isl-kv">\n' + "\n".join(rows) + "\n</ul>"
+    return re.sub(r"<ul>\s*((?:<li>.*?</li>\s*)+)</ul>", one_list, html, flags=re.S)
 
 
 def on_nav(nav, config, files, **kwargs):
