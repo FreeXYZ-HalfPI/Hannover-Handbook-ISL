@@ -393,9 +393,8 @@ NAV_PAGE = re.compile(r'<span class="md-ellipsis">\s*([۰-۹0-9]+)\.\s*')
 
 
 def _nav_look(nav):
-    """Side menu: each section title without «بخش N —» (that becomes a small label above
-    it) and each page number in its own span, so CSS can keep both quiet."""
-    nav = NAV_SECTION.sub(lambda m: f'<span class="md-ellipsis isl-nav-sec"><small class="isl-nav-part">بخش {m.group(1)}</small>', nav)
+    """Side menu: «بخش N — title» and «N. title» become a quiet number and the title."""
+    nav = NAV_SECTION.sub(lambda m: f'<span class="md-ellipsis isl-nav-sec"><span class="isl-nav-num">{m.group(1)}</span> ', nav)
     return NAV_PAGE.sub(lambda m: f'<span class="md-ellipsis isl-nav-page"><span class="isl-nav-num">{m.group(1)}</span> ', nav)
 
 

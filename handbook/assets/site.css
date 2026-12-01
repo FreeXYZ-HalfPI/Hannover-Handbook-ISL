@@ -300,12 +300,9 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
 .md-typeset .isl-about:target { outline: 2px solid var(--md-accent-fg-color); outline-offset: 2px; }
 .isl-comments { border-radius: 0.6rem; }
 
-/* Side menu (right): minimal — section titles with a small «بخش N» label, page numbers
-   in a quiet colour, the current page as a soft pill. Markup: tools/mkdocs_hooks.py (_nav_look). */
+/* Side menu (right): minimal — sections and pages with a quiet number before the title, the current page as a soft pill. Markup: tools/mkdocs_hooks.py (_nav_look). */
 .md-sidebar .isl-tail, .md-footer .isl-tail { display: none; }
-.isl-nav-sec { white-space: normal; line-height: 1.5; }
-.isl-nav-part { display: block; font-size: 0.6rem; font-weight: 400; color: var(--md-default-fg-color--lighter); line-height: 1.4; }
-.isl-nav-page { display: grid !important; grid-template-columns: 1.3rem 1fr; align-items: baseline; white-space: normal; line-height: 1.6; }
+.isl-nav-sec, .isl-nav-page { display: grid !important; grid-template-columns: 1.3rem 1fr; align-items: baseline; white-space: normal; line-height: 1.6; }
 .isl-nav-num { color: var(--md-default-fg-color--lighter); font-size: 0.62rem; font-weight: 600; }
 @media (min-width: 76.25em) {
   .md-sidebar--primary { width: 14rem; }
