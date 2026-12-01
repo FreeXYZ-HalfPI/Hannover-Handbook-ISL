@@ -14,6 +14,7 @@ The files stay written for GitHub; only the built site changes:
   (utterances, assets/comments.js): each comment is stored as a GitHub issue
   comment in this repository, so feedback stays there and reaches the team.
 """
+import html as htmllib
 import json
 import posixpath
 import re
@@ -388,6 +389,97 @@ def on_nav(nav, config, files, **kwargs):
     return nav
 
 
+# --- Sources as numbered notes, like Wikipedia ---------------------------------------
+# «(<a>LUH – …</a>؛ <a>…</a>)» in the text and a table cell that only holds links become
+# small numbers [۳] that jump to row ۳ of «منابع و پیوندهای رسمی» at the end of the page.
+# A PDF gets a «PDF» mark; a source that did not open on the check day (❌/⚠️ in the
+# «نتیجه بررسی» column) a warning mark. Done after the search index has read the page.
+SRC_HEAD = re.compile(r'<h2 id="[^"]*">(?:(?!</h2>).)*منابع و پیوندهای رسمی(?:(?!</h2>).)*</h2>', re.S)
+A_TAG = re.compile(r'<a href="(https?://[^"]+)"[^>]*>(.*?)</a>', re.S)
+SEP = r'\s*[؛،;,]\s*'
+CITE_GROUP = re.compile(r'\s*\(\s*((?:<a href="https?://[^"]+"[^>]*>(?:(?!</a>).)*</a>)(?:' + SEP + r'<a href="https?://[^"]+"[^>]*>(?:(?!</a>).)*</a>)*)\s*\)', re.S)
+CELL_LINKS = re.compile(r'(<td[^>]*>)\s*((?:<a href="https?://[^"]+"[^>]*>(?:(?!</a>).)*</a>)(?:' + SEP + r'<a href="https?://[^"]+"[^>]*>(?:(?!</a>).)*</a>)*)\s*(</td>)', re.S)
+FA_DIGITS = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
+
+
+def _key(url):
+    return htmllib.unescape(url).split("#")[0].rstrip("/")
+
+
+def _plain(fragment):
+    return re.sub(r"\s+", " ", htmllib.unescape(re.sub(r"<[^>]+>", "", fragment))).strip()
+
+
+def _sources(html):
+    """Rows of the sources table: url → (number, name, publisher, problem?). Rows get an id."""
+    head = SRC_HEAD.search(html)
+    if not head:
+        return html, {}
+    start = html.find("<table", head.end())
+    nxt = html.find("<h2", head.end())
+    if start == -1 or (nxt != -1 and start > nxt):
+        return html, {}
+    end = html.find("</table>", start)
+    table, found = html[start:end], {}
+
+    def row(m):
+        cells = re.findall(r"<td[^>]*>(.*?)</td>", m.group(1), re.S)
+        link = A_TAG.search(cells[1]) if len(cells) > 1 else None
+        if not link:
+            return m.group(0)
+        num = _plain(cells[0]).translate(DIGITS)
+        if not num.isdigit():
+            return m.group(0)
+        status = _plain(cells[-1])
+        found.setdefault(_key(link.group(1)), (int(num), _plain(link.group(2)), _plain(cells[2]) if len(cells) > 2 else "",
+                                              "❌" in status or "⚠" in status))
+        return f'<tr id="src-{num}">{m.group(1)}</tr>'
+
+    table = re.sub(r"<tr>(.*?)</tr>", row, table, flags=re.S)
+    return html[:start] + table + html[end:], found
+
+
+def _cite_links(group, found):
+    out = []
+    links = sorted(A_TAG.finditer(group), key=lambda m: found.get(_key(m.group(1)), (999,))[0])
+    for m in links:
+        url, text = m.group(1), _plain(m.group(2))
+        hit = found.get(_key(url))
+        pdf = url.lower().split("?")[0].endswith(".pdf") or "(PDF)" in text
+        if hit:
+            num, name, publisher, bad = hit
+            href, label = f"#src-{num}", f"[{str(num).translate(FA_DIGITS)}]"
+            tip = name + (f" — {publisher}" if publisher and publisher != name else "")
+        else:   # not in the table: the number still links straight to the source
+            bad, href, label, tip = False, url, "[↗]", text
+        marks = ""
+        if pdf:
+            marks += '<span class="isl-cite__pdf">PDF</span>'
+        if bad:
+            marks += '<span class="isl-cite__warn" aria-hidden="true">⚠</span>'
+            tip += " — این منبع در روز بررسی باز نشد؛ دوباره بررسی کنید"
+        aria = f'منبع {label.strip("[]")}: {tip}' + (" (فایل PDF)" if pdf else "")
+        out.append(f'<a class="isl-cite{" isl-cite--warn" if bad else ""}" href="{href}" title="{htmllib.escape(tip)}" '
+                   f'aria-label="{htmllib.escape(aria)}">{label}{marks}</a>')
+    return '<sup class="isl-cites">' + "".join(out) + "</sup>"
+
+
+def _citations(html):
+    body_end = html.find('<div class="isl-about"')
+    body, rest = (html, "") if body_end == -1 else (html[:body_end], html[body_end:])
+    body, found = _sources(body)
+    head = SRC_HEAD.search(body)
+    cut = head.start() if head else len(body)
+    text, tail = body[:cut], body[cut:]
+    text = CITE_GROUP.sub(lambda m: _cite_links(m.group(1), found), text)
+    text = CELL_LINKS.sub(lambda m: m.group(1) + _cite_links(m.group(2), found) + m.group(3), text)
+    # a PDF link left in running text still says it is a download
+    text = re.sub(r'(<a href="https?://[^"]+\.pdf"[^>]*>)(.*?)(</a>)',
+                  lambda m: m.group(0) if "isl-cite" in m.group(1) else m.group(1) + m.group(2) + '<span class="isl-pdf">PDF</span>' + m.group(3),
+                  text, flags=re.S | re.I)
+    return text + tail + rest
+
+
 NAV_SECTION = re.compile(r'<span class="md-ellipsis">\s*بخش\s*([۰-۹0-9]+)\s*[—–-]\s*')
 NAV_PAGE = re.compile(r'<span class="md-ellipsis">\s*([۰-۹0-9]+)\.\s*')
 
@@ -409,6 +501,10 @@ def on_post_page(output, page, config, **kwargs):
             return m.group(0)
         return f'{m.group(1)}{m.group(2)}<span class="isl-tail">{m.group(3)}</span>{m.group(4)}'
     output = ELLIPSIS.sub(tail, output)
+    if page.file.src_uri != "README.md":
+        start, end = output.find("<article"), output.find("</article>")
+        if start != -1 and end > start:
+            output = output[:start] + _citations(output[start:end]) + output[end:]
     start, end = output.find('md-nav--primary'), output.find('md-sidebar--secondary')
     if start != -1 and end > start:
         output = output[:start] + _nav_look(output[start:end]) + output[end:]
