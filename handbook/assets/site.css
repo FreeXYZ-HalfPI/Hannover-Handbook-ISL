@@ -4,7 +4,9 @@
 .md-typeset__table { max-width: 100%; }
 
 /* Long URLs and German compound words must not push the page wider than a phone. */
-.md-typeset a, .md-typeset td { overflow-wrap: anywhere; }
+.md-typeset a { overflow-wrap: anywhere; }
+.md-typeset td { overflow-wrap: break-word; }
+.md-typeset td a { overflow-wrap: break-word; }
 
 /* Comment box under «تجربه دانشجویان». */
 .isl-comments { margin-top: 1.5rem; padding: 0.8rem 1rem; border: 1px solid var(--md-default-fg-color--lightest); border-radius: 0.4rem; }
@@ -352,3 +354,16 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
 .md-typeset tr[id^="src-"] { scroll-margin-top: 5rem; }
 .md-typeset tr[id^="src-"]:target td { background: color-mix(in srgb, var(--md-accent-fg-color) 16%, transparent); transition: background 0.3s ease; }
 @media print { .md-typeset a.isl-cite::after { content: none; } }
+
+/* Tables: a short cell (a name, a date — class from tools/mkdocs_hooks.py) never wraps;
+   long text does. Slightly smaller type so wide tables still fit. */
+.md-typeset table:not([class]) { font-size: 0.76rem; }
+.md-typeset table:not([class]) .isl-short:not(.isl-short--wrap) { white-space: nowrap; }
+.md-typeset table:not([class]) td, .md-typeset table:not([class]) th { padding: 0.55em 0.7em; }
+
+/* A wider page on large screens, so the text column does not feel squeezed */
+@media (min-width: 76.25em) {
+  .md-grid { max-width: 80rem; }
+  .md-sidebar--secondary { width: 11rem; }
+}
+[dir="rtl"] .md-typeset td[dir="ltr"] { text-align: right; }

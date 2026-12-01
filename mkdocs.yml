@@ -61,6 +61,7 @@ extra_css:
 extra_javascript:
   - assets/search-fa.js
   - assets/ui.js
+  - assets/tables.js
   - assets/comments.js
 
 extra:

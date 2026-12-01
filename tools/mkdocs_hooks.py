@@ -464,6 +464,24 @@ def _cite_links(group, found):
     return '<sup class="isl-cites">' + "".join(out) + "</sup>"
 
 
+SHORT_CELL = 32   # characters: a name, a date, «الزامی» … stays on one line
+
+
+def _short_cells(html):
+    """Table cells with only a short text (a name, a date) get a class that keeps them on
+    one line; long text still wraps."""
+    def cell(m):
+        tag, attrs, body = m.group(1), m.group(2) or "", m.group(3)
+        text = _plain(re.sub(r'<sup class="isl-cites">.*?</sup>', "", body, flags=re.S))
+        extra = ""
+        if text and re.search(r"\d", text) and not re.search(r"[؀-ۿ]", text) and "dir=" not in attrs:
+            extra = ' dir="ltr"'   # phone numbers, dates, addresses keep their own order
+        if text and len(text) <= SHORT_CELL and "class=" not in attrs:
+            extra += ' class="isl-short"'
+        return f'<{tag}{extra}{attrs}>{body}' if extra else m.group(0)
+    return re.sub(r'<(td|th)((?:\s[^>]*)?)>(.*?)(?=</\1>)', cell, html, flags=re.S)
+
+
 def _citations(html):
     body_end = html.find('<div class="isl-about"')
     body, rest = (html, "") if body_end == -1 else (html[:body_end], html[body_end:])
@@ -477,7 +495,7 @@ def _citations(html):
     text = re.sub(r'(<a href="https?://[^"]+\.pdf"[^>]*>)(.*?)(</a>)',
                   lambda m: m.group(0) if "isl-cite" in m.group(1) else m.group(1) + m.group(2) + '<span class="isl-pdf">PDF</span>' + m.group(3),
                   text, flags=re.S | re.I)
-    return text + tail + rest
+    return _short_cells(text + tail) + rest
 
 
 NAV_SECTION = re.compile(r'<span class="md-ellipsis">\s*بخش\s*([۰-۹0-9]+)\s*[—–-]\s*')
