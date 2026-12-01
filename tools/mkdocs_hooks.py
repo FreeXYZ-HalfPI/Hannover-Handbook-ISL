@@ -67,11 +67,15 @@ def _disclaimer(match):
     out = ['<div class="isl-about" id="isl-about" markdown="1">', ""]
     if title:
         out += [f"**{title}.** {rest.pop(0) if rest else ''}", "{: .isl-about__lead }", ""]
-    if links:   # «💬 درباره این صفحه: [🐞 …](…) · [💡 …](…)» → a row of quiet buttons
-        found = re.findall(r"\[([^\]]+)\]\(([^)]+)\)", links)
-        out += [" ".join(f"[{re.sub(r'^[^\w]+', '', t).strip()}]({u})" for t, u in found),
-                "{: .isl-about__links }", ""]
-    out += [_about_tiles(updated, rest), ""]
+    # The end of the page is one quiet line: what you can do about this page (report, idea,
+    # experience, edit, list of changes) and, on the other side, the signature. Updated date
+    # is already under the title; licence and Telegram/GitHub are in the site footer.
+    if links:
+        found = [(re.sub(r"^[^\w]+", "", t).strip(), u) for t, u in re.findall(r"\[([^\]]+)\]\(([^)]+)\)", links)]
+        changes = next((MD_LINK.search(p) for p in rest if "CHANGELOG" in p), None)
+        if changes:
+            found.append(("فهرست تغییرات", _gh(changes.group(2))))
+        out += [" · ".join(f"[{t}]({u})" for t, u in found), "{: .isl-about__links }", ""]
     out += ["</div>", ""]
     _about[0] = "\n".join(out) + "\n"
     return ALERT.sub(lambda m: _admonition(m.group(1), m.group(2)), block[first.end():])
