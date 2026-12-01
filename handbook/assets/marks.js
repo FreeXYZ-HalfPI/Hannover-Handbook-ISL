@@ -1,7 +1,8 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
 /* Copyleft 🄯 2026 ISL and contributors — the small ℹ / ⚠ / people icons in the text
    (tools/mkdocs_hooks.py, _marks): on hover or keyboard focus a tooltip says what the icon
-   means (the sentence it belongs to lights up at the same time, by CSS). The tooltip lives on <body>,
+   means (the sentence it belongs to lights up at the same time, by CSS). The «بیشتر»
+   buttons that point to other pages show that page's name the same way. The tooltip lives on <body>,
    so a table that scrolls sideways does not cut it off. */
 (function () {
   "use strict";
@@ -27,10 +28,12 @@
 
   function init() {
     document.addEventListener("mouseover", function (e) {
-      var m = e.target.closest && e.target.closest(".isl-mark");
+      var m = e.target.closest && e.target.closest(".isl-mark, .isl-more");
       if (m) show(m); else hide();
     });
-    document.addEventListener("focusin", function (e) { if (e.target.classList && e.target.classList.contains("isl-mark")) show(e.target); });
+    document.addEventListener("focusin", function (e) {
+      if (e.target.classList && (e.target.classList.contains("isl-mark") || e.target.classList.contains("isl-more"))) show(e.target);
+    });
     document.addEventListener("focusout", hide);
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") hide(); });
     window.addEventListener("scroll", hide, { passive: true });
