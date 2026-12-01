@@ -696,3 +696,15 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();
+
+/* Header: a soft shadow once the page has scrolled (site.css «Header»). */
+(function () {
+  var header = document.querySelector(".md-header");
+  if (!header) return;
+  var ticking = false;
+  function update() { ticking = false; header.classList.toggle("isl-scrolled", window.scrollY > 4); }
+  window.addEventListener("scroll", function () {
+    if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+  }, { passive: true });
+  update();
+})();
