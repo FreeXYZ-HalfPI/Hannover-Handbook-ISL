@@ -227,7 +227,7 @@ def _meta_alert(kind, body):
         if key.startswith(("تاریخ آخرین بررسی", "Last reviewed")):
             parts.append(f"بررسی‌شده: {value}")
         elif key.startswith(("بخش", "Section")):
-            parts.append(value)
+            continue                                  # the side menu already shows the section
         elif "منابع" in key or "Accessed" in key:
             parts.append(f"منابع: {value}")
         else:
