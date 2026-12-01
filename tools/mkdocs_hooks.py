@@ -644,7 +644,7 @@ def _marks(html):
 XREF = re.compile(r'←\s*<a href="(?!https?:|#)([^"]+)"([^>]*)>(.*?)</a>', re.S)
 
 
-XREF_NEXT = re.compile(r'(<a class="isl-more"[^>]*>.*?</a>)(\s*[؛،,]\s*|\s+و\s+)<a href="(?!https?:|#)([^"]+)"([^>]*)>(.*?)</a>', re.S)
+XREF_NEXT = re.compile(r'(<a class="isl-more"[^>]*>(?:(?!</a>).)*</a>)(\s*[؛،,]\s*|\s+و\s+)<a href="(?!https?:|#)([^"]+)"([^>]*)>(.*?)</a>', re.S)
 
 
 def _xref(m, first=1):
@@ -654,6 +654,23 @@ def _xref(m, first=1):
     tip = f"صفحه {num.group(1)}: {num.group(2)}" if num else title
     return (f'<a class="isl-more" href="{href}"{attrs} data-tip="{htmllib.escape(tip)}" '
             f'aria-label="بیشتر — {htmllib.escape(tip)}">بیشتر<span aria-hidden="true">←</span></a>')
+
+
+MORE_A = r'<a class="isl-more"[^>]*>(?:(?!</a>).)*</a>'
+MORE_RUN = re.compile(MORE_A + r'(?:(?:\s*[؛،,]\s*|\s+و\s+|\s+)' + MORE_A + r')+', re.S)
+
+
+def _more_group(m):
+    """Two or more «بیشتر» buttons in a row → one «بیشتر ←» label followed by small chips
+    with each page's number (its name in the tooltip)."""
+    chips = []
+    for a in re.finditer(r'<a class="isl-more" href="([^"]+)"([^>]*?) data-tip="([^"]*)"[^>]*>', m.group(0)):
+        num = re.match(r"صفحه ([۰-۹0-9]+)", htmllib.unescape(a.group(3)))
+        label = num.group(1) if num else "•"
+        chips.append(f'<a class="isl-more-chip" href="{a.group(1)}"{a.group(2)} data-tip="{a.group(3)}" '
+                     f'aria-label="بیشتر — {a.group(3)}">{label}</a>')
+    return ('<span class="isl-more-group"><span class="isl-more-group__k">بیشتر<span aria-hidden="true">←</span></span>'
+            + "".join(chips) + "</span>")
 
 
 EXTERNAL_A = re.compile(r'<a\s(?=[^>]*\bhref="https?://)(?![^>]*\btarget=)([^>]*)>')
@@ -693,6 +710,7 @@ def on_post_page(output, page, config, **kwargs):
                 body, n = XREF_NEXT.subn(lambda m: m.group(1) + m.group(2) + _xref(m, 3), body)
                 if not n:
                     break
+            body = MORE_RUN.sub(_more_group, body)
             output = output[:start] + body + output[end:]
     output = _new_tab(output, config["site_url"] or "")
     # a new build gets new URLs for our own styles and scripts, so no browser mixes a fresh
