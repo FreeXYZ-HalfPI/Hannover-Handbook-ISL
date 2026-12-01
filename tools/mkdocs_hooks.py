@@ -127,6 +127,18 @@ def _about_tiles(updated, paras):
     return f'<div class="isl-tiles" data-search-exclude>{"".join(tiles)}<!--isl-legend--></div>'
 
 
+SIGNATURE = re.compile(r"\n-{3,}\s*\n+> تهیه و تنظیم: \*\*(.+?)\*\*\s*\n(?:>\s*\n)?> \*(.+?)\*\s*\n(?:>\s*\n)?> \*(.+?)\*\s*(?=\n|$)")
+
+
+def _signature(m):
+    """«تهیه و تنظیم: ISL» with its German and English names → one quiet signature line:
+    a monogram, the Persian name, and the German name (the English one on hover)."""
+    fa, de, en = (x.strip() for x in m.groups())
+    return (f'<div class="isl-sign" data-search-exclude><span class="isl-sign__mark" aria-hidden="true">ISL</span>'
+            f'<p><span class="isl-sign__by">تهیه و تنظیم</span><strong>{fa}</strong>'
+            f'<span class="isl-sign__de" lang="de" dir="ltr" title="{htmllib.escape(en)}">{re.sub(r"\s*\(ISL\)$", "", de)}</span></p></div>')
+
+
 MONTHS = ["ژانویه", "فوریه", "مارس", "آوریل", "مه", "ژوئن", "ژوئیه", "اوت", "سپتامبر", "اکتبر", "نوامبر", "دسامبر"]
 DATE = re.compile(r"(\d{4})-(\d{2})-(\d{2})")
 _about = [""]
@@ -373,6 +385,10 @@ def on_page_markdown(markdown, page, config, files, **kwargs):
     _about[0] = ""
     markdown = DISCLAIMER.sub(_disclaimer, markdown)
     markdown = ALERT.sub(lambda m: _meta_alert(m.group(1), m.group(2)) or _admonition(m.group(1), m.group(2)), markdown)
+    sign = SIGNATURE.search(markdown)
+    if sign and _about[0]:   # the «تهیه و تنظیم» line closes the «about this page» box
+        markdown = markdown[: sign.start()] + markdown[sign.end():]
+        _about[0] = _about[0][: _about[0].rfind("</div>")] + _signature(sign) + "\n\n</div>\n"
     if _about[0]:
         markdown = markdown.rstrip("\n") + "\n\n" + _about[0]
     return LINK.sub(_outside_link(page, config), markdown)
