@@ -453,6 +453,7 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
 
 /* A warning is about its whole paragraph / list item: the icon opens the block */
 .md-typeset .isl-note--block > .isl-mark:first-child { margin-inline-end: 0.25em; }
+.md-typeset .isl-note--block:has(> .isl-mark:hover), .md-typeset .isl-note--block:has(> .isl-mark:focus-visible) { background: none; box-shadow: none; }   /* no tint for a whole paragraph */
 
 /* «بیشتر»: the same small button wherever the text points to another page of the handbook */
 .md-typeset a.isl-more { display: inline-flex; align-items: center; gap: 0.25em; margin-inline: 0.2em; padding: 0 0.55em; border-radius: 1em; background: color-mix(in srgb, var(--md-primary-fg-color) 9%, transparent); color: var(--md-primary-fg-color); font-size: 0.86em; font-weight: 600; line-height: 1.7; text-decoration: none; white-space: nowrap; vertical-align: 0.05em; unicode-bidi: isolate; }

@@ -613,6 +613,7 @@ WARN_KINDS = [
     (r"به‌زودی", "این بخش هنوز آماده نیست و به‌زودی تکمیل می‌شود."),
     (r"خطای سرور|پاسخ نداد|باز نشد", "این پیوند در روز بررسی باز نشد. ممکن است موقتاً در دسترس نباشد؛ بعداً دوباره امتحان کنید."),
 ]
+WARN_SCOPE = "این هشدار مربوط به کل این بند است؛ توضیحش در خود متن آمده است."
 WARN_DEFAULT = "این مورد هنوز با منبع رسمی تأیید یا تکمیل نشده است. پیش از اقدام، از نهاد مسئول بپرسید."
 INFO_DEFAULT = ("info", "توضیح تکمیلی انجمن (ISL) برای روشن‌تر شدن موضوع است و متن رسمی نیست.")
 
@@ -672,7 +673,12 @@ def _marks(html):
         after = _plain(html[end:min(block_end, end + 600)])[:90]
         nothing_after = not after or after[0] in "←|—"
         if m.group(0) == "⚠️":
-            kind, tip = "warn", next((t for k, t in WARN_KINDS if re.search(k, after[:40])), WARN_DEFAULT)
+            # The words after a ⚠ already say what to watch out for; the tooltip then only
+            # says that the warning covers this whole paragraph, so it never repeats them.
+            # A ⚠ standing alone gets the full explanation.
+            before = _plain(html[max(block_start, m.start() - 300):m.start()])[-80:]
+            kind, tip = "warn", (WARN_SCOPE if not nothing_after else
+                                 next((t for k, t in WARN_KINDS if re.search(k, before)), WARN_DEFAULT))
         elif label:
             (kind, tip), end = MARK_LABELS[label.group(1)], label.end()
             after = _plain(html[end:min(block_end, end + 600)])[:90]
