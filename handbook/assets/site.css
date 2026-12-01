@@ -1,7 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
 /* Copyleft 🄯 2026 ISL and contributors — styles for the website only (mkdocs.yml) */
 
-.md-typeset__table { max-width: 100%; }
 
 /* Long URLs and German compound words must not push the page wider than a phone. */
 .md-typeset a { overflow-wrap: anywhere; }
@@ -266,13 +265,6 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
 [dir="ltr"] .md-typeset ol.isl-procedure > li { padding: 0 0 1.15rem 2.6rem; }
 [data-md-color-scheme="slate"] .md-typeset ol.isl-procedure > li::before { color: #9ec3f0; background: color-mix(in srgb, #4a78b3 30%, var(--md-default-bg-color)); }
 
-/* Tables: light rules instead of boxes and stripes */
-.md-typeset table:not([class]) { font-size: 0.8rem; line-height: 1.75; border: 0; border-radius: 0; box-shadow: none; background: none; }
-.md-typeset table:not([class]) th { background: none; font-weight: 700; font-size: 0.74rem; color: var(--md-default-fg-color--light); border-bottom: 2px solid var(--md-default-fg-color--lightest); }
-.md-typeset table:not([class]) td, .md-typeset table:not([class]) th { padding: 0.6em 0.75em; vertical-align: top; }
-.md-typeset table:not([class]) td { border-top: 1px solid var(--md-default-fg-color--lightest); }
-.md-typeset table:not([class]) tbody tr:hover { background: color-mix(in srgb, var(--md-default-fg-color) 3%, transparent); box-shadow: none; }
-.md-typeset table:not([class]) td:first-child { font-weight: 600; }
 
 /* Notes and warnings: a coloured line at the side, no heavy boxes */
 .md-typeset .admonition, .md-typeset details:not(.isl-warn) { border: 0; border-inline-start: 3px solid; border-radius: 0.4rem; box-shadow: none; font-size: 0.82rem; background: color-mix(in srgb, var(--md-default-fg-color) 3%, transparent); }
@@ -284,10 +276,12 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
 .md-typeset .admonition.danger { border-color: #c2453d; }
 
 /* Sources: folded, opened when wanted */
-.md-typeset details.isl-sources { border-color: var(--md-default-fg-color--lighter); background: none; font-size: inherit; }
-.md-typeset details.isl-sources > summary { font-weight: 600; color: var(--md-default-fg-color--light); }
-.md-typeset details.isl-sources > summary::before { background-color: currentColor; }
-.md-typeset details.isl-sources table:not([class]) td:first-child { font-weight: 400; color: var(--md-default-fg-color--light); }
+.md-typeset details.isl-sources { border: 0; border-radius: 0; background: none; font-size: inherit; margin: 0.6rem 0 1rem; padding: 0; }
+.md-typeset details.isl-sources > summary { display: inline-flex; align-items: center; min-height: 2.2rem; padding: 0.25rem 1rem; padding-inline-start: 2.2rem; border: 1px solid var(--md-default-fg-color--lighter); border-radius: 2rem; background: none; font-weight: 600; font-size: 0.74rem; color: var(--md-default-fg-color); }
+.md-typeset details.isl-sources > summary::before { background-color: currentColor; inset-inline-start: 0.8rem; top: 50%; translate: 0 -50%; }
+.md-typeset details.isl-sources > summary::after { content: none; }
+.md-typeset details.isl-sources > summary:hover { border-color: var(--md-accent-fg-color); }
+.md-typeset details.isl-sources[open] > summary { margin-bottom: 0.4rem; }
 @media print { .md-typeset details.isl-sources > *:not(summary) { display: block !important; } }
 
 /* End of the page: signature, then «about this page» */
@@ -377,11 +371,6 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
 .md-typeset tr[id^="src-"]:target td { background: color-mix(in srgb, var(--md-accent-fg-color) 16%, transparent); transition: background 0.3s ease; }
 @media print { .md-typeset a.isl-cite::after { content: none; } }
 
-/* Tables: a short cell (a name, a date — class from tools/mkdocs_hooks.py) never wraps;
-   long text does. Slightly smaller type so wide tables still fit. */
-.md-typeset table:not([class]) { font-size: 0.76rem; }
-.md-typeset table:not([class]) .isl-short:not(.isl-short--wrap) { white-space: nowrap; }
-.md-typeset table:not([class]) td, .md-typeset table:not([class]) th { padding: 0.55em 0.7em; }
 
 /* A wider page on large screens, so the text column does not feel squeezed */
 @media (min-width: 76.25em) {
@@ -398,3 +387,25 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
 .md-typeset .isl-sign strong { color: var(--md-default-fg-color); font-size: 0.78rem; }
 .md-typeset .isl-sign__de { font-size: 0.66rem; color: var(--md-default-fg-color--light); text-align: right; }
 [data-md-color-scheme="slate"] .md-typeset .isl-sign__mark { background: #4a78b3; }
+
+/* ===== Tables: full width of the text column, light and minimal ================
+   A short cell (a name, a date — class from tools/mkdocs_hooks.py) never wraps; if the
+   table would get too wide, assets/tables.js lets a column wrap again. */
+.md-typeset .md-typeset__scrollwrap { margin: 1em 0 1.4em; }
+.md-typeset .md-typeset__table { display: block; width: 100%; max-width: 100%; padding: 0; }
+.md-typeset table:not([class]) { display: table; width: 100%; margin: 0; border: 0; border-collapse: collapse; border-radius: 0; box-shadow: none; background: none; font-size: 0.76rem; line-height: 1.75; }
+.md-typeset table:not([class]) th { padding: 0 0.65em 0.6em; background: none; border: 0; border-bottom: 1px solid var(--md-default-fg-color--lighter); font-size: 0.68rem; font-weight: 700; color: var(--md-default-fg-color--light); vertical-align: bottom; text-align: start; }
+.md-typeset table:not([class]) td { padding: 0.75em 0.65em; border: 0; border-bottom: 1px solid var(--md-default-fg-color--lightest); vertical-align: top; }
+.md-typeset table:not([class]) tbody tr:last-child td { border-bottom: 0; }
+.md-typeset table:not([class]) th:first-child, .md-typeset table:not([class]) td:first-child { padding-inline-start: 0.2em; }
+.md-typeset table:not([class]) th:last-child, .md-typeset table:not([class]) td:last-child { padding-inline-end: 0.2em; }
+.md-typeset table:not([class]) td:first-child { font-weight: 600; color: var(--md-default-fg-color); }
+.md-typeset table:not([class]) tbody tr { transition: background 0.12s ease; }
+.md-typeset table:not([class]) tbody tr:hover { background: color-mix(in srgb, var(--md-default-fg-color) 2.5%, transparent); box-shadow: none; }
+.md-typeset table:not([class]) .isl-short:not(.isl-short--wrap) { white-space: nowrap; }
+/* a column that only holds source numbers [۳]: as narrow as it can be, at the far end */
+.md-typeset table:not([class]) td:has(> sup.isl-cites:only-child) { width: 1%; white-space: nowrap; text-align: end; }
+.md-typeset table:not([class]) td:has(> sup.isl-cites:only-child) sup { vertical-align: baseline; font-size: 0.9em; }
+/* the sources list at the end: the number column quiet */
+.md-typeset table:not([class]) tr[id^="src-"] td:first-child { width: 1%; font-weight: 400; color: var(--md-default-fg-color--lighter); }
+.md-typeset table:not([class]):has(td:last-child > sup.isl-cites:only-child) th:last-child { width: 1%; white-space: nowrap; text-align: end; }
