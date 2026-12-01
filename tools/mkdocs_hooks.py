@@ -207,8 +207,10 @@ def _meta_alert(kind, body):
     if legend:
         text = text[: legend.start()]
         key = re.sub(r"^\*\*[^*]+:\*\*\s*", "", legend.group(1))
-        marks = "".join(f'<li><span class="isl-key">{m.group(1)}</span>{m.group(2).strip()}</li>'
-                        for m in re.finditer(r"(\S+)\s*=\s*([^؛]+)", key))
+        marks = (f'<li><span class="isl-key">{_mark("warn", WARN_DEFAULT)}</span>نیازمند تأیید یا تکمیل</li>'
+                 f'<li><span class="isl-key">{_mark(*INFO_DEFAULT)}</span>توضیح تکمیلی</li>'
+                 f'<li><span class="isl-key">{_mark("people", EXPERIENCE)}</span>تجربه دانشجویان</li>'
+                 '<li class="isl-tile__hint">موس را روی هر آیکون نگه دارید تا توضیحش را ببینید.</li>')
         _about[0] = _about[0].replace("<!--isl-legend-->", f'<div class="isl-tile"><p class="isl-tile__k">{_svg("info")}نشانه‌ها</p><ul class="isl-tile__marks">{marks}</ul></div>', 1)
     parts = []
     for part in text.split(" · "):
@@ -591,11 +593,28 @@ MARK_ICON = {
     "warn": '<path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
     "people": '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
 }
-MARK_LABELS = {"تجربه دانشجویان": ("people", "تجربه دانشجویان — غیررسمی، نه قاعده عمومی"),
-               "توضیح عمومی ISL": ("info", "توضیح عمومی ISL"),
-               "پیشنهاد ISL": ("info", "پیشنهاد ISL")}
-MARK = re.compile(r"(ℹ️|⚠️)(?:\s*(" + "|".join(MARK_LABELS) + r")\s*([.:—–-])?(?=\s|$)\s?)?")
-MARK_STRONG = re.compile(r"(ℹ️|⚠️)\s*<strong>(" + "|".join(MARK_LABELS) + r")\s*[.:—–-]?\s*</strong>\s?")
+ISL_VIEW = "توضیح ISL — برداشت ما از منابع همین صفحه، نه متن رسمی"
+EXPERIENCE = "از تجربه دانشجویان — غیررسمی، نه قاعده عمومی"
+# A label right after the icon: it moves into the tooltip and leaves the text.
+MARK_LABELS = {"تجربه دانشجویان": ("people", EXPERIENCE), "تجربه عمومی": ("people", EXPERIENCE),
+               "تجربه تکراری گروه": ("people", EXPERIENCE),
+               "توضیح عمومی ISL": ("info", ISL_VIEW), "پیشنهاد ISL": ("info", "پیشنهاد ISL — توصیه ما، نه متن رسمی")}
+LABEL_AFTER = re.compile(r"\s*(?:<strong>)?(" + "|".join(MARK_LABELS) + r")\s*([.:؛—–-])?\s*(?:</strong>)?\s?")
+# Otherwise the tooltip says what kind of note follows, from its words.
+INFO_KINDS = [
+    (r"تجربه|تجربی", ("people", EXPERIENCE)),
+    (r"\bISL\b", ("info", ISL_VIEW)),
+    (r"هر ترم|هر سال|ترم بعد|سال بعد|دوره بعد|۲۰۲[۰-۹]|20[23]\d|عوض می‌شود|تغییر می‌کند|هنوز", ("info", "زمان‌دار — ممکن است تغییر کند؛ برای ترم یا سال بعد دوباره بررسی کنید")),
+    (r"بپرسید|بررسی کنید|مشورت|بخوانید", ("info", "پیش از اقدام بپرسید یا بررسی کنید — برای هر نفر ممکن است فرق کند")),
+    (r"متفاوت|فرق|برخی|ممکن است|معمولاً|بسته به|اغلب", ("info", "بسته به شرایط فرق می‌کند — حالت شما ممکن است فرق کند")),
+]
+WARN_KINDS = [
+    (r"منبع غیررسمی|غیررسمی", "منبع غیررسمی — با منبع رسمی تأیید نشده است"),
+    (r"به‌زودی", "هنوز آماده نیست"),
+    (r"خطای سرور|پاسخ نداد|باز نشد", "پیوند در روز بررسی باز نشد — دوباره امتحان کنید"),
+]
+WARN_DEFAULT = "نیازمند تأیید یا تکمیل — پیش از اقدام از منبع رسمی بپرسید"
+INFO_DEFAULT = ("info", "توضیح تکمیلی ISL — نه متن رسمی")
 
 
 def _mark(kind, tip):
@@ -605,14 +624,30 @@ def _mark(kind, tip):
 
 
 def _marks(html):
-    def fix(m):
-        if m.group(2):
-            kind, tip = MARK_LABELS[m.group(2)]
-            return _mark(kind, tip) + ("" if m.group(3) in (None, ".", ":", "—", "–", "-") else m.group(3))
-        return _mark("info", "نکته") if m.group(1) == "ℹ️" else _mark("warn", "نیازمند تأیید یا تکمیل")
-    html = MARK_STRONG.sub(lambda m: _mark(*MARK_LABELS[m.group(2)]), html)
-    # only in text, never inside a tag's attributes
-    return re.sub(r">[^<]*", lambda t: MARK.sub(fix, t.group(0)), html)
+    """Each ℹ️ / ⚠️ in the text (not in tag attributes) → an icon whose tooltip explains it,
+    chosen from the words that follow it (or, for an icon that closes a sentence, before it)."""
+    out, last = [], 0
+    for m in re.finditer("ℹ️|⚠️", html):
+        if m.start() < last or html.rfind("<", 0, m.start()) > html.rfind(">", 0, m.start()):
+            continue
+        end = m.end()
+        label = LABEL_AFTER.match(html, end)
+        block_end = min([i for i in (html.find(t, end) for t in ("</li>", "</p>", "</td>", "<li", "<ul", "<ol")) if i != -1] or [len(html)])
+        after = _plain(html[end:min(block_end, end + 600)])[:90]
+        if m.group(0) == "⚠️":
+            tip = next((t for k, t in WARN_KINDS if re.search(k, after[:40])), WARN_DEFAULT)
+            icon = _mark("warn", tip)
+        elif label:
+            icon, end = _mark(*MARK_LABELS[label.group(1)]), label.end()
+        else:
+            nothing_after = not after or after[0] in "←|"
+            start = max(html.rfind(t, 0, m.start()) for t in ("<li>", "<p>", "<td", "</li>", "</ul>", "</ol>"))
+            context = _plain(html[max(start, m.start() - 600):m.start()])[-120:] if nothing_after else after
+            kind = ("info", ISL_VIEW) if nothing_after else next((v for k, v in INFO_KINDS if re.search(k, context)), INFO_DEFAULT)
+            icon = _mark(*kind)
+        out.append(html[last:m.start()] + icon)
+        last = end
+    return "".join(out) + html[last:]
 
 
 EXTERNAL_A = re.compile(r'<a\s(?=[^>]*\bhref="https?://)(?![^>]*\btarget=)([^>]*)>')

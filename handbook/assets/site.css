@@ -425,3 +425,4 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
 [data-md-color-scheme="slate"] .isl-tip { background: #e5e7eb; color: #111827; }
 .md-typeset .isl-key { flex: none; width: 1.4rem; text-align: center; }
 @media print { .isl-tip { display: none; } }
+.md-typeset .isl-tile li.isl-tile__hint { display: block; margin-top: 0.35rem; font-size: 0.64rem; color: var(--md-default-fg-color--lighter); }
