@@ -649,3 +649,19 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
 
 /* Source numbers [۳] after a Latin word stay after it (to its left in Persian text) */
 .md-typeset sup.isl-cites { unicode-bidi: isolate; direction: rtl; }
+
+/* «نهاد مسئول»: facts in rows, not a paragraph (tools/mkdocs_hooks.py _contact_cards).
+   Each row: a small muted label, its value under it; «a · b» parts on their own lines. */
+.md-typeset ul.isl-kv { list-style: none; margin: 0.6em 0 1.2em; padding: 0; margin-inline-start: 0;
+  border: 1px solid var(--md-default-fg-color--lightest); border-radius: 0.7rem; overflow: hidden; }
+[dir] .md-typeset ul.isl-kv > li { margin: 0; padding: 0.6em 0.9em; list-style: none; }
+.md-typeset ul.isl-kv > li + li { border-top: 1px solid var(--md-default-fg-color--lightest); }
+.md-typeset .isl-kv__k { display: block; font-size: 0.78em; font-weight: 600; color: var(--md-default-fg-color--light); line-height: 1.6; }
+.md-typeset .isl-kv__v { display: block; line-height: 1.7; overflow-wrap: anywhere; }
+.md-typeset .isl-kv__part { display: block; unicode-bidi: isolate; }
+@media (min-width: 45em) {   /* wide screens: label and value side by side */
+  [dir] .md-typeset ul.isl-kv > li { display: grid; grid-template-columns: 11rem 1fr; gap: 0 1rem; align-items: baseline; }
+  .md-typeset .isl-kv__k { font-size: 0.85em; }
+}
+
+.md-typeset .isl-kv a[href^="mailto:"], .md-typeset .isl-kv a[href^="tel:"] { display: inline-block; max-width: 100%; }   /* an address or number wraps as a whole */
