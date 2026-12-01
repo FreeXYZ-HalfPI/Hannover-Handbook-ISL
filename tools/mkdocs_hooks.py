@@ -420,7 +420,18 @@ def on_page_content(html, page, config, files, **kwargs):
         box = COMMENTS.format(repo=GITHUB.split("github.com/")[1], github=GITHUB, form=form,
                               idea=f"{GITHUB}/issues/new?template=idea.md{title}",
                               error=f"{GITHUB}/issues/new?template=broken-link-or-error.md{title}")
-        html = html[:cut] + box + html[cut:]
+        # One box, not two: the section's own «this is personal experience, send yours» note
+        # becomes a quiet line under the heading (the comment box already invites to send),
+        # and «no experience yet» turns the box into «be the first».
+        section = html[heading.end():cut]
+        section = re.sub(r'\s*<div class="admonition note">\s*<p class="admonition-title">[^<]*</p>\s*<p>[^\n]*?(?:تجربه)[\s\S]*?</div>',
+                         '<p class="isl-exp-note">تجربه‌های شخصی دانشجویان است؛ نه قاعده عمومی و نه مشاوره حقوقی.</p>',
+                         section, count=1)
+        empty = re.search(r'\s*<ul>\s*<li>\s*هنوز تجربه‌ای ثبت نشده است\.?\s*</li>\s*</ul>', section)
+        if empty:
+            section = section[:empty.start()] + section[empty.end():]
+            box = box.replace("این صفحه را با هم کامل‌تر کنیم", "هنوز کسی تجربه‌ای ننوشته؛ اولین نفر شما باشید")
+        html = html[:heading.end()] + section + box + html[cut:]
     return html if home else _reading(html)
 
 
