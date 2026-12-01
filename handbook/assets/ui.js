@@ -670,11 +670,42 @@
     });
   }
 
+  /* (2026-12) The big box on the home page opens the search right where it is, on wide
+     screens: while open, the header's search box and its results move into the page in
+     place of the big box, and go back to the header when the search closes. Phones and
+     tablets keep the theme's full-screen search. */
+  function openHere(button) {
+    var inner = document.querySelector(".md-header .md-search__inner");
+    var toggle = document.querySelector("[data-md-toggle=search]");
+    if (!inner || !toggle || !window.matchMedia("(min-width: 60em)").matches) { openSearch(); return; }
+    var home = inner.parentNode, slot = el("div", "isl-search-slot");
+    button.parentNode.insertBefore(slot, button.nextSibling);
+    slot.appendChild(inner);
+    document.documentElement.classList.add("isl-search-inline");
+    openSearch();
+    function back() {
+      if (toggle.checked) return;
+      toggle.removeEventListener("change", back);
+      /* after the soft close (search.css), so the box does not jump back while folding */
+      setTimeout(function () {
+        if (toggle.checked) { toggle.addEventListener("change", back); return; }
+        home.appendChild(inner);
+        slot.parentNode.removeChild(slot);
+        document.documentElement.classList.remove("isl-search-inline");
+        button.focus({ preventScroll: true });
+      }, 260);
+    }
+    toggle.addEventListener("change", back);
+  }
+
   function init() {
     if (!input()) return;
     softClose();
     document.querySelectorAll("[data-isl-search]").forEach(function (b) {
-      b.addEventListener("click", openSearch);
+      b.addEventListener("click", function () {
+        if (document.documentElement.classList.contains("isl-search-inline")) { openSearch(); return; }
+        openHere(b);
+      });
     });
     buildPanel();
     loadSummaries();
