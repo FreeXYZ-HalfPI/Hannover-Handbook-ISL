@@ -210,7 +210,7 @@ def _meta_alert(kind, body):
         marks = (f'<li><span class="isl-key">{_mark("warn", WARN_DEFAULT)}</span>نیازمند تأیید یا تکمیل</li>'
                  f'<li><span class="isl-key">{_mark(*INFO_DEFAULT)}</span>توضیح تکمیلی</li>'
                  f'<li><span class="isl-key">{_mark("people", EXPERIENCE)}</span>تجربه دانشجویان</li>'
-                 '<li class="isl-tile__hint">موس را روی هر آیکون نگه دارید تا توضیحش را ببینید.</li>')
+                 '<li class="isl-tile__hint">هر نشانه آخر جمله‌ای می‌آید که به آن مربوط است.</li>')
         _about[0] = _about[0].replace("<!--isl-legend-->", f'<div class="isl-tile"><p class="isl-tile__k">{_svg("info")}نشانه‌ها</p><ul class="isl-tile__marks">{marks}</ul></div>', 1)
     parts = []
     for part in text.split(" · "):
@@ -593,30 +593,21 @@ MARK_ICON = {
     "warn": '<path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
     "people": '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
 }
-ISL_VIEW = "این توضیح را انجمن (ISL) بر پایه منابع همین صفحه نوشته است و متن رسمی نیست. ملاک نهایی همیشه نهاد مسئول است."
-EXPERIENCE = "این مورد از تجربه دانشجویان است: غیررسمی است و برای همه یکسان نیست. قاعده عمومی یا مشاوره رسمی به شمار نمی‌آید."
-# A label right after the icon: it moves into the tooltip and leaves the text.
-MARK_LABELS = {"تجربه دانشجویان": ("people", EXPERIENCE), "تجربه عمومی": ("people", EXPERIENCE),
-               "تجربه تکراری گروه": ("people", EXPERIENCE),
-               "توضیح عمومی ISL": ("info", ISL_VIEW), "پیشنهاد ISL": ("info", "این پیشنهاد انجمن (ISL) است، نه الزام رسمی. می‌توانید راه دیگری هم انتخاب کنید.")}
+# One general tooltip per kind of sign: a reminder to take it into account and look further,
+# not an explanation of the sentence (that is the text's job).
+TIPS = {
+    "warn": "هشدار: این بخش نیازمند تأیید یا تکمیل است. پیش از اقدام، تحقیق بیشتری کنید.",
+    "info": "توضیح تکمیلی ISL: متن رسمی نیست. برای اطمینان، منبع رسمی را هم ببینید.",
+    "people": "تجربه دانشجویان: غیررسمی است و برای همه یکسان نیست.",
+}
+WARN_DEFAULT = TIPS["warn"]
+INFO_DEFAULT = ("info", TIPS["info"])
+EXPERIENCE = TIPS["people"]
+# A label right after the icon names its kind; it moves into the icon and leaves the text.
+MARK_LABELS = {"تجربه دانشجویان": "people", "تجربه عمومی": "people", "تجربه تکراری گروه": "people",
+               "توضیح عمومی ISL": "info", "پیشنهاد ISL": "info"}
 LABEL_AFTER = re.compile(r"\s*(?:<strong>)?(" + "|".join(MARK_LABELS) + r")\s*([.:؛—–-])?\s*(?:</strong>)?\s?")
-# Otherwise the tooltip says what kind of note follows, from its words.
-INFO_KINDS = [
-    (r"تجربه|تجربی", ("people", EXPERIENCE)),
-    (r"\bISL\b", ("info", ISL_VIEW)),
-    (r"هر ترم|هر سال|ترم بعد|سال بعد|دوره بعد|۲۰۲[۰-۹]|20[23]\d|عوض می‌شود|تغییر می‌کند|هنوز", ("info", "این اطلاعات زمان‌دار است و ممکن است برای ترم یا سال بعد تغییر کند. پیش از اقدام، تاریخ‌ها و مبالغ را در منبع رسمی دوباره بررسی کنید.")),
-    (r"بپرسید|بررسی کنید|مشورت|بخوانید", ("info", "این مورد برای هر نفر ممکن است فرق کند. پیش از اقدام، از نهاد مسئول بپرسید یا منبع رسمی را بررسی کنید.")),
-    (r"متفاوت|فرق|برخی|ممکن است|معمولاً|بسته به|اغلب", ("info", "این مورد بسته به شرایط شما (نوع اقامت، رشته، قرارداد یا نهاد) فرق می‌کند. آن را با وضعیت خودتان تطبیق دهید.")),
-]
-WARN_KINDS = [
-    (r"منبع غیررسمی|غیررسمی", "این اطلاعات از منبع غیررسمی آمده و هنوز با منبع رسمی تأیید نشده است. پیش از اقدام آن را بررسی کنید."),
-    (r"به‌زودی", "این بخش هنوز آماده نیست و به‌زودی تکمیل می‌شود."),
-    (r"خطای سرور|پاسخ نداد|باز نشد", "این پیوند در روز بررسی باز نشد. ممکن است موقتاً در دسترس نباشد؛ بعداً دوباره امتحان کنید."),
-]
-WARNING_NOTES = json.loads((ROOT / "tools" / "warning-notes.json").read_text(encoding="utf-8"))["notes"]
-WARN_SCOPE = "این بخش از مطلب هنوز نیازمند تأیید یا تکمیل است."
-WARN_DEFAULT = "این مورد هنوز با منبع رسمی تأیید یا تکمیل نشده است. پیش از اقدام، از نهاد مسئول بپرسید."
-INFO_DEFAULT = ("info", "توضیح تکمیلی انجمن (ISL) برای روشن‌تر شدن موضوع است و متن رسمی نیست.")
+EXPERIENCE_WORDS = re.compile(r"تجربه|تجربی")
 
 
 def _mark(kind, tip):
@@ -656,86 +647,59 @@ def _stops(html, start, end):
 
 
 def _marks(html):
-    """Each ℹ️ / ⚠️ in the text (not in tag attributes) → an icon whose tooltip explains it,
-    chosen from the words that follow it (or, for an icon that closes a sentence, before it).
-    The sentence an ℹ/people icon belongs to is wrapped with it in a span that lights up
-    when the icon is pointed at: the one after a leading icon, the one before a trailing
-    one. A ⚠ warning is about the whole paragraph or list item: its icon moves to the
-    start of that block, and the whole block lights up."""
-    icons, ranges, blocks = [], [], {}
+    """Each ℹ️ / ⚠️ in the text (not in tag attributes) → a small icon with a general tooltip,
+    always at the END of the sentence it belongs to (the sentence after a leading sign, the
+    one before a trailing sign). Pointing at the icon lights up that sentence."""
+    moves, ranges = [], []
     for m in re.finditer("ℹ️|⚠️", html):
         if html.rfind("<", 0, m.start()) > html.rfind(">", 0, m.start()):
             continue
         end = m.end()
-        label = LABEL_AFTER.match(html, end)
         block_end = min([i for i in (html.find(t, end) for t in BLOCK_END) if i != -1] or [len(html)])
         block_start = max([html.rfind(t, 0, m.start()) for t in BLOCK_START] + [0])
         block_start = html.find(">", block_start) + 1 if block_start else 0
-        after = _plain(html[end:min(block_end, end + 600)])[:90]
-        nothing_after = not after or after[0] in "←|—"
+        label = LABEL_AFTER.match(html, end)
         if m.group(0) == "⚠️":
-            # The tooltip says why this part needs checking, in words that do not repeat the
-            # text next to the ⚠ (tools/warning-notes.json); otherwise the general sentence.
-            row = html.rfind("<tr", 0, m.start())
-            in_row = row > html.rfind("</tr>", 0, m.start())   # in a table: the whole row so far
-            before = _plain(html[row if in_row else max(block_start, m.start() - 400):m.start()])[-160:]
-            kind, tip = "warn", next((n["tip"] for n in WARNING_NOTES
-                                      if n["match"] in after[:80] or n["match"] in before), WARN_SCOPE)
-            if html.rfind("<strong>", block_start, m.start()) > html.rfind("</strong>", block_start, m.start()):
-                icons.append((m.start(), end, kind, tip))      # «موارد ⚠️» names the sign itself: stays in place
-                continue
+            kind = "warn"
         elif label:
-            (kind, tip), end = MARK_LABELS[label.group(1)], label.end()
-            after = _plain(html[end:min(block_end, end + 600)])[:90]
-            nothing_after = not after or after[0] in "←|—"
+            kind, end = MARK_LABELS[label.group(1)], label.end()
         else:
-            context = _plain(html[max(block_start, m.start() - 600):m.start()])[-120:] if nothing_after else after
-            kind, tip = ("info", ISL_VIEW) if nothing_after else next((v for k, v in INFO_KINDS if re.search(k, context)), INFO_DEFAULT)
-        if kind == "warn":
-            while end < len(html) and html[end] == " ":
-                end += 1
-            icons.append((m.start(), end, None, None))          # out of the sentence ...
-            tips = blocks.setdefault((block_start, block_end), [])
-            if tip not in tips:
-                tips.append(tip)                                 # ... to the start of its block
+            kind = "people" if EXPERIENCE_WORDS.search(_plain(html[end:min(block_end, end + 200)])[:60]) else "info"
+        icon = _mark(kind, TIPS[kind])
+        after = _plain(html[end:min(block_end, end + 600)])
+        if html.rfind("<strong>", block_start, m.start()) > html.rfind("</strong>", block_start, m.start()):
+            moves.append((m.start(), end, icon))                 # «موارد ⚠️» names the sign itself
             continue
-        icons.append((m.start(), end, kind, tip))
-        if nothing_after:   # the icon closes the sentence before it
+        if not after or after[0] in "←|—":                       # already at the end of its sentence
             stops = [i for i in _stops(html, block_start, m.start()) if _plain(html[i + 1:m.start()])]
             r = (stops[-1] + 1 if stops else block_start, end)
-        else:               # the icon opens the sentence after it
+            moves.append((m.start(), end, icon))
+        else:                                                    # opens a sentence: move it to its end
+            while end < len(html) and html[end] == " ":
+                end += 1
             stops = _stops(html, end, block_end)
-            r = (m.start(), stops[0] + 1 if stops else block_end)
+            r = (end, stops[0] + 1 if stops else block_end)
+            moves.append((m.start(), end, ""))
+            moves.append((r[1], r[1], "\u00a0" + icon))
         while r[0] < r[1] and html[r[0]].isspace():
             r = (r[0] + 1, r[1])
-        ranges.append((r, kind, tip))
-    # warnings first (outermost), then whole, non-overlapping, well-formed sentences, then icons
+        ranges.append((r, kind))
+    # edits: (position, order, end, text); at one position: closing tags, then icons, then openings
     edits, last_end = [], -1
-    for (start, end), tips in blocks.items():
-        marks = "".join(_mark("warn", t) for t in tips)
-        if _balanced(html[start:end]):
-            edits.append((start, f'<span class="isl-note isl-note--warn isl-note--block">{marks} '))
-            edits.append((end, "</span>"))
-        else:
-            edits.append((start, marks + " "))
-    for (start, end), kind, tip in ranges:
+    for (start, end), kind in ranges:
         if start < last_end or not _balanced(html[start:end]):
             continue
-        edits.append((start, f'<span class="isl-note isl-note--{kind}">'))
-        edits.append((end, "</span>"))
+        edits.append((start, 2, start, f'<span class="isl-note isl-note--{kind}">'))
+        edits.append((end, 1, end, "</span>"))
         last_end = end
-    for start, end, kind, tip in icons:
-        edits.append((start, ("icon", end, _mark(kind, tip) if kind else "")))
-    edits.sort(key=lambda e: (e[0], 0 if e[1] == "</span>" else 1 if isinstance(e[1], str) and "isl-note--block" in e[1] else 2))
+    for start, end, text in moves:
+        edits.append((start, 0 if start == end else 0, end, text))
+    edits.sort(key=lambda e: (e[0], e[1]))
     out, pos = [], 0
-    for at, what in edits:
-        out.append(html[pos:at])
-        if isinstance(what, tuple):
-            out.append(what[2])
-            pos = what[1]
-        else:
-            out.append(what)
-            pos = at
+    for at, _, end, text in edits:
+        out.append(html[pos:max(pos, at)])
+        out.append(text)
+        pos = max(pos, end)
     out.append(html[pos:])
     return "".join(out)
 
