@@ -181,14 +181,10 @@ def _meta_alert(kind, body):
             parts.append(part.strip())
             continue
         key, value = m.group(1), DATE.sub(_date, m.group(2))
-        if key.startswith(("تاریخ آخرین بررسی", "Last reviewed")):
-            parts.append(f"بررسی‌شده: {value}")
-        elif key.startswith(("بخش", "Section")):
-            continue                                  # the side menu already shows the section
-        elif "منابع" in key or "Accessed" in key:
-            parts.append(f"منابع: {value}")
-        else:
-            parts.append(f"{key}: {value}")
+        # One date only: when the links were last opened and the page checked against them.
+        # (The section is in the side menu; the content review date is not shown.)
+        if "منابع" in key or "Accessed" in key:
+            parts.append(f"آخرین بررسی پیوندها و تطابق مطالب با منابع: {value}")
     return " · ".join(parts) + "\n{: .isl-meta }\n\n"
 
 
@@ -316,7 +312,8 @@ def _page_head(html):
         title = first.group(1) if first else "این کتابچه فقط راهنماست — نه قانون و نه مشاوره رسمی"
         rest = lead[first.end():] if first else lead
         note = ('<details class="isl-warn"><summary><span class="isl-warn__icon" aria-hidden="true">⚠</span>'
-                f'<span>{title}</span></summary><p>{rest}</p></details>')
+                f'<span>{title}</span></summary><p>{rest}</p><!--isl-open--></details>')
+        note = '<div class="isl-warnbox">' + note + "</div>"
         html = html[: about.start()] + html[about.end():]
     actions = re.search(r'<p class="isl-about__links">(.*?)</p>\s*', html, re.S)
     tools = ""
@@ -325,6 +322,8 @@ def _page_head(html):
         html = re.sub(r'<div class="isl-about" id="isl-about">\s*</div>', "", html)   # nothing left in it
         tools = (f'<p class="isl-open"><span class="isl-open__k">{_svg("edit")}کتابچه آزاد؛ شما هم می‌توانید:</span> '
                  f'{re.sub(r"\s*·\s*", "", actions.group(1))}</p>')
+    if tools and "<!--isl-open-->" in note:   # the page's actions sit inside the red box
+        note, tools = note.replace("<!--isl-open-->", tools), ""
     head = f'<div class="isl-pagehead"><p class="isl-meta">{meta.group(1)}</p>{tools}{note}</div>'
     h1 = html.find("</h1>")
     return html if h1 == -1 else html[: h1 + 5] + head + html[h1 + 5:]
@@ -594,16 +593,6 @@ MARK_ICON = {
     "warn": '<path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
     "people": '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
 }
-# One general tooltip per kind of sign: a reminder to take it into account and look further,
-# not an explanation of the sentence (that is the text's job).
-TIPS = {
-    "warn": "هشدار: این بخش نیازمند تأیید یا تکمیل است. پیش از اقدام، تحقیق بیشتری کنید.",
-    "info": "توضیح تکمیلی ISL: متن رسمی نیست. برای اطمینان، منبع رسمی را هم ببینید.",
-    "people": "تجربه دانشجویان: غیررسمی است و برای همه یکسان نیست.",
-}
-WARN_DEFAULT = TIPS["warn"]
-INFO_DEFAULT = ("info", TIPS["info"])
-EXPERIENCE = TIPS["people"]
 # A label right after the icon names its kind; it moves into the icon and leaves the text.
 MARK_LABELS = {"تجربه دانشجویان": "people", "تجربه عمومی": "people", "تجربه تکراری گروه": "people",
                "توضیح عمومی ISL": "info", "پیشنهاد ISL": "info"}
@@ -611,98 +600,43 @@ LABEL_AFTER = re.compile(r"\s*(?:<strong>)?(" + "|".join(MARK_LABELS) + r")\s*([
 EXPERIENCE_WORDS = re.compile(r"تجربه|تجربی")
 
 
-def _mark(kind, tip):
-    return (f'<span class="isl-mark isl-mark--{kind}" role="img" tabindex="0" aria-label="{tip}" data-tip="{tip}">'
+def _mark(kind, label):
+    return (f'<span class="isl-mark isl-mark--{kind}" role="img" aria-label="{label}">'
             f'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" '
             f'stroke-linecap="round" stroke-linejoin="round">{MARK_ICON[kind]}</svg></span>')
 
 
 BLOCK_END = ("</li>", "</p>", "</td>", "</th>", "<li", "<ul", "<ol", "<p>", "<p ")
-BLOCK_START = ("<li>", "<li ", "<p>", "<p ", "<td>", "<td ", "<th", "</ul>", "</ol>")
-STOP = re.compile(r"(?<![A-Za-z])[.؟!](?=\s|<|$)|(?<=[A-Za-z]{2})[.](?=\s+[\u0600-\u06FF]|<|$)")
-VOID = {"br", "img", "hr", "input", "wbr"}
 
 
-def _balanced(fragment):
-    stack = []
-    for tag in re.finditer(r"<(/?)([a-zA-Z][\w-]*)[^>]*?(/?)>", fragment):
-        name = tag.group(2).lower()
-        if tag.group(3) or name in VOID:
-            continue
-        if tag.group(1):
-            if not stack or stack.pop() != name:
-                return False
-        else:
-            stack.append(name)
-    return not stack
-
-
-def _stops(html, start, end):
-    """Sentence ends (., ؟, !) in the text between start and end, not inside tags."""
-    out = []
-    for m in STOP.finditer(html, start, end):
-        if html.rfind("<", 0, m.start()) > html.rfind(">", 0, m.start()):
-            continue
-        out.append(m.start())
-    return out
+LEGEND_TEXT = {"warn": "نیازمند تأیید یا تکمیل", "info": "توضیح تکمیلی ISL", "people": "تجربه دانشجویان"}
 
 
 def _marks(html):
-    """Each ℹ️ / ⚠️ in the text (not in tag attributes) → a small icon with a general tooltip,
-    always at the END of the sentence it belongs to (the sentence after a leading sign, the
-    one before a trailing sign). Pointing at the icon lights up that sentence."""
-    moves, ranges = [], []
+    """Each ℹ️ / ⚠️ in the text (not in tag attributes) → a small icon in the same place: as
+    written in the handbook, the sign stands before the sentence it is about. No tooltip."""
+    out, pos, used = [], 0, []
     for m in re.finditer("ℹ️|⚠️", html):
-        if html.rfind("<", 0, m.start()) > html.rfind(">", 0, m.start()):
+        if m.start() < pos or html.rfind("<", 0, m.start()) > html.rfind(">", 0, m.start()):
             continue
         end = m.end()
         block_end = min([i for i in (html.find(t, end) for t in BLOCK_END) if i != -1] or [len(html)])
-        block_start = max([html.rfind(t, 0, m.start()) for t in BLOCK_START] + [0])
-        block_start = html.find(">", block_start) + 1 if block_start else 0
         label = LABEL_AFTER.match(html, end)
         if m.group(0) == "⚠️":
             kind = "warn"
         elif label:
             kind, end = MARK_LABELS[label.group(1)], label.end()
+            out.append(html[pos:m.start()] + _mark(kind, LEGEND_TEXT[kind]) + " ")
+            pos = end
+            used.append(kind)
+            continue
         else:
             kind = "people" if EXPERIENCE_WORDS.search(_plain(html[end:min(block_end, end + 200)])[:60]) else "info"
-        icon = _mark(kind, TIPS[kind])
-        after = _plain(html[end:min(block_end, end + 600)])
-        if html.rfind("<strong>", block_start, m.start()) > html.rfind("</strong>", block_start, m.start()):
-            moves.append((m.start(), end, icon))                 # «موارد ⚠️» names the sign itself
-            continue
-        if not after or after[0] in "←|—":                       # already at the end of its sentence
-            stops = [i for i in _stops(html, block_start, m.start()) if _plain(html[i + 1:m.start()])]
-            r = (stops[-1] + 1 if stops else block_start, end)
-            moves.append((m.start(), end, icon))
-        else:                                                    # opens a sentence: move it to its end
-            while end < len(html) and html[end] == " ":
-                end += 1
-            stops = _stops(html, end, block_end)
-            r = (end, stops[0] + 1 if stops else block_end)
-            moves.append((m.start(), end, ""))
-            moves.append((r[1], r[1], "\u00a0" + icon))
-        while r[0] < r[1] and html[r[0]].isspace():
-            r = (r[0] + 1, r[1])
-        ranges.append((r, kind))
-    # edits: (position, order, end, text); at one position: closing tags, then icons, then openings
-    edits, last_end = [], -1
-    for (start, end), kind in ranges:
-        if start < last_end or not _balanced(html[start:end]):
-            continue
-        edits.append((start, 2, start, f'<span class="isl-note isl-note--{kind}">'))
-        edits.append((end, 1, end, "</span>"))
-        last_end = end
-    for start, end, text in moves:
-        edits.append((start, 0 if start == end else 0, end, text))
-    edits.sort(key=lambda e: (e[0], e[1]))
-    out, pos = [], 0
-    for at, _, end, text in edits:
-        out.append(html[pos:max(pos, at)])
-        out.append(text)
-        pos = max(pos, end)
-    out.append(html[pos:])
-    return "".join(out)
+        out.append(html[pos:m.start()] + _mark(kind, LEGEND_TEXT[kind]))
+        pos = end
+        used.append(kind)
+    html = "".join(out) + html[pos:]
+    return html
 
 
 # «← [۲۶. مرکز زبان دانشگاه](…)» — a pointer to another page of the handbook — becomes one
@@ -710,11 +644,15 @@ def _marks(html):
 XREF = re.compile(r'←\s*<a href="(?!https?:|#)([^"]+)"([^>]*)>(.*?)</a>', re.S)
 
 
-def _xref(m):
-    title = _plain(m.group(3))
+XREF_NEXT = re.compile(r'(<a class="isl-more"[^>]*>.*?</a>)(\s*[؛،,]\s*|\s+و\s+)<a href="(?!https?:|#)([^"]+)"([^>]*)>(.*?)</a>', re.S)
+
+
+def _xref(m, first=1):
+    href, attrs, text = m.group(first), m.group(first + 1), m.group(first + 2)
+    title = _plain(text)
     num = re.match(r"([۰-۹0-9]+)\.\s*(.*)", title)
     tip = f"صفحه {num.group(1)}: {num.group(2)}" if num else title
-    return (f'<a class="isl-more" href="{m.group(1)}"{m.group(2)} data-tip="{htmllib.escape(tip)}" '
+    return (f'<a class="isl-more" href="{href}"{attrs} data-tip="{htmllib.escape(tip)}" '
             f'aria-label="بیشتر — {htmllib.escape(tip)}">بیشتر<span aria-hidden="true">←</span></a>')
 
 
@@ -751,6 +689,10 @@ def on_post_page(output, page, config, **kwargs):
         if start != -1 and end > start:
             body = _marks(_citations(output[start:end]))
             body = XREF.sub(_xref, body)
+            while True:   # «← [A](…)؛ [B](…)»: the second page link becomes a «بیشتر» too
+                body, n = XREF_NEXT.subn(lambda m: m.group(1) + m.group(2) + _xref(m, 3), body)
+                if not n:
+                    break
             output = output[:start] + body + output[end:]
     output = _new_tab(output, config["site_url"] or "")
     # a new build gets new URLs for our own styles and scripts, so no browser mixes a fresh

@@ -27,6 +27,7 @@ PAGE_NOISE = [
     re.compile(r"<p>تاریخ آخرین بررسی:.*?</p>", re.S),               # per-page dates
     re.compile(r"در این صفحه\s*<ol>.*?</ol>", re.S),                  # the page's own table of contents
     re.compile(r"<p>بررسی‌شده:.*?</p>", re.S),                        # quiet line under the title
+    re.compile(r"<p>آخرین بررسی پیوندها و تطابق مطالب با منابع:.*?</p>", re.S),
     re.compile(r"⚠?این کتابچه فقط راهنما و حاصل تجربه دانشجویان است — نه قانون و نه مشاوره رسمی(?!\.)"),  # red note under the title
     re.compile(r"فهرست \S+ منبع و نتیجه بررسی پیوندها|فهرست منابع(?= )"),  # folded sources
     re.compile(r"<p>این کتابچه فقط راهنما و حاصل تجربه دانشجویان است.*?</p>", re.S),  # disclaimer, top and end

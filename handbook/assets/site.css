@@ -385,17 +385,7 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
 
 /* The sentence an icon is about: softly tinted together with its icon, so it is clear
    whether the icon belongs to the sentence before or after it (tools/mkdocs_hooks.py _marks). */
-.md-typeset .isl-note { --isl-note: 47, 125, 140; border-radius: 0.25em; transition: background 0.15s ease, box-shadow 0.15s ease; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-.md-typeset .isl-note--warn { --isl-note: 199, 125, 10; }
-.md-typeset .isl-note--people { --isl-note: 122, 92, 196; }
 /* nothing shows at rest; pointing at (or tabbing to) the icon lights up its sentence */
-.md-typeset .isl-note:has(> .isl-mark:hover), .md-typeset .isl-note:has(> .isl-mark:focus-visible) { background: rgba(var(--isl-note), 0.12); box-shadow: 0 0 0 0.15em rgba(var(--isl-note), 0.12); }
-.md-typeset .isl-note > .isl-mark:first-child { margin-inline-start: 0; }
-.md-typeset .isl-note > .isl-mark:last-child { margin-inline-end: 0; }
-[data-md-color-scheme="slate"] .md-typeset .isl-note--info { --isl-note: 108, 195, 209; }
-[data-md-color-scheme="slate"] .md-typeset .isl-note--warn { --isl-note: 240, 181, 74; }
-[data-md-color-scheme="slate"] .md-typeset .isl-note--people { --isl-note: 184, 162, 240; }
-@media print { .md-typeset .isl-note { background: none; box-shadow: none; } }
 
 /* Pages without side columns (the home page): keep the comfortable width, not the full screen */
 @media (min-width: 76.25em) {
@@ -408,8 +398,6 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
 .md-content .md-typeset a:not(.isl-cite) { unicode-bidi: plaintext; }
 
 /* A warning is about its whole paragraph / list item: the icon opens the block */
-.md-typeset .isl-note--block > .isl-mark:first-child { margin-inline-end: 0.25em; }
-.md-typeset .isl-note--block:has(> .isl-mark:hover), .md-typeset .isl-note--block:has(> .isl-mark:focus-visible) { background: none; box-shadow: none; }   /* no tint for a whole paragraph */
 
 /* «بیشتر»: the same small button wherever the text points to another page of the handbook */
 .md-typeset a.isl-more { display: inline-flex; align-items: center; gap: 0.25em; margin-inline: 0.2em; padding: 0 0.55em; border-radius: 1em; background: color-mix(in srgb, var(--md-primary-fg-color) 9%, transparent); color: var(--md-primary-fg-color); font-size: 0.86em; font-weight: 600; line-height: 1.7; text-decoration: none; white-space: nowrap; vertical-align: 0.05em; unicode-bidi: isolate; }
@@ -494,5 +482,24 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
 .md-typeset details.isl-srcfold > summary:focus-visible { outline: 2px solid var(--md-accent-fg-color); outline-offset: 4px; border-radius: 0.3rem; }
 @media print { .md-typeset details.isl-srcfold > *:not(summary) { display: block !important; } }
 .md-typeset p.isl-exp-note { margin: -0.3em 0 0.8em; font-size: 0.85em; color: var(--md-default-fg-color--light); }
-.md-footer { margin-top: 3rem; }
 .md-footer-meta .isl-foot__social .isl-foot__by { margin-inline-end: 0.5rem; }
+
+/* Red box under the title: the disclaimer and, in the same box, the page's actions */
+.md-typeset .isl-warnbox { flex-basis: 100%; margin: 0.5rem 0 0; border: 1px solid #f1b9b5; border-inline-start: 4px solid #c62828; border-radius: 0.6rem; background: #fdecea; }
+[dir] .md-typeset .isl-warnbox details.isl-warn { margin: 0; border: 0; border-radius: 0; background: none; }
+.md-typeset .isl-warnbox p.isl-open { margin: 0; padding: 0.2rem 0.9rem 0.85rem; padding-inline-start: 3rem; }
+.md-typeset .isl-warnbox details.isl-warn > p:not(.isl-open) { padding-bottom: 0.6rem; }
+.md-typeset .isl-warnbox .isl-open__k { color: #7f1d1d; }
+.md-typeset .isl-warnbox .isl-open__k .isl-ico { color: #c62828; }
+.md-typeset .isl-warnbox p.isl-open a { border-color: rgba(198, 40, 40, 0.25); background: rgba(255, 255, 255, 0.55); color: #7f1d1d; }
+.md-typeset .isl-warnbox p.isl-open a:hover, .md-typeset .isl-warnbox p.isl-open a:focus-visible { border-color: #c62828; color: #c62828; }
+[data-md-color-scheme="slate"] .md-typeset .isl-warnbox { background: rgba(198, 40, 40, 0.16); border-color: rgba(239, 83, 80, 0.45); border-inline-start-color: #ef5350; }
+[data-md-color-scheme="slate"] .md-typeset .isl-warnbox .isl-open__k, [data-md-color-scheme="slate"] .md-typeset .isl-warnbox p.isl-open a { color: #ffc9c4; }
+[data-md-color-scheme="slate"] .md-typeset .isl-warnbox p.isl-open a { background: rgba(0, 0, 0, 0.15); border-color: rgba(239, 83, 80, 0.4); }
+[data-md-color-scheme="slate"] .md-typeset .isl-warnbox .isl-open__k .isl-ico { color: #ef5350; }
+
+
+/* Less empty space between the last section (the folded sources) and the footer */
+.md-content__inner { padding-bottom: 0.4rem; }
+.md-typeset details.isl-srcfold > summary > h2 { margin-bottom: 0.4em; }
+.md-footer { margin-top: 1rem; }
