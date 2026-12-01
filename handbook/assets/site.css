@@ -389,3 +389,12 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
   .md-sidebar--secondary { width: 11rem; }
 }
 [dir="rtl"] .md-typeset td[dir="ltr"] { text-align: right; }
+
+/* Signature at the end of the «about this page» box (tools/mkdocs_hooks.py, _signature) */
+.md-typeset .isl-sign { display: flex; align-items: center; gap: 0.8rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--md-default-fg-color--lightest); }
+.md-typeset .isl-sign__mark { flex: none; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--md-primary-fg-color); color: #fff; font: 700 0.62rem/1 Roboto, sans-serif; letter-spacing: 0.04em; }
+.md-typeset .isl-sign p { display: flex; flex-direction: column; margin: 0; line-height: 1.6; }
+.md-typeset .isl-sign__by { font-size: 0.64rem; color: var(--md-default-fg-color--lighter); }
+.md-typeset .isl-sign strong { color: var(--md-default-fg-color); font-size: 0.78rem; }
+.md-typeset .isl-sign__de { font-size: 0.66rem; color: var(--md-default-fg-color--light); text-align: right; }
+[data-md-color-scheme="slate"] .md-typeset .isl-sign__mark { background: #4a78b3; }
