@@ -32,7 +32,7 @@ body[data-md-color-scheme="slate"] {
 .md-header { box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08); }
 
 /* Reading comfort */
-.md-typeset { font-size: 0.9rem; line-height: 1.9; }
+.md-typeset { font-size: 0.8rem; line-height: 1.85; }   /* 16px: the standard reading size */
 .md-typeset a { text-underline-offset: 0.18em; }
 
 
@@ -230,13 +230,13 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
    there and an «about this page» block at the end (tools/mkdocs_hooks.py). */
 
 /* Title and the quiet line under it */
-.md-typeset h1 { font-weight: 800; font-size: 1.75em; line-height: 1.45; letter-spacing: 0; color: var(--md-default-fg-color); margin: 0 0 0.35em; }
-.isl-pagehead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.9rem; margin: 0 0 2rem; padding-bottom: 1.1rem; border-bottom: 1px solid var(--md-default-fg-color--lightest); font-size: 0.74rem; color: var(--md-default-fg-color--light); }
+.md-typeset h1 { font-weight: 800; font-size: 1.7em; line-height: 1.45; letter-spacing: 0; color: var(--md-default-fg-color); margin: 0 0 0.35em; }
+.isl-pagehead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.9rem; margin: 0 0 2rem; padding-bottom: 1.1rem; border-bottom: 1px solid var(--md-default-fg-color--lightest); font-size: 0.66rem; color: var(--md-default-fg-color--light); }
 .md-typeset .isl-pagehead p.isl-meta { margin: 0; line-height: 1.8; }
 .md-typeset .isl-pagehead a { color: inherit; text-decoration: underline; text-decoration-color: var(--md-default-fg-color--lighter); }
 .md-typeset .isl-pagehead a:hover { color: var(--md-accent-fg-color); }
 /* «This is a guide, not official advice»: a serious red note, folded to its one sentence */
-.md-typeset details.isl-warn { flex-basis: 100%; margin: 0.5rem 0 0; padding: 0; border: 1px solid #f1b9b5; border-inline-start: 4px solid #c62828; border-radius: 0.6rem; background: #fdecea; color: #7f1d1d; font-size: 0.76rem; box-shadow: none; }
+.md-typeset details.isl-warn { flex-basis: 100%; margin: 0.5rem 0 0; padding: 0; border: 1px solid #f1b9b5; border-inline-start: 4px solid #c62828; border-radius: 0.6rem; background: #fdecea; color: #7f1d1d; font-size: 0.7rem; box-shadow: none; }
 .md-typeset details.isl-warn > summary { display: flex; align-items: center; gap: 0.6rem; min-height: 2.6rem; padding: 0.45rem 0.9rem; padding-inline-end: 2.2rem; background: none; border: 0; color: inherit; font-weight: 700; line-height: 1.7; cursor: pointer; }
 .md-typeset details.isl-warn > summary::before { content: none; display: none; }
 .md-typeset details.isl-warn > summary::after { background-color: currentColor; inset-inline-end: 0.7rem; inset-inline-start: auto; top: 50%; translate: 0 -50%; }
@@ -267,7 +267,7 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
 
 
 /* Notes and warnings: a coloured line at the side, no heavy boxes */
-.md-typeset .admonition, .md-typeset details:not(.isl-warn) { border: 0; border-inline-start: 3px solid; border-radius: 0.4rem; box-shadow: none; font-size: 0.82rem; background: color-mix(in srgb, var(--md-default-fg-color) 3%, transparent); }
+.md-typeset .admonition, .md-typeset details:not(.isl-warn) { border: 0; border-inline-start: 3px solid; border-radius: 0.4rem; box-shadow: none; font-size: 0.74rem; background: color-mix(in srgb, var(--md-default-fg-color) 3%, transparent); }
 .md-typeset .admonition > .admonition-title, .md-typeset details:not(.isl-warn) > summary { background: none; font-weight: 700; }
 .md-typeset .admonition.note { border-color: #4a78b3; }
 .md-typeset .admonition.tip { border-color: #2e8b6a; }
@@ -277,7 +277,7 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
 
 /* Sources: folded, opened when wanted */
 .md-typeset details.isl-sources { border: 0; border-radius: 0; background: none; font-size: inherit; margin: 0.6rem 0 1rem; padding: 0; }
-.md-typeset details.isl-sources > summary { display: inline-flex; align-items: center; min-height: 2.2rem; padding: 0.25rem 1rem; padding-inline-start: 2.2rem; border: 1px solid var(--md-default-fg-color--lighter); border-radius: 2rem; background: none; font-weight: 600; font-size: 0.74rem; color: var(--md-default-fg-color); }
+.md-typeset details.isl-sources > summary { margin: 0; display: inline-flex; align-items: center; min-height: 2.2rem; padding: 0.25rem 1rem; padding-inline-start: 2.2rem; border: 1px solid var(--md-default-fg-color--lighter); border-radius: 2rem; background: none; font-weight: 600; font-size: 0.68rem; color: var(--md-default-fg-color); }
 .md-typeset details.isl-sources > summary::before { background-color: currentColor; inset-inline-start: 0.8rem; top: 50%; translate: 0 -50%; }
 .md-typeset details.isl-sources > summary::after { content: none; }
 .md-typeset details.isl-sources > summary:hover { border-color: var(--md-accent-fg-color); }
@@ -288,7 +288,7 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
 .md-typeset hr { margin: 2.5rem 0 1.5rem; border-bottom-color: var(--md-default-fg-color--lightest); }
 .md-typeset hr + blockquote { border: 0; padding: 0; margin: 0 0 1rem; color: var(--md-default-fg-color--light); font-size: 0.72rem; line-height: 1.7; }
 .md-typeset hr + blockquote p { margin: 0; }
-.md-typeset .isl-about { margin: 1.8rem 0 0; padding: 1.2rem 1.4rem; border-radius: 0.8rem; border: 1px solid var(--md-default-fg-color--lightest); background: color-mix(in srgb, var(--md-default-fg-color) 2.5%, transparent); font-size: 0.74rem; line-height: 1.9; color: var(--md-default-fg-color--light); scroll-margin-top: 4rem; }
+.md-typeset .isl-about { margin: 1.8rem 0 0; padding: 1.2rem 1.4rem; border-radius: 0.8rem; border: 1px solid var(--md-default-fg-color--lightest); background: color-mix(in srgb, var(--md-default-fg-color) 2.5%, transparent); font-size: 0.68rem; line-height: 1.85; color: var(--md-default-fg-color--light); scroll-margin-top: 4rem; }
 .md-typeset .isl-about p { margin: 0; }
 /* the disclaimer: its title on its own line, then plain text */
 .md-typeset .isl-about__lead { padding-bottom: 0.9rem; margin-bottom: 0.9rem !important; border-bottom: 1px solid var(--md-default-fg-color--lightest); }
@@ -301,14 +301,14 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
 /* the facts: four small tiles (tools/mkdocs_hooks.py, _about_tiles) */
 .md-typeset .isl-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.6rem; margin-top: 0.2rem; }
 .md-typeset .isl-tile { padding: 0.75rem 0.9rem; border-radius: 0.7rem; background: var(--md-default-bg-color); border: 1px solid var(--md-default-fg-color--lightest); line-height: 1.75; }
-.md-typeset .isl-tile p, .md-typeset .isl-tile li { margin: 0; font-size: 0.7rem; }
-.md-typeset .isl-tile__k { display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.4rem !important; font-size: 0.68rem; font-weight: 700; color: var(--md-default-fg-color--light); }
+.md-typeset .isl-tile p, .md-typeset .isl-tile li { margin: 0; font-size: 0.66rem; }
+.md-typeset .isl-tile__k { display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.4rem !important; font-size: 0.64rem; font-weight: 700; color: var(--md-default-fg-color--light); }
 .md-typeset .isl-tile__k .isl-ico { color: var(--md-primary-fg-color); }
-.md-typeset .isl-tile p.isl-tile__v { font-size: 0.95rem; font-weight: 700; color: var(--md-default-fg-color); }
-.md-typeset .isl-tile p.isl-tile__note { margin-top: 0.35rem !important; font-size: 0.66rem; color: var(--md-default-fg-color--lighter); }
+.md-typeset .isl-tile p.isl-tile__v { font-size: 0.85rem; font-weight: 700; color: var(--md-default-fg-color); }
+.md-typeset .isl-tile p.isl-tile__note { margin-top: 0.35rem !important; font-size: 0.6rem; color: var(--md-default-fg-color--lighter); }
 .md-typeset .isl-tile ul { list-style: none; margin: 0; padding: 0; }
 .md-typeset .isl-tile li { margin: 0 0 0.25rem; padding: 0; }
-.md-typeset .isl-tile__links a { font-size: 0.72rem; display: inline-flex; align-items: center; gap: 0.45rem; font-weight: 600; text-decoration: none; }
+.md-typeset .isl-tile__links a { font-size: 0.66rem; display: inline-flex; align-items: center; gap: 0.45rem; font-weight: 600; text-decoration: none; }
 .md-typeset .isl-tile__links a:hover { text-decoration: underline; }
 .md-typeset .isl-tile__marks li { display: flex; align-items: center; gap: 0.5rem; }
 .md-typeset .isl-mark { flex: none; width: 1.2rem; text-align: center; }
@@ -321,14 +321,14 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
 /* Side menu (right): minimal — sections and pages with a quiet number before the title, the current page as a soft pill. Markup: tools/mkdocs_hooks.py (_nav_look). */
 .md-sidebar .isl-tail, .md-footer .isl-tail { display: none; }
 .isl-nav-sec, .isl-nav-page { display: grid !important; grid-template-columns: 1.3rem 1fr; align-items: baseline; white-space: normal; line-height: 1.6; }
-.isl-nav-num { color: var(--md-default-fg-color--lighter); font-size: 0.62rem; font-weight: 600; }
+.isl-nav-num { color: var(--md-default-fg-color--lighter); font-size: 0.58rem; font-weight: 600; }
 @media (min-width: 76.25em) {
   .md-sidebar--primary { width: 14rem; }
   .md-nav--primary > .md-nav__title { display: none; }
   [dir] .md-sidebar--primary .md-sidebar__inner { padding-left: 0; padding-right: 0; }
   [dir] .md-nav--primary > .md-nav__list { padding: 0; }
   [dir] .md-sidebar--primary .md-nav__link { margin-left: 0; margin-right: 0; }
-  .md-sidebar--primary .md-nav { font-size: 0.68rem; }
+  .md-sidebar--primary .md-nav { font-size: 0.64rem; }
   .md-sidebar--primary .md-nav__link { margin: 0.05rem 0; padding: 0.3rem 0.6rem; border-radius: 0.5rem; line-height: 1.5; transition: background 0.12s ease, color 0.12s ease; }
   .md-sidebar--primary .md-nav__container { margin: 0.05rem 0; padding: 0; border-radius: 0.5rem; }
   .md-sidebar--primary .md-nav__container > .md-nav__link { margin: 0; }
@@ -340,9 +340,9 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
   .md-sidebar--primary .md-nav[data-md-level="1"] .md-nav__link { color: var(--md-default-fg-color--light); }
   .md-sidebar--primary .md-nav__link--active, .md-sidebar--primary .md-nav[data-md-level="1"] .md-nav__link--active { color: var(--md-primary-fg-color); font-weight: 700; background: color-mix(in srgb, var(--md-primary-fg-color) 7%, transparent); }
   .md-sidebar--primary .md-nav__link--active .isl-nav-num { color: inherit; }
-  .md-sidebar--secondary .md-nav { font-size: 0.66rem; }
+  .md-sidebar--secondary .md-nav { font-size: 0.62rem; }
   .md-sidebar--secondary .md-nav__link { margin-top: 0.15em; padding-block: 0.3em; line-height: 1.55; }
-  .md-sidebar--secondary .md-nav__title { font-size: 0.66rem; color: var(--md-default-fg-color--light); font-weight: 700; padding-top: 0; }
+  .md-sidebar--secondary .md-nav__title { font-size: 0.62rem; color: var(--md-default-fg-color--light); font-weight: 700; padding-top: 0; }
 }
 [data-md-color-scheme="slate"] .md-sidebar--primary .md-nav__link--active, [data-md-color-scheme="slate"] .md-sidebar--primary .md-nav[data-md-level="1"] .md-nav__link--active { color: #9ec3f0; }
 @media (prefers-reduced-motion: reduce) { .md-sidebar--primary .md-nav__link { transition: none; } }
@@ -383,9 +383,9 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
 .md-typeset .isl-sign { display: flex; align-items: center; gap: 0.8rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--md-default-fg-color--lightest); }
 .md-typeset .isl-sign__mark { flex: none; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--md-primary-fg-color); color: #fff; font: 700 0.62rem/1 Roboto, sans-serif; letter-spacing: 0.04em; }
 .md-typeset .isl-sign p { display: flex; flex-direction: column; margin: 0; line-height: 1.6; }
-.md-typeset .isl-sign__by { font-size: 0.64rem; color: var(--md-default-fg-color--lighter); }
-.md-typeset .isl-sign strong { color: var(--md-default-fg-color); font-size: 0.78rem; }
-.md-typeset .isl-sign__de { font-size: 0.66rem; color: var(--md-default-fg-color--light); text-align: right; }
+.md-typeset .isl-sign__by { font-size: 0.6rem; color: var(--md-default-fg-color--lighter); }
+.md-typeset .isl-sign strong { color: var(--md-default-fg-color); font-size: 0.72rem; }
+.md-typeset .isl-sign__de { font-size: 0.62rem; color: var(--md-default-fg-color--light); text-align: right; }
 [data-md-color-scheme="slate"] .md-typeset .isl-sign__mark { background: #4a78b3; }
 
 /* ===== Tables: full width of the text column, light and minimal ================
@@ -393,8 +393,8 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
    table would get too wide, assets/tables.js lets a column wrap again. */
 .md-typeset .md-typeset__scrollwrap { margin: 1em 0 1.4em; }
 .md-typeset .md-typeset__table { display: block; width: 100%; max-width: 100%; padding: 0; }
-.md-typeset table:not([class]) { display: table; width: 100%; margin: 0; border: 0; border-collapse: collapse; border-radius: 0; box-shadow: none; background: none; font-size: 0.76rem; line-height: 1.75; }
-.md-typeset table:not([class]) th { padding: 0 0.65em 0.6em; background: none; border: 0; border-bottom: 1px solid var(--md-default-fg-color--lighter); font-size: 0.68rem; font-weight: 700; color: var(--md-default-fg-color--light); vertical-align: bottom; text-align: start; }
+.md-typeset table:not([class]) { display: table; width: 100%; margin: 0; border: 0; border-collapse: collapse; border-radius: 0; box-shadow: none; background: none; font-size: 0.7rem; line-height: 1.75; }
+.md-typeset table:not([class]) th { padding: 0 0.65em 0.6em; background: none; border: 0; border-bottom: 1px solid var(--md-default-fg-color--lighter); font-size: 0.62rem; font-weight: 700; color: var(--md-default-fg-color--light); vertical-align: bottom; text-align: start; }
 .md-typeset table:not([class]) td { padding: 0.75em 0.65em; border: 0; border-bottom: 1px solid var(--md-default-fg-color--lightest); vertical-align: top; }
 .md-typeset table:not([class]) tbody tr:last-child td { border-bottom: 0; }
 .md-typeset table:not([class]) th:first-child, .md-typeset table:not([class]) td:first-child { padding-inline-start: 0.2em; }
@@ -420,12 +420,12 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
 [data-md-color-scheme="slate"] .md-typeset .isl-mark--info { color: #6cc3d1; }
 [data-md-color-scheme="slate"] .md-typeset .isl-mark--warn { color: #f0b54a; }
 [data-md-color-scheme="slate"] .md-typeset .isl-mark--people { color: #b8a2f0; }
-.isl-tip { position: fixed; z-index: 10; max-width: 20rem; padding: 0.45rem 0.75rem; border-radius: 0.45rem; background: #1f2937; color: #fff; font-size: 0.66rem; line-height: 1.8; pointer-events: none; opacity: 0; transition: opacity 0.12s ease; direction: rtl; font-family: inherit; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2); }
+.isl-tip { position: fixed; z-index: 10; max-width: 20rem; padding: 0.45rem 0.75rem; border-radius: 0.45rem; background: #1f2937; color: #fff; font-size: 0.62rem; line-height: 1.8; pointer-events: none; opacity: 0; transition: opacity 0.12s ease; direction: rtl; font-family: inherit; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2); }
 .isl-tip.is-on { opacity: 1; }
 [data-md-color-scheme="slate"] .isl-tip { background: #e5e7eb; color: #111827; }
 .md-typeset .isl-key { flex: none; width: 1.4rem; text-align: center; }
 @media print { .isl-tip { display: none; } }
-.md-typeset .isl-tile li.isl-tile__hint { display: block; margin-top: 0.35rem; font-size: 0.64rem; color: var(--md-default-fg-color--lighter); }
+.md-typeset .isl-tile li.isl-tile__hint { display: block; margin-top: 0.35rem; font-size: 0.6rem; color: var(--md-default-fg-color--lighter); }
 
 /* The sentence an icon is about: softly tinted together with its icon, so it is clear
    whether the icon belongs to the sentence before or after it (tools/mkdocs_hooks.py _marks). */
@@ -439,3 +439,8 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
 [data-md-color-scheme="slate"] .md-typeset .isl-note--warn { --isl-note: 240, 181, 74; }
 [data-md-color-scheme="slate"] .md-typeset .isl-note--people { --isl-note: 184, 162, 240; }
 @media print { .md-typeset .isl-note { background: none; text-decoration: none; } }
+
+/* Pages without side columns (the home page): keep the comfortable width, not the full screen */
+@media (min-width: 76.25em) {
+  .md-main__inner:has(> .md-sidebar--primary[hidden]):has(> .md-sidebar--secondary[hidden]) > .md-content { max-width: 61rem; margin-inline: auto; }
+}
