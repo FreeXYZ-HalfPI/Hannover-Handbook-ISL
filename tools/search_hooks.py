@@ -32,6 +32,7 @@ PAGE_NOISE = [
     re.compile(r"<p>این کتابچه فقط راهنما و حاصل تجربه دانشجویان است.*?</p>", re.S),  # disclaimer, top and end
     re.compile(r"<p>(?:آخرین به‌روزرسانی این صفحه:|به‌روزرسانی )[^<]*</p>", re.S),    # «about this page»
     re.compile(r"<p>نشانه‌ها:.*?</p>", re.S),
+    re.compile(r"<p>گزارش خطا یا پیوند خراب · .*?</p>", re.S),          # page actions line
 ]
 COMMON = 8       # a paragraph or list found on this many pages or more is boilerplate
 COMMON_NOTE = 5  # a paragraph repeated this often is a standard note (e.g. the medical disclaimer)
