@@ -67,11 +67,15 @@ def _disclaimer(match):
     out = ['<div class="isl-about" id="isl-about" markdown="1">', ""]
     if title:
         out += [f"**{title}.** {rest.pop(0) if rest else ''}", "{: .isl-about__lead }", ""]
-    if links:   # «💬 درباره این صفحه: [🐞 …](…) · [💡 …](…)» → a row of quiet buttons
-        found = re.findall(r"\[([^\]]+)\]\(([^)]+)\)", links)
-        out += [" ".join(f"[{re.sub(r'^[^\w]+', '', t).strip()}]({u})" for t, u in found),
-                "{: .isl-about__links }", ""]
-    out += [_about_tiles(updated, rest), ""]
+    # The end of the page is one quiet line: what you can do about this page (report, idea,
+    # experience, edit, list of changes) and, on the other side, the signature. Updated date
+    # is already under the title; licence and Telegram/GitHub are in the site footer.
+    if links:
+        found = [(re.sub(r"^[^\w]+", "", t).strip(), u) for t, u in re.findall(r"\[([^\]]+)\]\(([^)]+)\)", links)]
+        changes = next((MD_LINK.search(p) for p in rest if "CHANGELOG" in p), None)
+        if changes:
+            found.append(("فهرست تغییرات", _gh(changes.group(2))))
+        out += [" · ".join(f"[{t}]({u})" for t, u in found), "{: .isl-about__links }", ""]
     out += ["</div>", ""]
     _about[0] = "\n".join(out) + "\n"
     return ALERT.sub(lambda m: _admonition(m.group(1), m.group(2)), block[first.end():])
@@ -85,6 +89,7 @@ ICON = {   # small line icons (Feather, MIT) for the «about this page» tiles
     "unlock": '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/>',
     "bell": '<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',
     "info": '<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>',
+    "edit": '<path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>',
 }
 MD_LINK = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
 
@@ -222,7 +227,7 @@ def _meta_alert(kind, body):
         if key.startswith(("تاریخ آخرین بررسی", "Last reviewed")):
             parts.append(f"بررسی‌شده: {value}")
         elif key.startswith(("بخش", "Section")):
-            parts.append(value)
+            continue                                  # the side menu already shows the section
         elif "منابع" in key or "Accessed" in key:
             parts.append(f"منابع: {value}")
         else:
@@ -356,7 +361,13 @@ def _page_head(html):
         note = ('<details class="isl-warn"><summary><span class="isl-warn__icon" aria-hidden="true">⚠</span>'
                 f'<span>{title}</span></summary><p>{rest}</p></details>')
         html = html[: about.start()] + html[about.end():]
-    head = f'<div class="isl-pagehead"><p class="isl-meta">{meta.group(1)}</p>{note}</div>'
+    actions = re.search(r'<p class="isl-about__links">(.*?)</p>\s*', html, re.S)
+    tools = ""
+    if actions:   # «this is an open handbook — you can help»: right under the title
+        html = html[: actions.start()] + html[actions.end():]
+        tools = (f'<p class="isl-open"><span class="isl-open__k">{_svg("edit")}کتابچه آزاد؛ شما هم می‌توانید:</span> '
+                 f'{actions.group(1)}</p>')
+    head = f'<div class="isl-pagehead"><p class="isl-meta">{meta.group(1)}</p>{tools}{note}</div>'
     h1 = html.find("</h1>")
     return html if h1 == -1 else html[: h1 + 5] + head + html[h1 + 5:]
 

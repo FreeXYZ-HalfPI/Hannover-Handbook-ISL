@@ -288,34 +288,8 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
 .md-typeset hr { margin: 2.5rem 0 1.5rem; border-bottom-color: var(--md-default-fg-color--lightest); }
 .md-typeset hr + blockquote { border: 0; padding: 0; margin: 0 0 1rem; color: var(--md-default-fg-color--light); font-size: 0.72rem; line-height: 1.7; }
 .md-typeset hr + blockquote p { margin: 0; }
-.md-typeset .isl-about { margin: 1.8rem 0 0; padding: 1.2rem 1.4rem; border-radius: 0.8rem; border: 1px solid var(--md-default-fg-color--lightest); background: color-mix(in srgb, var(--md-default-fg-color) 2.5%, transparent); font-size: 0.68rem; line-height: 1.85; color: var(--md-default-fg-color--light); scroll-margin-top: 4rem; }
-.md-typeset .isl-about p { margin: 0; }
-/* the disclaimer: its title on its own line, then plain text */
-.md-typeset .isl-about__lead { padding-bottom: 0.9rem; margin-bottom: 0.9rem !important; border-bottom: 1px solid var(--md-default-fg-color--lightest); }
-.md-typeset .isl-about__lead > strong:first-child { display: block; margin-bottom: 0.25rem; color: var(--md-default-fg-color); font-size: 1.05em; font-weight: 700; }
-.md-typeset .isl-about__lead > strong:not(:first-child) { font-weight: 600; color: inherit; }
-/* report / idea / experience / edit: a row of quiet buttons */
-.md-typeset .isl-about__links { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1rem !important; }
-.md-typeset .isl-about__links a { display: inline-flex; align-items: center; min-height: 2rem; padding: 0.15rem 0.85rem; border: 1px solid var(--md-default-fg-color--lighter); border-radius: 2rem; color: var(--md-default-fg-color); font-weight: 600; text-decoration: none; background: var(--md-default-bg-color); }
-.md-typeset .isl-about__links a:hover, .md-typeset .isl-about__links a:focus-visible { border-color: var(--md-accent-fg-color); color: var(--md-accent-fg-color); }
-/* the facts: four small tiles (tools/mkdocs_hooks.py, _about_tiles) */
-.md-typeset .isl-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.6rem; margin-top: 0.2rem; }
-.md-typeset .isl-tile { padding: 0.75rem 0.9rem; border-radius: 0.7rem; background: var(--md-default-bg-color); border: 1px solid var(--md-default-fg-color--lightest); line-height: 1.75; }
-.md-typeset .isl-tile p, .md-typeset .isl-tile li { margin: 0; font-size: 0.66rem; }
-.md-typeset .isl-tile__k { display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.4rem !important; font-size: 0.64rem; font-weight: 700; color: var(--md-default-fg-color--light); }
-.md-typeset .isl-tile__k .isl-ico { color: var(--md-primary-fg-color); }
-.md-typeset .isl-tile p.isl-tile__v { font-size: 0.85rem; font-weight: 700; color: var(--md-default-fg-color); }
-.md-typeset .isl-tile p.isl-tile__note { margin-top: 0.35rem !important; font-size: 0.6rem; color: var(--md-default-fg-color--lighter); }
-.md-typeset .isl-tile ul { list-style: none; margin: 0; padding: 0; }
-.md-typeset .isl-tile li { margin: 0 0 0.25rem; padding: 0; }
-.md-typeset .isl-tile__links a { font-size: 0.66rem; display: inline-flex; align-items: center; gap: 0.45rem; font-weight: 600; text-decoration: none; }
-.md-typeset .isl-tile__links a:hover { text-decoration: underline; }
-.md-typeset .isl-tile__marks li { display: flex; align-items: center; gap: 0.5rem; }
 .md-typeset .isl-mark { flex: none; width: 1.2rem; text-align: center; }
 .isl-ico { flex: none; width: 1em; height: 1em; }
-@media (min-width: 60em) { .md-typeset .isl-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-[data-md-color-scheme="slate"] .md-typeset .isl-tile__k .isl-ico { color: #9ec3f0; }
-.md-typeset .isl-about:target { outline: 2px solid var(--md-accent-fg-color); outline-offset: 2px; }
 .isl-comments { border-radius: 0.6rem; }
 
 /* Side menu (right): minimal — sections and pages with a quiet number before the title, the current page as a soft pill. Markup: tools/mkdocs_hooks.py (_nav_look). */
@@ -379,14 +353,6 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
 }
 [dir="rtl"] .md-typeset td[dir="ltr"] { text-align: right; }
 
-/* Signature at the end of the «about this page» box (tools/mkdocs_hooks.py, _signature) */
-.md-typeset .isl-sign { display: flex; align-items: center; gap: 0.8rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--md-default-fg-color--lightest); }
-.md-typeset .isl-sign__mark { flex: none; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--md-primary-fg-color); color: #fff; font: 700 0.62rem/1 Roboto, sans-serif; letter-spacing: 0.04em; }
-.md-typeset .isl-sign p { display: flex; flex-direction: column; margin: 0; line-height: 1.6; }
-.md-typeset .isl-sign__by { font-size: 0.6rem; color: var(--md-default-fg-color--lighter); }
-.md-typeset .isl-sign strong { color: var(--md-default-fg-color); font-size: 0.72rem; }
-.md-typeset .isl-sign__de { font-size: 0.62rem; color: var(--md-default-fg-color--light); text-align: right; }
-[data-md-color-scheme="slate"] .md-typeset .isl-sign__mark { background: #4a78b3; }
 
 /* ===== Tables: full width of the text column, light and minimal ================
    A short cell (a name, a date — class from tools/mkdocs_hooks.py) never wraps; if the
@@ -425,7 +391,6 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
 [data-md-color-scheme="slate"] .isl-tip { background: #e5e7eb; color: #111827; }
 .md-typeset .isl-key { flex: none; width: 1.4rem; text-align: center; }
 @media print { .isl-tip { display: none; } }
-.md-typeset .isl-tile li.isl-tile__hint { display: block; margin-top: 0.35rem; font-size: 0.6rem; color: var(--md-default-fg-color--lighter); }
 
 /* The sentence an icon is about: softly tinted together with its icon, so it is clear
    whether the icon belongs to the sentence before or after it (tools/mkdocs_hooks.py _marks). */
@@ -468,3 +433,27 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
 @media (min-width: 60em) { html { font-size: 117.5%; } }
 @media (min-width: 100em) { html { font-size: 129%; } }
 @media (min-width: 125em) { html { font-size: 141%; } }
+
+/* End of a page: one quiet line — actions on this page, and the signature (tools/mkdocs_hooks.py) */
+.md-typeset .isl-about { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem 1.5rem; margin: 2.2rem 0 0; padding: 1rem 0 0; border-top: 1px solid var(--md-default-fg-color--lightest); font-size: 0.66rem; color: var(--md-default-fg-color--light); scroll-margin-top: 4rem; }
+.md-typeset .isl-about p { margin: 0; }
+.md-typeset .isl-about__links { color: var(--md-default-fg-color--lighter); }
+.md-typeset .isl-about__links a { color: var(--md-default-fg-color--light); }
+.md-typeset .isl-about__links a:hover { color: var(--md-accent-fg-color); }
+.md-typeset .isl-sign { display: flex; align-items: center; gap: 0.55rem; }
+.md-typeset .isl-sign__mark { flex: none; display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--md-primary-fg-color); color: #fff; font: 700 0.5rem/1 Roboto, sans-serif; letter-spacing: 0.04em; }
+.md-typeset .isl-sign p { display: flex; flex-direction: column; line-height: 1.5; }
+.md-typeset .isl-sign__by { font-size: 0.58rem; color: var(--md-default-fg-color--lighter); }
+.md-typeset .isl-sign strong { font-size: 0.66rem; color: var(--md-default-fg-color); }
+.md-typeset .isl-sign__de { font-size: 0.58rem; color: var(--md-default-fg-color--lighter); text-align: right; }
+[data-md-color-scheme="slate"] .md-typeset .isl-sign__mark { background: #4a78b3; }
+.md-typeset .isl-about__lead { flex-basis: 100%; line-height: 1.8; }   /* home page only: no red note there */
+.md-typeset .isl-about__lead > strong:first-child { color: var(--md-default-fg-color); }
+
+/* Under the title: «an open handbook — you can help» with the page's actions */
+.md-typeset .isl-pagehead p.isl-open { flex-basis: 100%; margin: 0; line-height: 1.9; color: var(--md-default-fg-color--lighter); }
+.md-typeset .isl-open__k { display: inline-flex; align-items: center; gap: 0.3rem; margin-inline-end: 0.2rem; color: var(--md-default-fg-color--light); font-weight: 600; }
+.md-typeset .isl-open__k .isl-ico { color: var(--md-primary-fg-color); }
+.md-typeset .isl-pagehead p.isl-open a { color: var(--md-typeset-a-color); text-decoration: none; }
+.md-typeset .isl-pagehead p.isl-open a:hover { text-decoration: underline; }
+[data-md-color-scheme="slate"] .md-typeset .isl-open__k .isl-ico { color: #9ec3f0; }
