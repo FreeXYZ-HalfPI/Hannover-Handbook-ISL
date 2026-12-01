@@ -238,8 +238,6 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
   .md-header__button { padding: 0.5rem; }
 }
 @media (max-width: 44.9375em) {
-  .md-typeset { font-size: 0.95rem; line-height: 1.9; }
-  .md-typeset h1 { font-size: 1.45em; }
   .md-typeset .isl-hero { margin-inline: -0.4rem; padding: 1.4rem 1rem 1.2rem; }
   .md-typeset .isl-hero h1 { font-size: 1.5rem; }
   .md-typeset .isl-hero__sub, .isl-search-btn__hint { display: none; }
@@ -280,11 +278,16 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
 .md-typeset h1 { font-weight: 800; font-size: 1.7em; line-height: 1.45; letter-spacing: 0; color: var(--md-default-fg-color); margin: 0 0 0.35em; }
 .isl-pagehead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.9rem; margin: 0 0 2rem; padding-bottom: 1.1rem; border-bottom: 1px solid var(--md-default-fg-color--lightest); font-size: 0.66rem; color: var(--md-default-fg-color--light); }
 .md-typeset .isl-pagehead p.isl-meta { margin: 0; line-height: 1.8; }
-/* Phones: no empty band between the page head and the first heading */
-@media (max-width: 59.9375em) {
-  .isl-pagehead { margin-bottom: 1.3rem; }
-  .md-typeset .isl-pagehead + :is(h2, h3, details) { margin-top: 0; }
-  .md-typeset .isl-pagehead + details > summary > h2 { margin-top: 0; }
+/* No empty band between the page head and the first heading (all screens) */
+.isl-pagehead { margin-bottom: 1.3rem; }
+.md-typeset .isl-pagehead + :is(h2, h3, details) { margin-top: 0; }
+.md-typeset .isl-pagehead + details > summary > h2 { margin-top: 0; }
+/* Phones: a smaller reading size and calmer headings ("body" outranks the heading rules below) */
+@media (max-width: 44.9375em) {
+  .md-typeset { font-size: 0.85rem; line-height: 1.85; }
+  body .md-typeset h1 { font-size: 1.3em; line-height: 1.5; }
+  body .md-typeset h2 { font-size: 1.15em; }
+  body .md-typeset h3 { font-size: 1em; }
 }
 .md-typeset .isl-pagehead a { color: inherit; text-decoration: underline; text-decoration-color: var(--md-default-fg-color--lighter); }
 .md-typeset .isl-pagehead a:hover { color: var(--md-accent-fg-color); }
@@ -417,7 +420,7 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
   /* the rows */
   .md-nav--primary .md-nav__title ~ .md-nav__list { box-shadow: none; padding: 0.6rem max(0.6rem, calc((100% - 34rem) / 2)) calc(1rem + env(safe-area-inset-bottom)); }   /* on tablets the rows stay a readable width, centred */
   .md-nav--primary .md-nav__item { border-top: 0; }
-  .md-nav--primary .md-nav__link { margin: 0.1rem 0; padding: 0.55rem 0.7rem; border-radius: 0.6rem; line-height: 1.6; font-size: 0.8rem; }
+  .md-nav--primary .md-nav__link { margin: 0.1rem 0; padding: 0.5rem 0.7rem; border-radius: 0.6rem; line-height: 1.6; font-size: 0.75rem; }
   .md-nav--primary .md-nav__container { border-radius: 0.6rem; }
   .md-nav--primary .md-nav__container > .md-nav__link { margin: 0; }
   .md-nav--primary a.md-nav__link:hover { background: color-mix(in srgb, var(--md-default-fg-color) 5%, transparent); }
@@ -435,7 +438,8 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
 @media screen and (max-width: 76.234375em) {
   [data-md-color-scheme="slate"] .md-nav--primary :is(.md-nav__item--active > .md-nav__link, .md-nav__item--active > .md-nav__container, .md-nav__link--active) { color: #9ec3f0; background: rgba(158, 195, 240, 0.1); }
 }
-@media print { .isl-drawer-close { display: none; } }
+.isl-drawer-close { display: none; }   /* only the phone/tablet menu has it (shown above) */
+@media screen and (max-width: 76.234375em) { .md-nav--primary .isl-drawer-close { display: grid; } }
 .md-typeset ol.isl-procedure > li > p { margin: 0 0 0.4em; }
 .md-typeset details.isl-more > summary { padding-inline-start: 1.8rem; }
 .md-typeset details.isl-more > summary::before { inset-inline-start: 0; }
