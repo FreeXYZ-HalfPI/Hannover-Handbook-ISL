@@ -656,10 +656,11 @@ def _stops(html, start, end):
 def _marks(html):
     """Each ℹ️ / ⚠️ in the text (not in tag attributes) → an icon whose tooltip explains it,
     chosen from the words that follow it (or, for an icon that closes a sentence, before it).
-    The sentence the icon belongs to is wrapped with it in a softly tinted span, so it is
-    clear which sentence it is about: the one after a leading icon, the one before a
-    trailing one."""
-    icons, ranges = [], []
+    The sentence an ℹ/people icon belongs to is wrapped with it in a span that lights up
+    when the icon is pointed at: the one after a leading icon, the one before a trailing
+    one. A ⚠ warning is about the whole paragraph or list item: its icon moves to the
+    start of that block, and the whole block lights up."""
+    icons, ranges, blocks = [], [], {}
     for m in re.finditer("ℹ️|⚠️", html):
         if html.rfind("<", 0, m.start()) > html.rfind(">", 0, m.start()):
             continue
@@ -679,6 +680,14 @@ def _marks(html):
         else:
             context = _plain(html[max(block_start, m.start() - 600):m.start()])[-120:] if nothing_after else after
             kind, tip = ("info", ISL_VIEW) if nothing_after else next((v for k, v in INFO_KINDS if re.search(k, context)), INFO_DEFAULT)
+        if kind == "warn":
+            while end < len(html) and html[end] == " ":
+                end += 1
+            icons.append((m.start(), end, None, None))          # out of the sentence ...
+            tips = blocks.setdefault((block_start, block_end), [])
+            if tip not in tips:
+                tips.append(tip)                                 # ... to the start of its block
+            continue
         icons.append((m.start(), end, kind, tip))
         if nothing_after:   # the icon closes the sentence before it
             stops = [i for i in _stops(html, block_start, m.start()) if _plain(html[i + 1:m.start()])]
@@ -689,8 +698,15 @@ def _marks(html):
         while r[0] < r[1] and html[r[0]].isspace():
             r = (r[0] + 1, r[1])
         ranges.append((r, kind, tip))
-    # wrap whole, non-overlapping, well-formed sentences; then put the icons in
+    # warnings first (outermost), then whole, non-overlapping, well-formed sentences, then icons
     edits, last_end = [], -1
+    for (start, end), tips in blocks.items():
+        marks = "".join(_mark("warn", t) for t in tips)
+        if _balanced(html[start:end]):
+            edits.append((start, f'<span class="isl-note isl-note--warn isl-note--block">{marks} '))
+            edits.append((end, "</span>"))
+        else:
+            edits.append((start, marks + " "))
     for (start, end), kind, tip in ranges:
         if start < last_end or not _balanced(html[start:end]):
             continue
@@ -698,8 +714,8 @@ def _marks(html):
         edits.append((end, "</span>"))
         last_end = end
     for start, end, kind, tip in icons:
-        edits.append((start, ("icon", end, _mark(kind, tip))))
-    edits.sort(key=lambda e: (e[0], 0 if isinstance(e[1], str) and e[1] == "</span>" else 1))
+        edits.append((start, ("icon", end, _mark(kind, tip) if kind else "")))
+    edits.sort(key=lambda e: (e[0], 0 if e[1] == "</span>" else 1 if isinstance(e[1], str) and "isl-note--block" in e[1] else 2))
     out, pos = [], 0
     for at, what in edits:
         out.append(html[pos:at])
@@ -711,6 +727,19 @@ def _marks(html):
             pos = at
     out.append(html[pos:])
     return "".join(out)
+
+
+# «← [۲۶. مرکز زبان دانشگاه](…)» — a pointer to another page of the handbook — becomes one
+# small, always-the-same «بیشتر» button; the page's name is in its tooltip.
+XREF = re.compile(r'←\s*<a href="(?!https?:|#)([^"]+)"([^>]*)>(.*?)</a>', re.S)
+
+
+def _xref(m):
+    title = _plain(m.group(3))
+    num = re.match(r"([۰-۹0-9]+)\.\s*(.*)", title)
+    tip = f"صفحه {num.group(1)}: {num.group(2)}" if num else title
+    return (f'<a class="isl-more" href="{m.group(1)}"{m.group(2)} data-tip="{htmllib.escape(tip)}" '
+            f'aria-label="بیشتر — {htmllib.escape(tip)}">بیشتر<span aria-hidden="true">←</span></a>')
 
 
 EXTERNAL_A = re.compile(r'<a\s(?=[^>]*\bhref="https?://)(?![^>]*\btarget=)([^>]*)>')
@@ -742,7 +771,7 @@ def on_post_page(output, page, config, **kwargs):
         start, end = output.find("<article"), output.find("</article>")
         if start != -1 and end > start:
             body = _marks(_citations(output[start:end]))
-            body = re.sub(r"←\s+(?=<a\s)", "←\u00a0", body)   # «← link»: the arrow never ends a line alone
+            body = XREF.sub(_xref, body)
             output = output[:start] + body + output[end:]
     output = _new_tab(output, config["site_url"] or "")
     start, end = output.find('md-nav--primary'), output.find('md-sidebar--secondary')

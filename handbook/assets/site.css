@@ -450,3 +450,14 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
    taken from its own first letter, so «۲۶. مرکز زبان» or «LLC – German» never mix with the
    punctuation and arrows around them. */
 .md-content .md-typeset a:not(.isl-cite) { unicode-bidi: plaintext; }
+
+/* A warning is about its whole paragraph / list item: the icon opens the block */
+.md-typeset .isl-note--block > .isl-mark:first-child { margin-inline-end: 0.25em; }
+
+/* «بیشتر»: the same small button wherever the text points to another page of the handbook */
+.md-typeset a.isl-more { display: inline-flex; align-items: center; gap: 0.25em; margin-inline: 0.2em; padding: 0 0.55em; border-radius: 1em; background: color-mix(in srgb, var(--md-primary-fg-color) 9%, transparent); color: var(--md-primary-fg-color); font-size: 0.86em; font-weight: 600; line-height: 1.7; text-decoration: none; white-space: nowrap; vertical-align: 0.05em; unicode-bidi: isolate; }
+.md-typeset a.isl-more span { font-size: 0.9em; }
+.md-typeset a.isl-more:hover, .md-typeset a.isl-more:focus-visible { background: var(--md-primary-fg-color); color: #fff; }
+[data-md-color-scheme="slate"] .md-typeset a.isl-more { background: rgba(158, 195, 240, 0.14); color: #9ec3f0; }
+[data-md-color-scheme="slate"] .md-typeset a.isl-more:hover { background: #4a78b3; color: #fff; }
+@media print { .md-typeset a.isl-more::after { content: " (" attr(data-tip) ")"; font-weight: 400; } }
