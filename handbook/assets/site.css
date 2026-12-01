@@ -258,11 +258,11 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
 
 /* Steps («مراحل انجام کار») as a numbered line */
 .md-typeset ol.isl-procedure { list-style: none; counter-reset: isl-step; margin: 1rem 0 0; padding: 0; }
-.md-typeset ol.isl-procedure > li { position: relative; counter-increment: isl-step; margin: 0; padding: 0 2.6rem 1.15rem 0; }
-.md-typeset ol.isl-procedure > li::before { content: counter(isl-step, persian); position: absolute; inset-inline-start: 0; top: 0.15rem; display: grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: color-mix(in srgb, var(--md-primary-fg-color) 12%, var(--md-default-bg-color)); color: var(--md-primary-fg-color); font-size: 0.8rem; font-weight: 700; }
-.md-typeset ol.isl-procedure > li:not(:last-child)::after { content: ""; position: absolute; inset-inline-start: 0.83rem; top: 2.1rem; bottom: 0.25rem; border-inline-start: 2px solid var(--md-default-fg-color--lightest); }
-[dir="rtl"] .md-typeset ol.isl-procedure > li { padding: 0 2.6rem 1.15rem 0; }
-[dir="ltr"] .md-typeset ol.isl-procedure > li { padding: 0 0 1.15rem 2.6rem; }
+.md-typeset ol.isl-procedure > li { position: relative; counter-increment: isl-step; margin: 0; padding: 0 2.1rem 1.15rem 0; }
+.md-typeset ol.isl-procedure > li::before { content: counter(isl-step, persian); position: absolute; inset-inline-start: 0; top: 0.3rem; display: grid; place-items: center; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: color-mix(in srgb, var(--md-primary-fg-color) 12%, var(--md-default-bg-color)); color: var(--md-primary-fg-color); font-size: 0.62rem; font-weight: 700; }
+.md-typeset ol.isl-procedure > li:not(:last-child)::after { content: ""; position: absolute; inset-inline-start: 0.63rem; top: 1.85rem; bottom: 0.3rem; border-inline-start: 1.5px solid var(--md-default-fg-color--lightest); }
+[dir="rtl"] .md-typeset ol.isl-procedure > li { padding: 0 2.1rem 1.15rem 0; }
+[dir="ltr"] .md-typeset ol.isl-procedure > li { padding: 0 0 1.15rem 2.1rem; }
 [data-md-color-scheme="slate"] .md-typeset ol.isl-procedure > li::before { color: #9ec3f0; background: color-mix(in srgb, #4a78b3 30%, var(--md-default-bg-color)); }
 
 
@@ -462,3 +462,9 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
 [data-md-color-scheme="slate"] .md-typeset a.isl-more { background: rgba(158, 195, 240, 0.14); color: #9ec3f0; }
 [data-md-color-scheme="slate"] .md-typeset a.isl-more:hover { background: #4a78b3; color: #fff; }
 @media print { .md-typeset a.isl-more::after { content: " (" attr(data-tip) ")"; font-weight: 400; } }
+
+/* Desktop: everything one step smaller (body 15px instead of 16px) by scaling the root size
+   Material sets (125% / 137.5% / 150%); text, menus, spacing keep their proportions. */
+@media (min-width: 60em) { html { font-size: 117.5%; } }
+@media (min-width: 100em) { html { font-size: 129%; } }
+@media (min-width: 125em) { html { font-size: 141%; } }
