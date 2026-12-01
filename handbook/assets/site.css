@@ -294,11 +294,19 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
 .md-typeset hr { margin: 2.5rem 0 1.5rem; border-bottom-color: var(--md-default-fg-color--lightest); }
 .md-typeset hr + blockquote { border: 0; padding: 0; margin: 0 0 1rem; color: var(--md-default-fg-color--light); font-size: 0.72rem; line-height: 1.7; }
 .md-typeset hr + blockquote p { margin: 0; }
-.md-typeset .isl-about { margin: 1.5rem 0 0; padding: 1rem 1.2rem; border-radius: 0.6rem; background: color-mix(in srgb, var(--md-default-fg-color) 4%, transparent); font-size: 0.74rem; line-height: 1.85; color: var(--md-default-fg-color--light); scroll-margin-top: 4rem; }
-.md-typeset .isl-about p { margin: 0 0 0.5em; }
-.md-typeset .isl-about p:last-child { margin: 0; }
-.md-typeset .isl-about strong { color: var(--md-default-fg-color); }
-.md-typeset .isl-about__links { font-weight: 600; }
+.md-typeset .isl-about { margin: 1.8rem 0 0; padding: 1.2rem 1.4rem; border-radius: 0.8rem; border: 1px solid var(--md-default-fg-color--lightest); background: color-mix(in srgb, var(--md-default-fg-color) 2.5%, transparent); font-size: 0.74rem; line-height: 1.9; color: var(--md-default-fg-color--light); scroll-margin-top: 4rem; }
+.md-typeset .isl-about p { margin: 0; }
+/* the disclaimer: its title on its own line, then plain text */
+.md-typeset .isl-about__lead { padding-bottom: 0.9rem; margin-bottom: 0.9rem !important; border-bottom: 1px solid var(--md-default-fg-color--lightest); }
+.md-typeset .isl-about__lead > strong:first-child { display: block; margin-bottom: 0.25rem; color: var(--md-default-fg-color); font-size: 1.05em; font-weight: 700; }
+.md-typeset .isl-about__lead > strong:not(:first-child) { font-weight: 600; color: inherit; }
+/* report / idea / experience / edit: a row of quiet buttons */
+.md-typeset .isl-about__links { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1rem !important; }
+.md-typeset .isl-about__links a { display: inline-flex; align-items: center; min-height: 2rem; padding: 0.15rem 0.85rem; border: 1px solid var(--md-default-fg-color--lighter); border-radius: 2rem; color: var(--md-default-fg-color); font-weight: 600; text-decoration: none; background: var(--md-default-bg-color); }
+.md-typeset .isl-about__links a:hover, .md-typeset .isl-about__links a:focus-visible { border-color: var(--md-accent-fg-color); color: var(--md-accent-fg-color); }
+/* the facts: label column + value, aligned */
+.md-typeset .isl-about__row { padding-inline-start: 6.5rem; text-indent: -6.5rem; margin-bottom: 0.15rem !important; }
+.md-typeset .isl-about__k { display: inline-block; width: 6.5rem; text-indent: 0; color: var(--md-default-fg-color); font-weight: 600; }
 .md-typeset .isl-about:target { outline: 2px solid var(--md-accent-fg-color); outline-offset: 2px; }
 .isl-comments { border-radius: 0.6rem; }
 

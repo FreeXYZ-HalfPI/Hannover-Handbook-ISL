@@ -67,11 +67,24 @@ def _disclaimer(match):
     out = ['<div class="isl-about" id="isl-about" markdown="1">', ""]
     if title:
         out += [f"**{title}.** {rest.pop(0) if rest else ''}", "{: .isl-about__lead }", ""]
-    if links:
-        out += [re.sub(r"^💬\s*", "", links), "{: .isl-about__links }", ""]
+    if links:   # «💬 درباره این صفحه: [🐞 …](…) · [💡 …](…)» → a row of quiet buttons
+        found = re.findall(r"\[([^\]]+)\]\(([^)]+)\)", links)
+        out += [" ".join(f"[{re.sub(r'^[^\w]+', '', t).strip()}]({u})" for t, u in found),
+                "{: .isl-about__links }", ""]
+    rows = []
     if updated:
-        out += [f"آخرین به‌روزرسانی این صفحه: {_date(DATE.search(updated))}", ""]
-    out += [p + "\n" for p in rest] + ["</div>", ""]
+        rows.append(("به‌روزرسانی", _date(DATE.search(updated))))
+    for para in rest:
+        head = re.match(r"([^:\[\]()]{2,30}):\s*(.*)", para)
+        if para.startswith("کپی‌لفت"):
+            rows.append(("مجوز", para))
+        elif head:
+            rows.append(({"از تغییرات بعدی باخبر شوید": "باخبر شوید"}.get(head.group(1).strip(), head.group(1).strip()), head.group(2)))
+        else:
+            rows.append(("", para))
+    for key, value in rows:
+        out += [f'<span class="isl-about__k">{key}</span> {value}', "{: .isl-about__row }", ""]
+    out += ["</div>", ""]
     _about[0] = "\n".join(out) + "\n"
     return ALERT.sub(lambda m: _admonition(m.group(1), m.group(2)), block[first.end():])
 
@@ -143,7 +156,8 @@ def _meta_alert(kind, body):
     legend = LEGEND.search(text)
     if legend:
         text = text[: legend.start()]
-        _about[0] = _about[0].replace("</div>", re.sub(r"^\*\*[^*]+:\*\*", "نشانه‌ها:", legend.group(1)) + "\n\n</div>", 1)
+        key = re.sub(r"^\*\*[^*]+:\*\*\s*", "", legend.group(1))
+        _about[0] = _about[0].replace("</div>", f'<span class="isl-about__k">نشانه‌ها</span> {key}\n{{: .isl-about__row }}\n\n</div>', 1)
     parts = []
     for part in text.split(" · "):
         m = META_PART.match(part.strip())
