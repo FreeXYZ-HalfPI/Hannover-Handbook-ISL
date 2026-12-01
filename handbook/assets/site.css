@@ -211,11 +211,11 @@ body[data-md-color-scheme="slate"] {
 .isl-fab {
   position: fixed; z-index: 3; inset-inline-start: max(1rem, env(safe-area-inset-left));
   bottom: max(1rem, env(safe-area-inset-bottom));
-  display: inline-flex; align-items: center; gap: 0.45rem; min-height: 3.2rem; padding: 0.6rem 1.15rem;
-  border: 0; border-radius: 2rem; background: var(--md-accent-fg-color); color: #fff;
-  font: inherit; font-size: 0.9rem; font-weight: 700; cursor: pointer;
+  display: grid; place-items: center; width: 3.2rem; height: 3.2rem; padding: 0;
+  border: 0; border-radius: 50%; background: var(--md-accent-fg-color); color: #fff; cursor: pointer;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
 }
+.isl-fab svg { width: 1.45rem; height: 1.45rem; fill: currentColor; }
 .isl-fab:focus-visible { outline: 3px solid var(--md-primary-fg-color); outline-offset: 2px; }
 body:has([data-md-toggle="search"]:checked) .isl-fab { display: none; }
 @media print { .isl-fab { display: none; } }
@@ -251,7 +251,6 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
   .md-typeset a.isl-chip { flex: 1 1 100%; }
   body { padding-bottom: 4.5rem; }                          /* room under the floating button */
 }
-@media (max-width: 22em) { .isl-fab__text { display: none; } .isl-fab { padding: 0.6rem 0.9rem; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 
 /* Material styles every <details> like a coloured admonition; the tree must stay plain. */
@@ -281,6 +280,12 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
 .md-typeset h1 { font-weight: 800; font-size: 1.7em; line-height: 1.45; letter-spacing: 0; color: var(--md-default-fg-color); margin: 0 0 0.35em; }
 .isl-pagehead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.9rem; margin: 0 0 2rem; padding-bottom: 1.1rem; border-bottom: 1px solid var(--md-default-fg-color--lightest); font-size: 0.66rem; color: var(--md-default-fg-color--light); }
 .md-typeset .isl-pagehead p.isl-meta { margin: 0; line-height: 1.8; }
+/* Phones: no empty band between the page head and the first heading */
+@media (max-width: 59.9375em) {
+  .isl-pagehead { margin-bottom: 1.3rem; }
+  .md-typeset .isl-pagehead + :is(h2, h3, details) { margin-top: 0; }
+  .md-typeset .isl-pagehead + details > summary > h2 { margin-top: 0; }
+}
 .md-typeset .isl-pagehead a { color: inherit; text-decoration: underline; text-decoration-color: var(--md-default-fg-color--lighter); }
 .md-typeset .isl-pagehead a:hover { color: var(--md-accent-fg-color); }
 /* «This is a guide, not official advice»: a serious red note, folded to its one sentence */
