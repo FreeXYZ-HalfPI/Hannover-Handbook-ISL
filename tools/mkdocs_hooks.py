@@ -104,44 +104,7 @@ def _gh(url):
     return url if re.match(r"^[a-z]+:", url) else f"{GITHUB}/blob/main/{url.rsplit('/', 1)[-1]}"
 
 
-def _about_tiles(updated, paras):
-    """The facts at the end of the page as four small tiles: last update, how to follow
-    changes, the licence, and (added by _meta_alert) the key to the marks."""
-    def tile(icon, title, body):
-        return (f'<div class="isl-tile"><p class="isl-tile__k">{_svg(icon)}{title}</p>{body}</div>')
-    tiles = []
-    if updated:
-        tiles.append(tile("clock", "آخرین به‌روزرسانی", f'<p class="isl-tile__v">{_date(DATE.search(updated))}</p>'))
-    for para in paras:
-        links = MD_LINK.findall(para)
-        if para.startswith("کپی‌لفت"):
-            lic = links[0] if links else ("GNU GPL", "../../LICENSE")
-            tiles.append(tile("unlock", "مجوز آزاد",
-                              '<p>آزاد برای استفاده، پخش و تغییر</p>'
-                              f'<p><a href="{_gh(lic[1])}">{lic[0]}</a></p>'
-                              '<p class="isl-tile__note">کپی‌لفت 🄯 ISL و مشارکت‌کنندگان</p>'))
-        elif "باخبر" in para:
-            items = []
-            for text, url in links:
-                icon = "send" if "t.me" in url else "list"
-                items.append(f'<li><a href="{_gh(url)}">{_svg(icon)}{re.sub(r"\s*\(CHANGELOG\)", "", text)}</a></li>')
-            if "Watch" in para:
-                items.insert(1, f'<li><a href="{GITHUB}">{_svg("eye")}پیگیری در GitHub</a></li>')
-            items.sort(key=lambda li: "t.me" not in li)   # the Telegram channel first
-            tiles.append(tile("bell", "باخبر شوید", f'<ul class="isl-tile__links">{"".join(items)}</ul>'))
-    return f'<div class="isl-tiles" data-search-exclude>{"".join(tiles)}<!--isl-legend--></div>'
-
-
 SIGNATURE = re.compile(r"\n-{3,}\s*\n+> تهیه و تنظیم: \*\*(.+?)\*\*\s*\n(?:>\s*\n)?> \*(.+?)\*\s*\n(?:>\s*\n)?> \*(.+?)\*\s*(?=\n|$)")
-
-
-def _signature(m):
-    """«تهیه و تنظیم: ISL» with its German and English names → one quiet signature line:
-    a monogram, the Persian name, and the German name (the English one on hover)."""
-    fa, de, en = (x.strip() for x in m.groups())
-    return (f'<div class="isl-sign" data-search-exclude><span class="isl-sign__mark" aria-hidden="true">ISL</span>'
-            f'<p><span class="isl-sign__by">تهیه و تنظیم</span><strong>{fa}</strong>'
-            f'<span class="isl-sign__de" lang="de" dir="ltr" title="{htmllib.escape(en)}">{re.sub(r"\s*\(ISL\)$", "", de)}</span></p></div>')
 
 
 MONTHS = ["ژانویه", "فوریه", "مارس", "آوریل", "مه", "ژوئن", "ژوئیه", "اوت", "سپتامبر", "اکتبر", "نوامبر", "دسامبر"]
@@ -211,12 +174,6 @@ def _meta_alert(kind, body):
     legend = LEGEND.search(text)
     if legend:
         text = text[: legend.start()]
-        key = re.sub(r"^\*\*[^*]+:\*\*\s*", "", legend.group(1))
-        marks = (f'<li><span class="isl-key">{_mark("warn", WARN_DEFAULT)}</span>نیازمند تأیید یا تکمیل</li>'
-                 f'<li><span class="isl-key">{_mark(*INFO_DEFAULT)}</span>توضیح تکمیلی</li>'
-                 f'<li><span class="isl-key">{_mark("people", EXPERIENCE)}</span>تجربه دانشجویان</li>'
-                 '<li class="isl-tile__hint">هر نشانه آخر جمله‌ای می‌آید که به آن مربوط است.</li>')
-        _about[0] = _about[0].replace("<!--isl-legend-->", f'<div class="isl-tile"><p class="isl-tile__k">{_svg("info")}نشانه‌ها</p><ul class="isl-tile__marks">{marks}</ul></div>', 1)
     parts = []
     for part in text.split(" · "):
         m = META_PART.match(part.strip())
@@ -365,30 +322,38 @@ def _page_head(html):
     tools = ""
     if actions:   # «this is an open handbook — you can help»: right under the title
         html = html[: actions.start()] + html[actions.end():]
+        html = re.sub(r'<div class="isl-about" id="isl-about">\s*</div>', "", html)   # nothing left in it
         tools = (f'<p class="isl-open"><span class="isl-open__k">{_svg("edit")}کتابچه آزاد؛ شما هم می‌توانید:</span> '
-                 f'{actions.group(1)}</p>')
+                 f'{re.sub(r"\s*·\s*", "", actions.group(1))}</p>')
     head = f'<div class="isl-pagehead"><p class="isl-meta">{meta.group(1)}</p>{tools}{note}</div>'
     h1 = html.find("</h1>")
     return html if h1 == -1 else html[: h1 + 5] + head + html[h1 + 5:]
 
 
 def _reading(html):
-    """Calmer body: numbered headings, the steps as a timeline, the sources folded."""
+    """Calmer body: numbered headings, the steps as a timeline."""
     html = H2.sub(lambda m: f'<h2 id="{m.group(1)}"><span class="isl-n">{m.group(2)}.</span> ', html)
     html = PROCEDURE.sub(r'\1<ol class="isl-procedure">', html, count=1)
-    src = SOURCES.search(html)
-    if src:
-        end = _section_end(html, src.end())
-        body = html[src.end():end]
-        hr = body.rfind("<hr")
-        tail = ""
-        if hr != -1:
-            body, tail = body[:hr], body[hr:]
-        rows = max(len(re.findall(r"<tr>", body)) - 1, 0)
-        label = f"فهرست {_num(rows)} منبع و نتیجه بررسی پیوندها" if rows else "فهرست منابع"
-        html = (html[: src.end()] + f'<details class="isl-sources"><summary>{label}</summary>{body}</details>'
-                + tail + html[end:])
     return html
+
+
+SRC_MD = re.compile(r"^## ۶\. (منابع و پیوندهای رسمی.*)$", re.M)
+EXP_MD = re.compile(r"^## ۷\. (تجربه دانشجویان.*)$", re.M)
+
+
+def _sources_last(markdown):
+    """The list of sources is the last thing on a page: «۶. منابع» and «۷. تجربه دانشجویان»
+    swap places and numbers (the comment box then sits just before the sources)."""
+    src, exp = SRC_MD.search(markdown), EXP_MD.search(markdown)
+    if not src or not exp or exp.start() < src.start():
+        return markdown
+    nxt = re.compile(r"^## ", re.M).search(markdown, exp.end())
+    end = nxt.start() if nxt else len(markdown.rstrip()) + 1
+    sources = markdown[src.start():exp.start()].rstrip() + "\n\n"
+    experiences = markdown[exp.start():end].rstrip() + "\n\n"
+    sources = "## ۷. " + sources[len(src.group(0)) - len(src.group(1)):]
+    experiences = "## ۶. " + experiences[len(exp.group(0)) - len(exp.group(1)):]
+    return markdown[:src.start()] + experiences + sources + markdown[end:].lstrip("\n")
 
 
 def on_page_markdown(markdown, page, config, files, **kwargs):
@@ -401,24 +366,29 @@ def on_page_markdown(markdown, page, config, files, **kwargs):
     markdown = DISCLAIMER.sub(_disclaimer, markdown)
     markdown = ALERT.sub(lambda m: _meta_alert(m.group(1), m.group(2)) or _admonition(m.group(1), m.group(2)), markdown)
     sign = SIGNATURE.search(markdown)
-    if sign and _about[0]:   # the «تهیه و تنظیم» line closes the «about this page» box
+    if sign:   # the «تهیه و تنظیم» line is in the site footer (overrides/partials/copyright.html)
         markdown = markdown[: sign.start()] + markdown[sign.end():]
-        _about[0] = _about[0][: _about[0].rfind("</div>")] + _signature(sign) + "\n\n</div>\n"
-    if _about[0]:
+    markdown = _sources_last(markdown)
+    if re.sub(r"<[^>]+>|\s", "", _about[0]):
         markdown = markdown.rstrip("\n") + "\n\n" + _about[0]
     return LINK.sub(_outside_link(page, config), markdown)
 
 
-EXPERIENCES = re.compile(r'<h2 id="[^"]*">\s*۷\.\s*تجربه دانشجویان.*?</h2>', re.S)
+EXPERIENCES = re.compile(r'<h2 id="[^"]*">\s*[۶۷]\.\s*تجربه دانشجویان.*?</h2>', re.S)
 
 COMMENTS = """
 <div class="isl-comments" id="isl-comments" data-repo="{repo}">
-<p><strong>💬 تجربه یا نظر شما</strong></p>
-<p>تجربه، نکته یا اصلاحیه‌تان درباره این صفحه را همین‌جا بنویسید. نظر شما <strong>عمومی</strong> است و با <strong>نام کاربری GitHub شما</strong> به‌صورت یک نظر در <a href="{github}/issues?q=is%3Aissue+label%3A%22%F0%9F%92%AC+comments%22">Issueهای مخزن</a> ثبت می‌شود؛ تیم ISL آن را می‌بیند. اطلاعات شخصی (آدرس، شماره پرونده، پاسپورت) و جزئیات شناسایی‌کننده در موضوع‌های حساس (کنسولی، وظیفه، اقامت) ننویسید. <a href="{github}/blob/main/COMMENTS.md">قواعد بخش نظرها</a>.</p>
-<p><em>این بخش غیررسمی است: هر نظر تجربه یک نفر است، نه قانون و نه مشاوره رسمی. تاریخ و منبع را بنویسید.</em></p>
-<p><button type="button" class="md-button md-button--primary isl-comments-load">💬 نمایش نظرها و نوشتن نظر</button><br><small>با کلیک، مرورگر شما به utteranc.es و GitHub وصل می‌شود؛ پیش از آن هیچ درخواستی فرستاده نمی‌شود. حساب GitHub لازم است؛ اگر حساب ندارید از <a href="{form}">فرم ثبت تجربه</a> استفاده کنید.</small></p>
+<p class="isl-comments__title">این صفحه را با هم کامل‌تر کنیم</p>
+<p class="isl-comments__lead">شما همین تازگی از این مسیر گذشته‌اید؛ همان چیزی که می‌دانید، کار نفر بعدی را راحت می‌کند. یک جمله هم کافی است.</p>
+<p class="isl-comments__chips">
+<a class="isl-chip-act" href="{form}" target="_blank" rel="noopener"><span aria-hidden="true">✍️</span> تجربه‌ام را می‌نویسم</a>
+<a class="isl-chip-act" href="{idea}" target="_blank" rel="noopener"><span aria-hidden="true">➕</span> چیزی جا افتاده</a>
+<a class="isl-chip-act" href="{error}" target="_blank" rel="noopener"><span aria-hidden="true">✏️</span> این‌جا اشتباه است</a>
+</p>
+<p class="isl-comments__more"><button type="button" class="isl-comments-load">💬 نظرهای دیگران را ببینید و بنویسید</button></p>
+<p class="isl-comments__note">نظرها عمومی‌اند و با نام کاربری GitHub ثبت می‌شوند. اطلاعات شخصی (نشانی، شماره پرونده، پاسپورت) ننویسید؛ تاریخ تجربه را بنویسید. <a href="{github}/blob/main/COMMENTS.md" target="_blank" rel="noopener">قواعد</a> · پیش از کلیک، هیچ چیزی از utteranc.es یا GitHub بارگذاری نمی‌شود.</p>
 <div class="isl-comments-box"></div>
-<noscript><p>برای دیدن و نوشتن نظرها جاوااسکریپت لازم است؛ یا از <a href="{form}">فرم ثبت تجربه</a> استفاده کنید.</p></noscript>
+<noscript><p>برای دیدن نظرها جاوااسکریپت لازم است؛ از دکمه‌های بالا استفاده کنید.</p></noscript>
 </div>
 """
 
@@ -440,7 +410,10 @@ def on_page_content(html, page, config, files, **kwargs):
             if pos != -1:
                 cut = pos
         form = f"{GITHUB}/issues/new?template=experience.md&title=%5Bhandbook/{page.file.src_uri}%5D%20"
-        box = COMMENTS.format(repo=GITHUB.split("github.com/")[1], github=GITHUB, form=form)
+        title = f"&title=%5Bhandbook/{page.file.src_uri}%5D%20"
+        box = COMMENTS.format(repo=GITHUB.split("github.com/")[1], github=GITHUB, form=form,
+                              idea=f"{GITHUB}/issues/new?template=idea.md{title}",
+                              error=f"{GITHUB}/issues/new?template=broken-link-or-error.md{title}")
         html = html[:cut] + box + html[cut:]
     return html if home else _reading(html)
 
@@ -745,6 +718,9 @@ def _new_tab(output, site_url):
     return EXTERNAL_A.sub(fix, output)
 
 
+_BUILD = str(int(__import__("time").time()))
+
+
 def on_post_page(output, page, config, **kwargs):
     """Side menu and prev/next links: the German or English tail of a long title
     («— Anmeldung / Bürgeramt», «(Arriving in Hannover)») is marked so CSS can hide it."""
@@ -760,6 +736,9 @@ def on_post_page(output, page, config, **kwargs):
             body = XREF.sub(_xref, body)
             output = output[:start] + body + output[end:]
     output = _new_tab(output, config["site_url"] or "")
+    # a new build gets new URLs for our own styles and scripts, so no browser mixes a fresh
+    # page with yesterday's cached CSS (or the other way round)
+    output = re.sub(r'((?:href|src)="[^"]*assets/[\w-]+\.(?:css|js))"', r'\1?v=' + _BUILD + '"', output)
     start, end = output.find('md-nav--primary'), output.find('md-sidebar--secondary')
     if start != -1 and end > start:
         output = output[:start] + _nav_look(output[start:end]) + output[end:]

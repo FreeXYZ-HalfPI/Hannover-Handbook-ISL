@@ -1,0 +1,15 @@
+{#- SPDX-License-Identifier: GPL-3.0-or-later -#}
+{#- Copyleft 🄯 2026 ISL and contributors — site footer: who made the handbook, and the licence -#}
+<div class="md-copyright isl-foot">
+  <div class="isl-foot__sign">
+    <span class="isl-foot__mark" aria-hidden="true">ISL</span>
+    <p>
+      <span class="isl-foot__by">تهیه و تنظیم</span>
+      <strong>انجمن دانشجویان ایرانی دانشگاه لایبنیتس هانوفر (ISL)</strong>
+      <span class="isl-foot__de" lang="de" dir="ltr">Iranische Studierendenvereinigung der Leibniz Universität Hannover</span>
+    </p>
+  </div>
+  {% if config.copyright %}
+    <p class="isl-foot__licence">{{ config.copyright }}</p>
+  {% endif %}
+</div>
