@@ -613,6 +613,7 @@ WARN_KINDS = [
     (r"به‌زودی", "این بخش هنوز آماده نیست و به‌زودی تکمیل می‌شود."),
     (r"خطای سرور|پاسخ نداد|باز نشد", "این پیوند در روز بررسی باز نشد. ممکن است موقتاً در دسترس نباشد؛ بعداً دوباره امتحان کنید."),
 ]
+WARNING_NOTES = json.loads((ROOT / "tools" / "warning-notes.json").read_text(encoding="utf-8"))["notes"]
 WARN_SCOPE = "این بخش از مطلب هنوز نیازمند تأیید یا تکمیل است."
 WARN_DEFAULT = "این مورد هنوز با منبع رسمی تأیید یا تکمیل نشده است. پیش از اقدام، از نهاد مسئول بپرسید."
 INFO_DEFAULT = ("info", "توضیح تکمیلی انجمن (ISL) برای روشن‌تر شدن موضوع است و متن رسمی نیست.")
@@ -673,12 +674,16 @@ def _marks(html):
         after = _plain(html[end:min(block_end, end + 600)])[:90]
         nothing_after = not after or after[0] in "←|—"
         if m.group(0) == "⚠️":
-            # The words after a ⚠ already say what to watch out for; the tooltip then only
-            # says that the warning covers this whole paragraph, so it never repeats them.
-            # A ⚠ standing alone gets the full explanation.
-            before = _plain(html[max(block_start, m.start() - 300):m.start()])[-80:]
-            kind, tip = "warn", (WARN_SCOPE if not nothing_after else
-                                 next((t for k, t in WARN_KINDS if re.search(k, before)), WARN_DEFAULT))
+            # The tooltip says why this part needs checking, in words that do not repeat the
+            # text next to the ⚠ (tools/warning-notes.json); otherwise the general sentence.
+            row = html.rfind("<tr", 0, m.start())
+            in_row = row > html.rfind("</tr>", 0, m.start())   # in a table: the whole row so far
+            before = _plain(html[row if in_row else max(block_start, m.start() - 400):m.start()])[-160:]
+            kind, tip = "warn", next((n["tip"] for n in WARNING_NOTES
+                                      if n["match"] in after[:80] or n["match"] in before), WARN_SCOPE)
+            if html.rfind("<strong>", block_start, m.start()) > html.rfind("</strong>", block_start, m.start()):
+                icons.append((m.start(), end, kind, tip))      # «موارد ⚠️» names the sign itself: stays in place
+                continue
         elif label:
             (kind, tip), end = MARK_LABELS[label.group(1)], label.end()
             after = _plain(html[end:min(block_end, end + 600)])[:90]
