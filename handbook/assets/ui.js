@@ -708,3 +708,29 @@
   }, { passive: true });
   update();
 })();
+
+
+/* Phone menu: it fills the screen, so each level gets a close button in its top bar
+   (a label for the theme's drawer toggle, next to the bar and not inside it). */
+(function () {
+  var X = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>';
+  document.querySelectorAll(".md-nav--primary, .md-nav--primary .md-nav").forEach(function (nav) {
+    var title = nav.querySelector(":scope > .md-nav__title");
+    if (!title || nav.classList.contains("md-nav--secondary")) return;
+    var close = document.createElement("label");
+    close.className = "isl-drawer-close";
+    close.htmlFor = "__drawer";
+    close.title = "بستن منو";
+    close.setAttribute("aria-label", "بستن منو");
+    close.tabIndex = 0;
+    close.innerHTML = X;
+    close.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); close.click(); }
+    });
+    title.after(close);
+  });
+  document.addEventListener("keydown", function (e) {
+    var drawer = document.getElementById("__drawer");
+    if (e.key === "Escape" && drawer && drawer.checked) { drawer.checked = false; drawer.dispatchEvent(new Event("change")); }
+  });
+})();
