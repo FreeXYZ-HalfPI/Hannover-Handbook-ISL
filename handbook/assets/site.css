@@ -360,6 +360,77 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
 }
 [data-md-color-scheme="slate"] .md-sidebar--primary .md-nav__link--active, [data-md-color-scheme="slate"] .md-sidebar--primary .md-nav[data-md-level="1"] .md-nav__link--active { color: #9ec3f0; }
 @media (prefers-reduced-motion: reduce) { .md-sidebar--primary .md-nav__link { transition: none; } }
+
+/* ===== Phone and tablet menu (2026-12): full screen, as calm as the desktop side menu.
+   A bar like the header on top (with a close button that ui.js adds), plain rows with
+   no dividers, the open page as a soft pill, numbers muted. */
+@media screen and (max-width: 76.234375em) {
+  .md-sidebar--primary { width: 100%; }
+  [dir=rtl] .md-sidebar--primary { right: -100%; }
+  [dir=ltr] .md-sidebar--primary { left: -100%; }
+  [data-md-toggle=drawer]:checked ~ .md-container .md-sidebar--primary { transform: translateX(100%); box-shadow: none; }
+  [dir=rtl] [data-md-toggle=drawer]:checked ~ .md-container .md-sidebar--primary { transform: translateX(-100%); }
+  [data-md-toggle=drawer]:checked ~ .md-overlay { display: none; }
+  .md-sidebar--primary .md-sidebar__scrollwrap { margin: 0; }
+
+  /* the bar on top of every level */
+  .md-nav--primary .md-nav__title {
+    height: auto; min-height: 3.2rem; line-height: 1.5; display: flex; align-items: center;
+    padding-block: 0.6rem; padding-inline: 2.8rem 3rem;
+    background: transparent; color: var(--md-default-fg-color); font-size: 0.85rem; font-weight: 700;
+    white-space: normal; border-bottom: 1px solid var(--md-default-fg-color--lightest);
+  }
+  .md-nav--primary .md-nav__title .md-nav__icon { top: 50%; margin-top: -0.8rem; inset-inline-start: 0.6rem; }
+  [dir] .md-nav--primary .md-nav__title .md-nav__icon { right: auto; left: auto; }
+  [dir=rtl] .md-nav--primary .md-nav__title .md-nav__icon { right: 0.6rem; }
+  [dir=ltr] .md-nav--primary .md-nav__title .md-nav__icon { left: 0.6rem; }
+  /* the top level: the header's look, with the logo badge and the short brand */
+  .md-nav--primary .md-nav__title[for=__drawer] {
+    min-height: 3.2rem; color: #fff; border-bottom: 0; font-size: 0; padding-block: 0;
+    background: linear-gradient(90deg, var(--isl-hero-a) 0%, var(--isl-hero-a) 35%, var(--isl-hero-b) 100%);
+    box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--md-accent-fg-color) 85%, transparent);
+  }
+  .md-nav--primary .md-nav__title[for=__drawer]::after { content: "کتابچه هانوفر"; font-size: 0.9rem; font-weight: 800; }
+  .md-nav--primary .md-nav__title .md-logo { inset-block-start: 50%; margin: -1.05rem 0 0; padding: 0; }
+  [dir] .md-nav--primary .md-nav__title .md-logo { left: auto; right: auto; }
+  [dir=rtl] .md-nav--primary .md-nav__title .md-logo { right: 0.5rem; }
+  [dir=ltr] .md-nav--primary .md-nav__title .md-logo { left: 0.5rem; }
+  .md-nav--primary .md-nav__title .md-logo :is(img, svg) {
+    box-sizing: content-box; width: 1.1rem; height: 1.1rem; padding: 0.4rem; border-radius: 50%;
+    background: rgba(255, 255, 255, 0.16); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35); fill: #fff;
+  }
+  /* close button (ui.js), at the other end of the bar */
+  .isl-drawer-close {
+    position: absolute; top: 0.6rem; inset-inline-end: 0.5rem; width: 2rem; height: 2rem;
+    display: grid; place-items: center; border-radius: 50%; cursor: pointer; color: var(--md-default-fg-color--light);
+  }
+  .isl-drawer-close svg { width: 1.2rem; height: 1.2rem; fill: currentColor; }
+  .isl-drawer-close:hover { background: color-mix(in srgb, var(--md-default-fg-color) 7%, transparent); }
+  .md-nav--primary > .isl-drawer-close { color: #fff; }
+  .md-nav--primary > .isl-drawer-close:hover { background: rgba(255, 255, 255, 0.14); }
+
+  /* the rows */
+  .md-nav--primary .md-nav__title ~ .md-nav__list { box-shadow: none; padding: 0.6rem max(0.6rem, calc((100% - 34rem) / 2)) calc(1rem + env(safe-area-inset-bottom)); }   /* on tablets the rows stay a readable width, centred */
+  .md-nav--primary .md-nav__item { border-top: 0; }
+  .md-nav--primary .md-nav__link { margin: 0.1rem 0; padding: 0.55rem 0.7rem; border-radius: 0.6rem; line-height: 1.6; font-size: 0.8rem; }
+  .md-nav--primary .md-nav__container { border-radius: 0.6rem; }
+  .md-nav--primary .md-nav__container > .md-nav__link { margin: 0; }
+  .md-nav--primary a.md-nav__link:hover { background: color-mix(in srgb, var(--md-default-fg-color) 5%, transparent); }
+  .md-nav--primary .md-nav__link:focus-visible { outline: 2px solid var(--md-accent-fg-color); outline-offset: -2px; }
+  .md-nav--primary :is(.md-nav__item--active > .md-nav__link, .md-nav__item--active > .md-nav__container, .md-nav__link--active) { color: var(--md-primary-fg-color); font-weight: 700; background: color-mix(in srgb, var(--md-primary-fg-color) 7%, transparent); }
+  .md-nav--primary .md-nav__item--active > .md-nav__container .md-nav__link { color: inherit; background: none; }
+  .md-nav--primary .md-nav__source { display: none; }   /* GitHub is already in the header */
+  .md-nav--primary .md-nav__link .md-nav__icon { color: var(--md-default-fg-color--lighter); }
+  .md-nav--primary .isl-nav-num { font-size: 0.68rem; min-width: 1.1rem; }
+  /* the open page's own headings, shown under it */
+  .md-nav--primary .md-nav--secondary { margin: 0.1rem 0 0.4rem; margin-inline-start: 1rem; border-inline-start: 1px solid var(--md-default-fg-color--lightest); }
+  .md-nav--primary .md-nav--secondary .md-nav__title { display: none; }
+  .md-nav--primary .md-nav--secondary .md-nav__link { font-size: 0.72rem; padding-block: 0.35rem; color: var(--md-default-fg-color--light); font-weight: 400; background: none; }
+}
+@media screen and (max-width: 76.234375em) {
+  [data-md-color-scheme="slate"] .md-nav--primary :is(.md-nav__item--active > .md-nav__link, .md-nav__item--active > .md-nav__container, .md-nav__link--active) { color: #9ec3f0; background: rgba(158, 195, 240, 0.1); }
+}
+@media print { .isl-drawer-close { display: none; } }
 .md-typeset ol.isl-procedure > li > p { margin: 0 0 0.4em; }
 .md-typeset details.isl-more > summary { padding-inline-start: 1.8rem; }
 .md-typeset details.isl-more > summary::before { inset-inline-start: 0; }
