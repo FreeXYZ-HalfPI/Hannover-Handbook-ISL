@@ -581,6 +581,23 @@ def _nav_look(nav):
 ELLIPSIS = re.compile(r'(<(?:span|div) class="md-ellipsis">\s*)([^<]*?)(\s+(?:[—–]\s+[^<]*?|\([^<)]*\)))(\s*</(?:span|div)>)')
 
 
+EXTERNAL_A = re.compile(r'<a\s(?=[^>]*\bhref="https?://)(?![^>]*\btarget=)([^>]*)>')
+
+
+def _new_tab(output, site_url):
+    """Every link that leaves the website opens in a new tab (rel=noopener for safety)."""
+    own = site_url.rstrip("/")
+
+    def fix(m):
+        attrs = m.group(1)
+        href = re.search(r'href="([^"]+)"', attrs).group(1)
+        if own and href.startswith(own):
+            return m.group(0)
+        rel = "" if "rel=" in attrs else ' rel="noopener"'
+        return f'<a {attrs} target="_blank"{rel}>'
+    return EXTERNAL_A.sub(fix, output)
+
+
 def on_post_page(output, page, config, **kwargs):
     """Side menu and prev/next links: the German or English tail of a long title
     («— Anmeldung / Bürgeramt», «(Arriving in Hannover)») is marked so CSS can hide it."""
@@ -593,6 +610,7 @@ def on_post_page(output, page, config, **kwargs):
         start, end = output.find("<article"), output.find("</article>")
         if start != -1 and end > start:
             output = output[:start] + _citations(output[start:end]) + output[end:]
+    output = _new_tab(output, config["site_url"] or "")
     start, end = output.find('md-nav--primary'), output.find('md-sidebar--secondary')
     if start != -1 and end > start:
         output = output[:start] + _nav_look(output[start:end]) + output[end:]
