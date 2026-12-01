@@ -614,8 +614,7 @@ LEGEND_TEXT = {"warn": "نیازمند تأیید یا تکمیل", "info": "ت�
 
 def _marks(html):
     """Each ℹ️ / ⚠️ in the text (not in tag attributes) → a small icon in the same place: as
-    written in the handbook, the sign stands before the sentence it is about. No tooltip;
-    the signs used on the page are explained once, under the title."""
+    written in the handbook, the sign stands before the sentence it is about. No tooltip."""
     out, pos, used = [], 0, []
     for m in re.finditer("ℹ️|⚠️", html):
         if m.start() < pos or html.rfind("<", 0, m.start()) > html.rfind(">", 0, m.start()):
@@ -637,13 +636,6 @@ def _marks(html):
         pos = end
         used.append(kind)
     html = "".join(out) + html[pos:]
-    kinds = [k for k in ("warn", "info", "people") if k in used]
-    head = html.find('<div class="isl-pagehead">')
-    if kinds and head != -1:
-        meta_end = html.find("</p>", head) + 4
-        items = "".join(f'<span>{_mark(k, LEGEND_TEXT[k])}{LEGEND_TEXT[k]}</span>' for k in kinds)
-        legend = f'<p class="isl-legend">{items}<span class="isl-legend__how">هر نشانه به جمله بعد از خودش اشاره دارد.</span></p>'
-        html = html[:meta_end] + legend + html[meta_end:]
     return html
 
 

@@ -498,10 +498,6 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
 [data-md-color-scheme="slate"] .md-typeset .isl-warnbox p.isl-open a { background: rgba(0, 0, 0, 0.15); border-color: rgba(239, 83, 80, 0.4); }
 [data-md-color-scheme="slate"] .md-typeset .isl-warnbox .isl-open__k .isl-ico { color: #ef5350; }
 
-/* Key to the signs used on the page, under the title */
-.md-typeset .isl-pagehead p.isl-legend { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 1rem; margin: 0.1rem 0 0; font-size: 0.95em; color: var(--md-default-fg-color--light); }
-.md-typeset .isl-legend > span { display: inline-flex; align-items: center; gap: 0.1rem; }
-.md-typeset .isl-legend__how { color: var(--md-default-fg-color--lighter); }
 
 /* Less empty space between the last section (the folded sources) and the footer */
 .md-content__inner { padding-bottom: 0.4rem; }
