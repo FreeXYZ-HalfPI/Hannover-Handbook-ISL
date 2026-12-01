@@ -429,10 +429,10 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
 
 /* The sentence an icon is about: softly tinted together with its icon, so it is clear
    whether the icon belongs to the sentence before or after it (tools/mkdocs_hooks.py _marks). */
-.md-typeset .isl-note { --isl-note: 47, 125, 140; text-decoration: underline dotted rgba(var(--isl-note), 0.7); text-decoration-thickness: 1.5px; text-underline-offset: 0.45em; text-decoration-skip-ink: none; border-radius: 0.25em; transition: background 0.12s ease; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.md-typeset .isl-note { --isl-note: 47, 125, 140; text-decoration: underline dotted rgba(var(--isl-note), 0.35); text-decoration-thickness: 1px; text-underline-offset: 0.5em; text-decoration-skip-ink: none; border-radius: 0.25em; transition: background 0.12s ease; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .md-typeset .isl-note--warn { --isl-note: 199, 125, 10; }
 .md-typeset .isl-note--people { --isl-note: 122, 92, 196; }
-.md-typeset .isl-note:hover, .md-typeset .isl-note:focus-within { background: rgba(var(--isl-note), 0.1); }
+.md-typeset .isl-note:hover, .md-typeset .isl-note:focus-within { background: rgba(var(--isl-note), 0.07); text-decoration-color: rgba(var(--isl-note), 0.8); }
 .md-typeset .isl-note > .isl-mark:first-child { margin-inline-start: 0; }
 .md-typeset .isl-note > .isl-mark:last-child { margin-inline-end: 0; }
 [data-md-color-scheme="slate"] .md-typeset .isl-note--info { --isl-note: 108, 195, 209; }
