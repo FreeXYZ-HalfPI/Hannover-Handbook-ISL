@@ -221,67 +221,110 @@ def _short(title):
 
 
 def _tree_html():
+    """The book as five stage cards; each section folds open to its pages."""
     by_folder = {c[4]: c for c in _cards}
-    branches = ""
+    cards = ""
     for icon, label, folders in STAGES:
-        sections = ""
+        sections, total = "", 0
         for f in folders:
             if f not in by_folder:
                 continue
             title, url, count, sicon, _ = by_folder[f]
+            total += count
             title = re.sub(r"^بخش\s*\S+\s*[—–-]\s*", "", title)
             items = "".join(f'<li><a href="{u}">{t}</a></li>' for t, u in _tree.get(f, []))
-            sections += (f'<li><details><summary><span class="isl-tree__icon">{sicon}</span>'
-                         f'<a class="isl-tree__sec" href="{url}">{title}</a></summary>'
-                         f'<ul class="isl-tree__pages">{items}</ul></details></li>')
-        branches += (f'<li class="isl-tree__stage"><span class="isl-tree__label">{icon} {label}</span>'
-                     f'<ul>{sections}</ul></li>')
+            sections += (f'<li><details><summary><a class="isl-map__sec" href="{url}">{title}</a>'
+                         f'<span class="isl-map__count">{_num(count)} صفحه</span></summary>'
+                         f'<ul class="isl-map__pages">{items}</ul></details></li>')
+        cards += (f'<section class="isl-map__card"><h3 class="isl-map__stage">'
+                  f'<span class="isl-map__icon" aria-hidden="true">{icon}</span>{label}</h3>'
+                  f'<ul class="isl-map__secs">{sections}</ul></section>')
     return (
-        '<h2 class="isl-block-title" id="map">🗺️ نقشه کتابچه</h2>'
-        '<p class="isl-block-note">هر شاخه را باز کنید؛ لازم نیست همه را بخوانید. فقط همان‌جا بروید که الان به آن نیاز دارید.</p>'
-        f'<nav class="isl-tree" aria-label="نقشه کتابچه"><div class="isl-tree__root">📖 کتابچه</div><ul>{branches}</ul></nav>'
+        '<h2 class="isl-block-title" id="map">نقشه کتابچه</h2>'
+        '<p class="isl-block-note">لازم نیست همه را بخوانید؛ فقط همان بخشی را باز کنید که الان به آن نیاز دارید.</p>'
+        f'<nav class="isl-map" aria-label="نقشه کتابچه">{cards}</nav>'
     )
+
+
+SHORTCUTS = "<!-- isl-shortcuts -->"
 
 
 def _hero():
     pdf = f"{GITHUB}/releases/latest/download/{HERO['pdf']}"
     week = "".join(
-        f'<li><a class="isl-step" href="{u}"><span class="isl-step__n">{_num(i)}</span>'
-        f'<span class="isl-step__body"><strong>{t}</strong><small>{d}</small></span></a></li>'
+        f'<li><a class="isl-week__step" href="{u}"><span class="isl-week__n">{_num(i)}</span>'
+        f'<strong>{t}</strong><small>{d}</small></a></li>'
         for i, (t, d, u) in enumerate(FIRST_WEEK, 1)
     )
-    chips = "".join(f'<a class="isl-chip" href="{u}"><span aria-hidden="true">{i}</span> {t}</a>' for i, t, u in SITUATIONS)
+    situ = "".join(
+        f'<a class="isl-situ__card{" isl-situ__card--sos" if "اضطراری" in t else ""}" href="{u}">'
+        f'<span class="isl-situ__icon" aria-hidden="true">{i}</span><span>{t}</span></a>'
+        for i, t, u in SITUATIONS
+    )
+    pages = sum(c[2] for c in _cards)
+    facts = (f'<p class="isl-head__facts"><span>{_num(len(_cards))} بخش</span>'
+             f'<span>{_num(pages)} صفحه</span><span>{HERO["free"]}</span></p>')
     return (
-        '<section class="isl-hero">'
-        f'<p class="isl-hero__eyebrow">{HERO["eyebrow"]}</p>'
+        '<section class="isl-head">'
+        f'<p class="isl-head__eyebrow">{HERO["eyebrow"]}</p>'
         f'<h1>{HERO["title"]}</h1>'
-        f'<p class="isl-hero__sub" dir="ltr">{HERO["sub"]}</p>'
-        '<p class="isl-hero__lead">نگران نباشید؛ لازم نیست همه‌چیز را همین حالا بدانید. '
+        f'<p class="isl-head__sub" dir="ltr" lang="en">{HERO["sub"]}</p>'
+        '<p class="isl-head__lead">نگران نباشید؛ لازم نیست همه‌چیز را همین حالا بدانید. '
         'اینجا هر کار اداری قدم‌به‌قدم و به ترتیب آمده است — هر بار فقط یک قدم.</p>'
         f'{SEARCH_BTN}'
-        '<p class="isl-hero__actions">'
-        f'<a class="md-button" href="{HERO["home_start"]}">{HERO["start"]}</a> '
-        f'<a class="md-button md-button--ghost" href="{pdf}">{HERO["pdf_label"]}</a></p>'
+        '<p class="isl-head__actions">'
+        f'<a class="md-button md-button--primary" href="{HERO["home_start"]}">{HERO["start"]}</a> '
+        f'<a class="md-button" href="{pdf}">{HERO["pdf_label"]}</a></p>'
+        f'{facts}'
         '</section>'
-        '<h2 class="isl-block-title" id="situation">📍 الان در کدام مرحله‌اید؟</h2>'
-        f'<div class="isl-chips">{chips}</div>'
-        '<h2 class="isl-block-title" id="first-week">🚀 هفته اول: فقط این ۵ کار</h2>'
+        '<h2 class="isl-block-title" id="situation">الان در کدام مرحله‌اید؟</h2>'
+        f'<div class="isl-situ">{situ}</div>'
+        f'{SHORTCUTS}'
+        '<h2 class="isl-block-title" id="first-week">هفته اول: فقط این ۵ کار</h2>'
         '<p class="isl-block-note">بقیه کارها بعداً می‌رسند. همین پنج‌تا را که انجام دهید، شروع خوبی دارید.</p>'
-        f'<ol class="isl-steps">{week}</ol>'
+        f'<ol class="isl-week">{week}</ol>'
         + _tree_html()
     )
 
 
+def _h2_block(html, words):
+    """(start, end) of the h2 whose text contains `words`, up to the next h2."""
+    m = re.search(r'<h2 id="[^"]*">\s*' + words + r'.*?</h2>', html, re.S)
+    if not m:
+        return None
+    return m.start(), _section_end(html, m.end()), m.end()
+
+
 def _calm_home(html):
-    """Home page: the long book index repeats the map above it, and the long start list is folded."""
-    index = re.search(r'<h2 id="[^"]*">\s*فهرست کتابچه.*?</h2>', html, re.S)
+    """Home page after the map: the README's own blocks, made quiet. The long book index
+    repeats the map and goes; the «where do I start» list becomes folded shortcuts under the
+    situation cards; «what is this book» stays as a short intro; the rest (page structure,
+    marks, contributing) is folded into one «more about the book»."""
+    html = re.sub(r'<div class="admonition tip">.*?</div>\s*', "", html, count=1, flags=re.S)
+    index = _h2_block(html, "فهرست کتابچه")
     if index:
-        nxt = html.find("<h2", index.end())
-        html = html[: index.start()] + (html[nxt:] if nxt != -1 else "")
-    start = re.search(r'(<h2 id="[^"]*">\s*از کجا شروع کنم.*?</h2>)\s*(<ul>.*?</ul>)', html, re.S)
+        html = html[: index[0]] + html[index[1]:]
+    start = _h2_block(html, "از کجا شروع کنم")
+    shortcuts = ""
     if start:
-        folded = f'{start.group(1)}<details class="isl-more"><summary>همه موقعیت‌ها و میان‌برها</summary>{start.group(2)}</details>'
-        html = html[: start.start()] + folded + html[start.end():]
+        lst = re.search(r"<ul>.*?</ul>", html[start[2]:start[1]], re.S)
+        if lst:
+            shortcuts = ('<details class="isl-shortcuts"><summary>همه موقعیت‌ها و میان‌برها</summary>'
+                         f'<ul>{lst.group(0)[4:-5]}</ul></details>')
+        html = html[: start[0]] + html[start[1]:]
+    html = html.replace(SHORTCUTS, shortcuts)
+    about = _h2_block(html, "این کتابچه چیست")
+    if about:
+        body = html[about[2]:about[1]].strip()
+        intro = f'<section class="isl-intro"><h2 id="about-book">این کتابچه چیست؟</h2>{body}'
+        rest_start = about[1]
+        end = html.find('<div class="isl-about"', rest_start)
+        end = len(html) if end == -1 else end
+        rest = re.sub(r"<hr\s*/?>\s*$", "", html[rest_start:end].strip())
+        if rest:
+            intro += f'<details class="isl-more"><summary>ساختار صفحه‌ها، راهنمای نشانه‌ها و مشارکت</summary>{rest}</details>'
+        intro += "</section>"
+        html = html[: about[0]] + intro + html[end:]
     return html
 
 

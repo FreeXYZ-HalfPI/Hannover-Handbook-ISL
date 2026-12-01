@@ -84,128 +84,193 @@ body[data-md-color-scheme="slate"] {
 .md-typeset a { text-underline-offset: 0.18em; }
 
 
-/* Folded «more» list on the home page */
-.md-typeset details.isl-more { border: 1px solid var(--md-default-fg-color--lightest); border-radius: 0.7rem; padding: 0 1rem; margin: 0.6rem 0 1.2rem; }
-.md-typeset details.isl-more > summary { cursor: pointer; font-weight: 600; min-height: 2.6rem; padding: 0.5rem 0; }
+/* ===== Home page (2026-12): «کتاب آرام» — no coloured banner (the header is the only
+   colour band); a light head with the title, search and two actions; situation cards;
+   the first week as a line of five steps; the map as five stage cards; the README's own
+   text quiet at the end. Markup: tools/mkdocs_hooks.py (_hero, _tree_html, _calm_home). */
+body {
+  --isl-title-a: #1d4e89; --isl-title-b: #2f7d8c;
+  --isl-tint: color-mix(in srgb, var(--md-primary-fg-color) 7%, var(--md-default-bg-color));
+  --isl-card-bg: var(--md-default-bg-color);
+}
+body[data-md-color-scheme="slate"] {
+  --isl-title-a: #9ec3f0; --isl-title-b: #7fd0d6;
+  --isl-tint: color-mix(in srgb, #4a78b3 12%, var(--md-default-bg-color));
+  --isl-card-bg: color-mix(in srgb, #fff 3%, var(--md-default-bg-color));
+}
 
-/* Home page hero */
-.md-typeset .isl-hero {
-  margin: 0.2rem 0 1.6rem;
-  padding: 2rem 1.6rem 1.6rem;
-  border-radius: 1rem;
-  color: #fff;
+/* Head */
+.md-typeset .isl-head {
+  position: relative; text-align: center; margin: 0 0 0.6rem; padding: 2.6rem 1.2rem 2rem; border-radius: 1.4rem;
+  background:
+    radial-gradient(55% 90% at 85% 0%, color-mix(in srgb, var(--isl-hero-b) 13%, transparent), transparent 70%),
+    radial-gradient(50% 80% at 10% 15%, color-mix(in srgb, var(--isl-hero-a) 11%, transparent), transparent 70%);
+}
+.md-typeset .isl-head p { margin: 0; }
+.md-typeset .isl-head__eyebrow {
+  display: inline-block; padding: 0.25rem 0.8rem; border-radius: 2rem; font-size: 0.68rem; font-weight: 600;
+  color: var(--isl-title-a); background: color-mix(in srgb, var(--isl-title-a) 9%, transparent);
+  border: 1px solid color-mix(in srgb, var(--isl-title-a) 22%, transparent);
+}
+.md-typeset .isl-head h1 {
+  margin: 0.9rem auto 0.2rem; max-width: 30ch; font-size: 2.3rem; font-weight: 800; line-height: 1.35; letter-spacing: 0;
+  color: var(--isl-title-a);
+  background: linear-gradient(90deg, var(--isl-title-b), var(--isl-title-a) 70%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+.md-typeset .isl-head__sub { font-size: 0.78rem; color: var(--md-default-fg-color--light); letter-spacing: 0.02em; text-align: center; }
+.md-typeset .isl-head__lead { max-width: 36rem; margin: 1rem auto 0 !important; font-size: 0.95rem; line-height: 1.9; color: var(--md-default-fg-color--light); }
+.md-typeset .isl-head .isl-search-btn { margin: 1.5rem auto 0; }
+.md-typeset .isl-head__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin-top: 1.1rem !important; }
+.md-typeset .isl-head__actions .md-button { margin: 0; border-radius: 0.7rem; font-weight: 700; padding: 0.55rem 1.3rem; border-width: 1.5px; }
+.md-typeset .isl-head__actions .md-button:not(.md-button--primary) { color: var(--isl-title-a); border-color: color-mix(in srgb, var(--isl-title-a) 40%, transparent); }
+.md-typeset .isl-head__actions .md-button:not(.md-button--primary):hover { background: color-mix(in srgb, var(--isl-title-a) 8%, transparent); color: var(--isl-title-a); }
+.md-typeset .isl-head__actions .md-button--primary { background: var(--md-primary-fg-color); border-color: var(--md-primary-fg-color); color: #fff; }
+.md-typeset .isl-head__actions .md-button--primary:hover { background: var(--md-accent-fg-color); border-color: var(--md-accent-fg-color); }
+.md-typeset .isl-head__facts { margin-top: 1.3rem !important; display: flex; justify-content: center; flex-wrap: wrap; gap: 0.3rem 0; font-size: 0.72rem; color: var(--md-default-fg-color--light); }
+.md-typeset .isl-head__facts span + span::before { content: "·"; margin-inline: 0.6rem; opacity: 0.6; }
+
+/* Search: a big, obvious box */
+.md-typeset .isl-search-btn {
+  display: flex; align-items: center; gap: 0.7rem; width: 100%; max-width: 36rem;
+  margin: 1.2rem 0 0; padding: 0.9rem 1.1rem; min-height: 3.4rem;
+  border: 1px solid var(--md-default-fg-color--lightest); border-radius: 1rem;
+  background: var(--isl-card-bg); color: var(--md-default-fg-color--light);
+  font: inherit; font-size: 0.92rem; text-align: start; cursor: pointer;
+  box-shadow: 0 1px 2px rgba(15, 35, 65, 0.06), 0 8px 28px -10px rgba(15, 35, 65, 0.22);
+  transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+.md-typeset .isl-search-btn:hover, .md-typeset .isl-search-btn:focus-visible {
+  outline: 0; border-color: var(--md-accent-fg-color);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--md-accent-fg-color) 25%, transparent), 0 8px 28px -10px rgba(15, 35, 65, 0.22);
+}
+.isl-search-btn__icon { font-size: 1.2rem; }
+.isl-search-btn__text { line-height: 1.5; font-weight: 700; color: var(--md-default-fg-color); }
+.isl-search-btn__hint { font-weight: 400; color: var(--md-default-fg-color--light); }
+
+/* Block headings: a short amber line under them */
+.md-typeset .isl-block-title { border: 0; margin: 2.4rem 0 0.25rem; font-size: 1.15em; font-weight: 800; }
+.md-typeset .isl-block-title::after { content: ""; display: block; width: 1.8rem; height: 3px; margin-top: 0.4rem; border-radius: 2px; background: var(--md-accent-fg-color); }
+.md-typeset .isl-block-note { margin: 0.4rem 0 1rem; color: var(--md-default-fg-color--light); font-size: 0.8rem; }
+
+/* «Where am I?»: five cards */
+.md-typeset .isl-situ { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.7rem; margin-top: 1rem; }
+.md-typeset a.isl-situ__card {
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 0.6rem;
+  padding: 1.1rem 0.7rem 1rem; text-align: center; border-radius: 1rem;
+  border: 1px solid var(--md-default-fg-color--lightest); background: var(--isl-card-bg);
+  color: var(--md-default-fg-color); font-size: 0.8rem; font-weight: 600; line-height: 1.6; text-decoration: none;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.isl-situ__icon { display: grid; place-items: center; width: 2.7rem; height: 2.7rem; border-radius: 50%; font-size: 1.25rem; background: var(--isl-tint); }
+.md-typeset a.isl-situ__card:hover, .md-typeset a.isl-situ__card:focus-visible {
+  outline: 0; transform: translateY(-2px); border-color: var(--md-accent-fg-color); box-shadow: 0 10px 24px -14px rgba(15, 35, 65, 0.45);
+}
+.md-typeset a.isl-situ__card--sos .isl-situ__icon { background: color-mix(in srgb, #d93025 13%, var(--md-default-bg-color)); }
+.md-typeset a.isl-situ__card--sos { color: #b3261e; }
+[data-md-color-scheme="slate"] .md-typeset a.isl-situ__card--sos { color: #f28b82; }
+.md-typeset a.isl-situ__card--sos:hover, .md-typeset a.isl-situ__card--sos:focus-visible { border-color: #d93025; }
+
+/* Folded lists on the home page: plain, not Material's coloured admonition */
+.md-typeset.md-typeset :is(details.isl-shortcuts, details.isl-more, .isl-map details) {
+  display: block; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; font-size: inherit; overflow: visible;
+}
+.md-typeset.md-typeset :is(details.isl-shortcuts, details.isl-more, .isl-map details) > summary {
+  display: flex; align-items: center; gap: 0.5rem; margin: 0; padding: 0; border: 0; background: none;
+  font-weight: inherit; cursor: pointer; list-style: none; min-height: 2.6rem;
+}
+.md-typeset.md-typeset :is(details.isl-shortcuts, details.isl-more, .isl-map details) > summary::-webkit-details-marker { display: none; }
+.md-typeset.md-typeset :is(details.isl-shortcuts, details.isl-more, .isl-map details) > summary::before { display: none; content: none; }
+.md-typeset.md-typeset :is(details.isl-shortcuts, details.isl-more, .isl-map details) > summary::after {
+  content: ""; position: static; flex: none; width: 0.42rem; height: 0.42rem; margin-inline: 0.2rem 0.35rem;
+  -webkit-mask: none; mask: none; background: none; border: solid currentColor; border-width: 0 0 2px 2px;
+  transform: rotate(-45deg) translate(1px, -1px); opacity: 0.55; transition: transform 0.2s ease;
+}
+.md-typeset.md-typeset :is(details.isl-shortcuts, details.isl-more, .isl-map details)[open] > summary::after { transform: rotate(135deg) translate(-1px, 1px); }
+.md-typeset details.isl-shortcuts { margin-top: 0.7rem; }
+.md-typeset :is(details.isl-shortcuts, details.isl-more) > summary { color: var(--md-typeset-a-color); font-weight: 600; font-size: 0.8rem; width: fit-content; }
+.md-typeset details.isl-shortcuts > ul { columns: 2 20rem; column-gap: 2rem; list-style: none; margin: 0.4rem 0 0; padding: 1rem 1.2rem; border-radius: 1rem; background: var(--isl-tint); font-size: 0.78rem; }
+.md-typeset details.isl-shortcuts > ul > li { margin: 0; padding: 0.35rem 0; break-inside: avoid; line-height: 1.7; }
+
+/* First week: five steps on one line (a vertical line on phones) */
+.md-typeset ol.isl-week { position: relative; list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.6rem; margin: 1.2rem 0 0; padding: 0; }
+.md-typeset ol.isl-week::before { content: ""; position: absolute; top: 1.15rem; inset-inline: 10%; border-top: 2px dashed var(--md-default-fg-color--lighter); }
+.md-typeset ol.isl-week > li { margin: 0; padding: 0; }
+.md-typeset a.isl-week__step {
+  display: flex; flex-direction: column; align-items: center; gap: 0.2rem; height: 100%; padding: 0 0.4rem 0.6rem;
+  text-align: center; border-radius: 0.9rem; color: var(--md-default-fg-color); text-decoration: none;
+}
+.isl-week__n {
+  position: relative; z-index: 1; display: grid; place-items: center; width: 2.3rem; height: 2.3rem; margin-bottom: 0.6rem;
+  border-radius: 50%; color: #fff; font-weight: 800; font-size: 0.85rem;
   background: linear-gradient(135deg, var(--isl-hero-a), var(--isl-hero-b));
+  box-shadow: 0 0 0 6px var(--md-default-bg-color); transition: transform 0.15s ease, background 0.15s ease;
 }
-.md-typeset .isl-hero p { margin: 0; color: inherit; }
-.md-typeset .isl-hero h1 { color: #fff; font-size: 2rem; line-height: 1.35; margin: 0.4rem 0 0.2rem; }
-.md-typeset .isl-hero__eyebrow { font-size: 0.74rem; opacity: 0.85; }
-.md-typeset .isl-hero__sub { font-size: 0.9rem; opacity: 0.85; text-align: start; }
-.md-typeset .isl-hero__lead { font-size: 0.95rem; max-width: 42rem; margin-top: 0.9rem !important; line-height: 1.8; }
-.md-typeset .isl-hero__actions { margin-top: 1.2rem !important; display: flex; flex-wrap: wrap; gap: 0.6rem; }
-.md-typeset .isl-hero .md-button { background: #fff; color: #14395f; border: 2px solid #fff; border-radius: 0.6rem; font-weight: 700; margin: 0; }
-.md-typeset .isl-hero .md-button:hover { background: transparent; color: #fff; }
-.md-typeset .isl-hero .md-button--ghost { background: transparent; color: #fff; border-color: rgba(255, 255, 255, 0.7); }
-.md-typeset .isl-hero .md-button--ghost:hover { background: #fff; color: #14395f; }
-.md-typeset .isl-hero__stats { margin-top: 1.3rem !important; display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; font-size: 0.76rem; opacity: 0.92; }
-.md-typeset .isl-hero__stats strong { font-size: 1.05rem; }
+.isl-week__step strong { font-size: 0.84rem; line-height: 1.55; }
+.isl-week__step small { font-size: 0.72rem; line-height: 1.55; color: var(--md-default-fg-color--light); }
+.md-typeset a.isl-week__step:hover .isl-week__n, .md-typeset a.isl-week__step:focus-visible .isl-week__n { background: var(--md-accent-fg-color); transform: scale(1.08); }
+.md-typeset a.isl-week__step:hover strong { color: var(--md-typeset-a-color); }
+.md-typeset a.isl-week__step:focus-visible { outline: 2px solid var(--md-accent-fg-color); outline-offset: 2px; }
 
-/* Section cards */
-.md-typeset .isl-cards-title { border: 0; margin: 0 0 0.6rem; font-size: 1.15em; }
-.md-typeset .isl-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(14.5rem, 1fr)); gap: 0.75rem; margin-bottom: 1.6rem; }
-.md-typeset a.isl-card {
-  display: flex; flex-direction: column; gap: 0.15rem;
-  padding: 0.9rem 1rem; border-radius: 0.8rem;
-  border: 1px solid var(--md-default-fg-color--lightest);
-  background: var(--md-default-bg-color);
-  color: var(--md-default-fg-color); text-decoration: none;
-  transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+/* The map: five stage cards (3 + 2 on wide screens) */
+.isl-map { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.8rem; margin: 1rem 0 0; }
+.isl-map__card { grid-column: span 2; padding: 1rem 1.1rem 0.5rem; border-radius: 1rem; border: 1px solid var(--md-default-fg-color--lightest); background: var(--isl-card-bg); }
+.isl-map__card:nth-child(n+4) { grid-column: span 3; }
+.md-typeset .isl-map__stage { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 0.4rem; font-size: 0.92rem; font-weight: 800; }
+.isl-map__icon { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%; font-size: 1rem; background: var(--isl-tint); }
+.md-typeset .isl-map ul { list-style: none; margin: 0; padding: 0; }
+.md-typeset .isl-map li { margin: 0; }
+.md-typeset .isl-map__secs > li + li { border-top: 1px solid var(--md-default-fg-color--lightest); }
+.md-typeset .isl-map a.isl-map__sec { flex: 1; padding: 0.45rem 0; font-size: 0.82rem; font-weight: 600; line-height: 1.6; color: var(--md-default-fg-color); text-decoration: none; }
+.md-typeset .isl-map a.isl-map__sec:hover { color: var(--md-typeset-a-color); }
+.isl-map__count { flex: none; font-size: 0.68rem; color: var(--md-default-fg-color--light); }
+.md-typeset .isl-map__pages { margin: 0 0.2rem 0.7rem !important; padding-inline-start: 0.8rem !important; border-inline-start: 2px solid var(--md-default-fg-color--lightest); }
+.md-typeset .isl-map__pages a { display: block; padding: 0.3rem 0; font-size: 0.76rem; line-height: 1.6; }
+
+/* What this book is, and the folded rest of the README */
+.md-typeset .isl-intro { margin: 2.6rem 0 0.5rem; padding: 1.4rem 1.6rem 0.8rem; border-radius: 1.2rem; background: var(--isl-tint); }
+.md-typeset .isl-intro > h2 { margin: 0 0 0.5rem; font-size: 1.05em; font-weight: 800; }
+.md-typeset .isl-intro > p { font-size: 0.84rem; color: var(--md-default-fg-color--light); max-width: 48rem; }
+.md-typeset .isl-intro details.isl-more h2 { margin: 1.2rem 0 0.4rem; font-size: 0.95em; }
+.md-typeset .isl-intro details.isl-more { font-size: 0.82rem; padding-bottom: 0.4rem; }
+.md-typeset .isl-intro .headerlink { display: none; }
+
+/* Tablets */
+@media (max-width: 59.9375em) {
+  .md-typeset .isl-situ { grid-template-columns: repeat(3, 1fr); }
+  .isl-map__card, .isl-map__card:nth-child(n+4) { grid-column: span 3; }
+  .isl-map__card:last-child { grid-column: 1 / -1; }
 }
-.md-typeset a.isl-card:hover { transform: translateY(-2px); border-color: var(--md-accent-fg-color); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1); }
-.isl-card__icon { font-size: 1.5rem; line-height: 1.2; }
-.isl-card__title { font-weight: 700; line-height: 1.5; }
-.isl-card__meta { font-size: 0.7rem; color: var(--md-default-fg-color--light); }
-
 /* Phones */
 @media (max-width: 44.9375em) {
-  .md-typeset .isl-hero { padding: 1.3rem 1rem 1.1rem; border-radius: 0.8rem; }
-  .md-typeset .isl-hero h1 { font-size: 1.45rem; }
-  .md-typeset .isl-cards { grid-template-columns: 1fr 1fr; }
-  .md-typeset a.isl-card { padding: 0.7rem 0.8rem; }
+  .md-typeset .isl-head { padding: 1.6rem 0.4rem 1.4rem; margin-inline: -0.4rem; }
+  .md-typeset .isl-head h1 { font-size: 1.55rem; }
+  .md-typeset .isl-head__eyebrow { font-size: 0.62rem; }
+  .md-typeset .isl-head__sub, .isl-search-btn__hint { display: none; }
+  .md-typeset .isl-head__lead { font-size: 0.9rem; margin-top: 0.7rem !important; }
+  .md-typeset .isl-search-btn { padding: 0.8rem 0.9rem; font-size: 0.9rem; }
+  .md-typeset .isl-head__actions .md-button { flex: 1 1 40%; justify-content: center; padding-inline: 0.6rem; }
+  .md-typeset .isl-situ { grid-template-columns: 1fr; gap: 0.5rem; }
+  .md-typeset a.isl-situ__card { flex-direction: row; justify-content: flex-start; text-align: start; padding: 0.6rem 0.8rem; gap: 0.8rem; font-size: 0.85rem; }
+  .isl-situ__icon { width: 2.3rem; height: 2.3rem; font-size: 1.05rem; flex: none; }
+  .md-typeset details.isl-shortcuts > ul { padding: 0.7rem 0.9rem; }
+  .md-typeset ol.isl-week { grid-template-columns: 1fr; gap: 0; }
+  .md-typeset ol.isl-week::before { top: 1.2rem; bottom: 1.6rem; inset-inline: 1.15rem auto; border-top: 0; border-inline-start: 2px dashed var(--md-default-fg-color--lighter); }
+  .md-typeset a.isl-week__step { display: grid; grid-template-columns: 2.3rem 1fr; column-gap: 0.9rem; align-items: start; text-align: start; padding: 0 0 0.9rem; }
+  .isl-week__n { grid-row: span 2; margin: 0; }
+  .isl-week__step strong { padding-top: 0.25rem; }
+  .isl-map__card, .isl-map__card:nth-child(n+4), .isl-map__card:last-child { grid-column: 1 / -1; }
+  .md-typeset .isl-intro { padding: 1.1rem 1rem 0.6rem; margin-inline: -0.4rem; }
 }
-@media (max-width: 30em) { .md-typeset .isl-cards { grid-template-columns: 1fr; } }
-
-/* Print / PDF-like view: no decoration */
-@media print { .md-typeset .isl-hero { background: none; color: inherit; border: 1px solid #999; } .md-typeset .isl-hero h1 { color: inherit; } }
-
-/* After the comment box has loaded, the button that loaded it goes away. */
-.md-typeset .isl-comments-load[hidden] { display: none !important; }
-
-/* ===== Calm home page, visible search, phone comfort (2026-11) ============= */
-
-/* Home: one column, no side navigation (hidden in tools/mkdocs_hooks.py). */
-.md-typeset .isl-hero { padding: 2.2rem 1.6rem 1.8rem; }
-.md-typeset .isl-hero__lead { font-size: 1rem; }
-
-/* Search: a big, obvious box instead of a tiny icon */
-.md-typeset .isl-search-btn {
-  display: flex; align-items: center; gap: 0.7rem; width: 100%; max-width: 40rem;
-  margin: 1.2rem 0 0; padding: 0.95rem 1.1rem; min-height: 3.4rem;
-  border: 0; border-radius: 0.9rem; background: #fff; color: #44505e;
-  font: inherit; font-size: 0.95rem; text-align: start; cursor: pointer;
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.22);
+@media print {
+  .md-typeset .isl-search-btn, .md-typeset .isl-head__actions { display: none; }
+  .md-typeset .isl-head { background: none; padding: 0; }
+  .md-typeset .isl-head h1 { background: none; -webkit-text-fill-color: currentColor; color: #000; }
+  .md-typeset .isl-map__card, .md-typeset a.isl-situ__card { break-inside: avoid; }
 }
-.md-typeset .isl-search-btn:hover, .md-typeset .isl-search-btn:focus-visible { box-shadow: 0 0 0 3px var(--md-accent-fg-color), 0 4px 18px rgba(0, 0, 0, 0.22); outline: 0; }
-.isl-search-btn__icon { font-size: 1.3rem; }
-.isl-search-btn__text { line-height: 1.5; font-weight: 600; }
-.isl-search-btn__hint { font-weight: 400; color: #6b7785; }
-.md-typeset .isl-hero__actions { margin-top: 1rem !important; }
-
-/* Headers of the home blocks */
-.md-typeset .isl-block-title { border: 0; margin: 2rem 0 0.3rem; font-size: 1.2em; }
-.md-typeset .isl-block-note { margin: 0 0 0.8rem; color: var(--md-default-fg-color--light); font-size: 0.82rem; }
-
-/* «Where am I?» chips */
-.md-typeset .isl-chips { display: flex; flex-wrap: wrap; gap: 0.55rem; }
-.md-typeset a.isl-chip {
-  display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.9rem; padding: 0.5rem 1rem;
-  border: 1px solid var(--md-default-fg-color--lighter); border-radius: 2rem;
-  color: var(--md-default-fg-color); text-decoration: none; background: var(--md-default-bg-color);
+@media (prefers-reduced-motion: reduce) {
+  .md-typeset a.isl-situ__card, .isl-week__n { transition: none; }
 }
-.md-typeset a.isl-chip:hover, .md-typeset a.isl-chip:focus-visible { border-color: var(--md-accent-fg-color); background: color-mix(in srgb, var(--md-accent-fg-color) 10%, transparent); }
-
-/* First week: five numbered steps */
-.md-typeset ol.isl-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
-.md-typeset ol.isl-steps li { margin: 0; padding: 0; }
-.md-typeset a.isl-step {
-  display: flex; align-items: center; gap: 0.9rem; min-height: 3.6rem; padding: 0.7rem 1rem;
-  border: 1px solid var(--md-default-fg-color--lightest); border-radius: 0.8rem;
-  color: var(--md-default-fg-color); text-decoration: none; background: var(--md-default-bg-color);
-}
-.md-typeset a.isl-step:hover, .md-typeset a.isl-step:focus-visible { border-color: var(--md-accent-fg-color); }
-.isl-step__n { flex: none; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--md-primary-fg-color); color: #fff; font-weight: 700; }
-.isl-step__body { display: flex; flex-direction: column; line-height: 1.5; }
-.isl-step__body small { color: var(--md-default-fg-color--light); font-size: 0.78rem; }
-
-/* Tree diagram: root → stage → section → pages; connector lines are drawn with borders (RTL-safe) */
-.isl-tree { margin: 0 0 1.5rem; }
-.isl-tree ul { list-style: none; margin: 0; padding: 0; }
-.isl-tree__root { display: inline-block; padding: 0.5rem 1.1rem; border-radius: 0.7rem; background: var(--md-primary-fg-color); color: #fff; font-weight: 700; }
-.isl-tree > ul { margin-inline-start: 1.1rem; border-inline-start: 2px solid var(--md-default-fg-color--lighter); }
-.isl-tree li { position: relative; margin: 0; padding-inline-start: 1.3rem; }
-.isl-tree li::before { content: ""; position: absolute; inset-inline-start: 0; top: 1.15rem; width: 1rem; border-top: 2px solid var(--md-default-fg-color--lighter); }
-.isl-tree__stage { padding-top: 0.5rem; padding-bottom: 0.2rem; }
-.isl-tree__label { display: inline-block; font-weight: 700; padding: 0.3rem 0; min-height: 1.6rem; }
-.isl-tree__stage > ul { margin-inline-start: 0.4rem; border-inline-start: 2px solid var(--md-default-fg-color--lightest); }
-.isl-tree details > summary { cursor: pointer; display: flex; align-items: center; gap: 0.5rem; min-height: 2.6rem; padding: 0.2rem 0; list-style: none; }
-.isl-tree details > summary::-webkit-details-marker { display: none; }
-.isl-tree details > summary::after { content: "＋"; margin-inline-start: auto; color: var(--md-default-fg-color--light); font-size: 1rem; padding-inline: 0.5rem; }
-.isl-tree details[open] > summary::after { content: "－"; }
-.md-typeset .isl-tree a.isl-tree__sec { font-weight: 600; color: var(--md-default-fg-color); text-decoration: none; }
-.isl-tree__pages { margin-inline-start: 0.3rem; border-inline-start: 2px dotted var(--md-default-fg-color--lighter); margin-bottom: 0.4rem; }
-.isl-tree__pages li::before { border-top-style: dotted; top: 1.05rem; width: 0.8rem; }
-.isl-tree__pages li { padding-inline-start: 1.1rem; }
-.md-typeset .isl-tree__pages a { display: block; padding: 0.35rem 0; min-height: 2.2rem; line-height: 1.6; }
-
 
 /* Floating search button (all pages) — thumb-reachable on phones */
 .isl-fab {
@@ -238,36 +303,9 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
   .md-header__button { padding: 0.5rem; }
 }
 @media (max-width: 44.9375em) {
-  .md-typeset .isl-hero { margin-inline: -0.4rem; padding: 1.4rem 1rem 1.2rem; }
-  .md-typeset .isl-hero h1 { font-size: 1.5rem; }
-  .md-typeset .isl-hero__sub, .isl-search-btn__hint { display: none; }
-  .md-typeset .isl-hero__lead { font-size: 0.95rem; margin-top: 0.6rem !important; }
-  .md-typeset .isl-hero__actions { gap: 0.5rem; }
-  .md-typeset .isl-hero__actions .md-button { margin: 0; }
-  .md-typeset .isl-search-btn { padding: 0.85rem 0.9rem; font-size: 0.9rem; }
-  .md-typeset .isl-hero__actions .md-button { flex: 1 1 100%; justify-content: center; }
-  .md-typeset a.isl-chip { flex: 1 1 100%; }
   body { padding-bottom: 4.5rem; }                          /* room under the floating button */
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
-
-/* Material styles every <details> like a coloured admonition; the tree must stay plain. */
-.md-typeset .isl-tree details { border: 0; border-radius: 0; background: none; box-shadow: none; margin: 0; padding: 0; font-size: inherit; display: block; }
-.md-typeset .isl-tree details > summary { background: none; border: 0; padding: 0.2rem 0; margin: 0; font-weight: 400; }
-.md-typeset .isl-tree details > summary::before { display: none; content: none; }
-.md-typeset .isl-tree details > summary::after { content: "＋"; position: static; mask: none; -webkit-mask: none; background: none; width: auto; height: auto; transform: none; display: inline; top: auto; }
-.md-typeset .isl-tree details[open] > summary::after { content: "－"; transform: none; }
-.md-typeset .isl-tree ul { margin: 0; }
-.md-typeset .isl-tree li { margin: 0; }
-.md-typeset .isl-tree__pages { margin: 0 0.3rem 0.5rem 0; }
-
-@media (max-width: 44.9375em) {
-  .isl-tree li { padding-inline-start: 0.9rem; }
-  .isl-tree li::before { width: 0.7rem; }
-  .isl-tree > ul { margin-inline-start: 0.8rem; }
-  .isl-tree__pages li { padding-inline-start: 0.8rem; }
-  .md-typeset .isl-tree__pages a { font-size: 0.88rem; }
-}
 
 /* ===== Reading pages: calm, easy to scan (2026-11) ========================== */
 /* Layout: section menu on the right, «on this page» on the left, text in the middle.
