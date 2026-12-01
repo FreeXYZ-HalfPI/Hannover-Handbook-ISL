@@ -461,3 +461,8 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
 .md-typeset .isl-cite__pdf, .md-typeset .isl-pdf { border-color: var(--md-default-fg-color--lightest); color: var(--md-default-fg-color--light); opacity: 1; font-weight: 600; }
 .md-typeset ol.isl-procedure > li::before { background: color-mix(in srgb, var(--md-primary-fg-color) 7%, var(--md-default-bg-color)); color: color-mix(in srgb, var(--md-primary-fg-color) 75%, var(--md-default-bg-color)); font-weight: 600; }
 .md-typeset ol.isl-procedure > li:not(:last-child)::after { border-inline-start-color: color-mix(in srgb, var(--md-default-fg-color) 6%, transparent); }
+
+/* Mixed Persian / Latin / numbers: every link is its own direction island, its direction
+   taken from its own first letter, so «۲۶. مرکز زبان» or «LLC – German» never mix with the
+   punctuation and arrows around them. */
+.md-content .md-typeset a:not(.isl-cite) { unicode-bidi: plaintext; }
