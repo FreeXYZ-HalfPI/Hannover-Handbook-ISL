@@ -312,8 +312,8 @@ def _page_head(html):
         title = first.group(1) if first else "این کتابچه فقط راهنماست — نه قانون و نه مشاوره رسمی"
         rest = lead[first.end():] if first else lead
         note = ('<details class="isl-warn"><summary><span class="isl-warn__icon" aria-hidden="true">⚠</span>'
-                f'<span>{title}</span></summary><p>{rest}</p></details>')
-        note = '<div class="isl-warnbox">' + note + "<!--isl-open--></div>"
+                f'<span>{title}</span></summary><p>{rest}</p><!--isl-open--></details>')
+        note = '<div class="isl-warnbox">' + note + "</div>"
         html = html[: about.start()] + html[about.end():]
     actions = re.search(r'<p class="isl-about__links">(.*?)</p>\s*', html, re.S)
     tools = ""
