@@ -686,14 +686,15 @@
     function back() {
       if (toggle.checked) return;
       toggle.removeEventListener("change", back);
-      /* after the soft close (search.css), so the box does not jump back while folding */
+      /* only after the soft close is over (softClose: .isl-closing for 420 ms): moved back
+         earlier, the results folded up a second time in the header box */
       setTimeout(function () {
         if (toggle.checked) { toggle.addEventListener("change", back); return; }
         home.appendChild(inner);
         slot.parentNode.removeChild(slot);
         document.documentElement.classList.remove("isl-search-inline");
         button.focus({ preventScroll: true });
-      }, 260);
+      }, 470);
     }
     toggle.addEventListener("change", back);
   }
