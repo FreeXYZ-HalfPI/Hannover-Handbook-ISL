@@ -171,3 +171,43 @@
 /* No faded completion under the typed word: in Persian (joined letters, and a different
    font size on phones) it never lines up with the text and makes it unreadable. */
 .md-search__suggest { display: none !important; }
+
+/* ===== Home page (2026-12): the big box opens the search right where it is (ui.js openHere
+   moves the header's .md-search__inner into .isl-search-slot while the search is open).
+   The box takes the big box's place and size; the results drop down under it. */
+@media screen and (min-width: 60em) {
+  .isl-search-inline .isl-head .isl-search-btn { display: none; }
+  .isl-search-slot { position: relative; z-index: 5; width: 100%; max-width: 36rem; height: 3.4rem; margin: 1.5rem auto 0; text-align: start; }
+  .isl-search-slot .md-search__inner { float: none; width: 100% !important; padding: 0; }
+  .isl-search-slot .md-search__form {
+    height: 3.4rem; border-radius: 1rem; background: var(--md-default-bg-color); color: var(--md-default-fg-color);
+    box-shadow: 0 0 0 1px var(--md-accent-fg-color), 0 0 0 4px color-mix(in srgb, var(--md-accent-fg-color) 22%, transparent);
+  }
+  .isl-search-slot .md-search__form:hover { background: var(--md-default-bg-color); }
+  [data-md-toggle="search"]:checked ~ .md-container .isl-search-slot .md-search__form { border-radius: 1rem 1rem 0 0; clip-path: inset(-6px -6px 0 -6px); box-shadow: 0 0 0 1px var(--md-accent-fg-color); }
+  .isl-search-slot .md-search__input { font-size: 0.92rem; color: var(--md-default-fg-color); }
+  [dir="rtl"] .isl-search-slot .md-search__input { padding-right: 2.9rem; }
+  [dir="ltr"] .isl-search-slot .md-search__input { padding-left: 2.9rem; }
+  .isl-search-slot .md-search__input::placeholder { color: var(--md-default-fg-color--light); }
+  .isl-search-slot .md-search__icon { color: var(--md-default-fg-color--light) !important; }
+  .isl-search-slot .md-search__icon[for="__search"] { top: 1.1rem; }
+  [dir="rtl"] .isl-search-slot .md-search__icon[for="__search"] { right: 1rem; }
+  [dir="ltr"] .isl-search-slot .md-search__icon[for="__search"] { left: 1rem; }
+  .isl-search-slot .md-search__options { top: 1.1rem; }
+  .isl-search-slot .md-search__suggest { display: none; }
+  .isl-search-slot .md-search__output, .isl-closing .isl-search-slot .md-search__output { top: 3.4rem; margin-top: 0; border-radius: 0 0 1rem 1rem; }
+  [data-md-toggle="search"]:checked ~ .md-container .isl-search-slot .md-search__output {
+    opacity: 1; background: var(--md-default-bg-color);
+    box-shadow: 0 0 0 1px var(--md-accent-fg-color), 0 1.1rem 1.8rem -0.6rem rgba(0, 0, 0, 0.35);
+    clip-path: inset(0 -1rem -3rem -1rem);
+    animation: isl-unfold-here 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  [data-md-toggle="search"]:checked ~ .md-container .isl-search-slot .md-search__scrollwrap { width: auto; max-height: min(55vh, 30rem); box-shadow: none; }
+  [data-md-toggle="search"]:checked ~ .md-container .isl-search-slot .md-search__scrollwrap > * { animation: isl-fade 0.3s 0.12s ease-out both; }
+  @keyframes isl-unfold-here { from { clip-path: inset(0 -1rem 100% -1rem); } to { clip-path: inset(0 -1rem -3rem -1rem); } }
+  .isl-closing .isl-search-slot .md-search__output { animation: isl-fold 0.24s cubic-bezier(0.45, 0, 0.55, 1) both; }
+  @media (prefers-reduced-motion: reduce) {
+    [data-md-toggle="search"]:checked ~ .md-container .isl-search-slot .md-search__output,
+    [data-md-toggle="search"]:checked ~ .md-container .isl-search-slot .md-search__scrollwrap > * { animation: none; }
+  }
+}
