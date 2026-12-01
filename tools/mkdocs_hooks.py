@@ -741,7 +741,9 @@ def on_post_page(output, page, config, **kwargs):
     if page.file.src_uri != "README.md":
         start, end = output.find("<article"), output.find("</article>")
         if start != -1 and end > start:
-            output = output[:start] + _marks(_citations(output[start:end])) + output[end:]
+            body = _marks(_citations(output[start:end]))
+            body = re.sub(r"←\s+(?=<a\s)", "←\u00a0", body)   # «← link»: the arrow never ends a line alone
+            output = output[:start] + body + output[end:]
     output = _new_tab(output, config["site_url"] or "")
     start, end = output.find('md-nav--primary'), output.find('md-sidebar--secondary')
     if start != -1 and end > start:
