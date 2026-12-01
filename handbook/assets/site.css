@@ -479,3 +479,17 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
 .md-typeset .isl-comments__note { margin-top: 0.7rem !important; font-size: 0.72em; line-height: 1.8; color: var(--md-default-fg-color--lighter); }
 [data-md-color-scheme="slate"] .md-typeset a.isl-chip-act { background: #4a78b3; }
 @media (prefers-reduced-motion: reduce) { .md-typeset a.isl-chip-act { transition: none; } }
+
+/* Sources: folded under their own heading — click the heading to open (tools/mkdocs_hooks.py _reading) */
+.md-typeset details.isl-srcfold { margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; font-size: inherit; overflow: visible; }
+.md-typeset details.isl-srcfold > summary { display: block; margin: 0; padding: 0; background: none; border: 0; font-weight: inherit; cursor: pointer; list-style: none; }
+.md-typeset details.isl-srcfold > summary::-webkit-details-marker { display: none; }
+.md-typeset details.isl-srcfold > summary::before { content: none; display: none; }
+.md-typeset details.isl-srcfold > summary::after { content: none; display: none; }
+.md-typeset details.isl-srcfold > summary > h2 { display: flex; align-items: center; gap: 0.5rem; }
+.md-typeset details.isl-srcfold > summary > h2::after { content: "◂"; flex: none; font-size: 0.7em; color: var(--md-default-fg-color--light); transition: transform 0.15s ease; }
+[dir="ltr"] .md-typeset details.isl-srcfold > summary > h2::after { content: "▸"; }
+.md-typeset details.isl-srcfold[open] > summary > h2::after { content: "▾"; }
+.md-typeset details.isl-srcfold > summary:hover > h2 { color: var(--md-accent-fg-color); }
+.md-typeset details.isl-srcfold > summary:focus-visible { outline: 2px solid var(--md-accent-fg-color); outline-offset: 4px; border-radius: 0.3rem; }
+@media print { .md-typeset details.isl-srcfold > *:not(summary) { display: block !important; } }

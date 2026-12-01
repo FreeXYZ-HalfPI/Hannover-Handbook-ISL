@@ -334,6 +334,12 @@ def _reading(html):
     """Calmer body: numbered headings, the steps as a timeline."""
     html = H2.sub(lambda m: f'<h2 id="{m.group(1)}"><span class="isl-n">{m.group(2)}.</span> ', html)
     html = PROCEDURE.sub(r'\1<ol class="isl-procedure">', html, count=1)
+    # The sources list (last section) is folded; its own heading opens it (no extra button).
+    src = re.search(r'<h2 id="[^"]*">(?:(?!</h2>).)*منابع و پیوندهای رسمی(?:(?!</h2>).)*</h2>', html, re.S)
+    if src:
+        end = _section_end(html, src.end())
+        html = (html[:src.start()] + '<details class="isl-srcfold"><summary>' + src.group(0) + '</summary>'
+                + html[src.end():end] + '</details>' + html[end:])
     return html
 
 
