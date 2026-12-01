@@ -26,11 +26,11 @@
 
   function init() {
     document.addEventListener("mouseover", function (e) {
-      var m = e.target.closest && e.target.closest(".isl-more");
+      var m = e.target.closest && e.target.closest(".isl-more, .isl-more-chip");
       if (m) show(m); else hide();
     });
     document.addEventListener("focusin", function (e) {
-      if (e.target.classList && e.target.classList.contains("isl-more")) show(e.target);
+      if (e.target.classList && (e.target.classList.contains("isl-more") || e.target.classList.contains("isl-more-chip"))) show(e.target);
     });
     document.addEventListener("focusout", hide);
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") hide(); });

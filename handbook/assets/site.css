@@ -503,3 +503,17 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
 .md-content__inner { padding-bottom: 0.4rem; }
 .md-typeset details.isl-srcfold > summary > h2 { margin-bottom: 0.4em; }
 .md-footer { margin-top: 1rem; }
+
+/* Several «بیشتر» in a row: one label and small chips with the pages' numbers */
+.md-typeset .isl-more-group { display: inline-flex; align-items: center; gap: 0.2em; margin-inline: 0.2em; padding: 0 0.25em 0 0.55em; border-radius: 1em; background: color-mix(in srgb, var(--md-primary-fg-color) 9%, transparent); font-size: 0.86em; line-height: 1.7; white-space: nowrap; vertical-align: 0.05em; unicode-bidi: isolate; }
+[dir="rtl"] .md-typeset .isl-more-group { padding: 0 0.55em 0 0.25em; }
+.md-typeset .isl-more-group__k { display: inline-flex; align-items: center; gap: 0.25em; color: var(--md-primary-fg-color); font-weight: 600; }
+.md-typeset .isl-more-group__k span { font-size: 0.9em; }
+.md-typeset a.isl-more-chip { display: inline-grid; place-items: center; min-width: 1.5em; height: 1.5em; padding: 0 0.3em; border-radius: 1em; background: var(--md-default-bg-color); color: var(--md-primary-fg-color); font-size: 0.85em; font-weight: 700; text-decoration: none; }
+.md-typeset a.isl-more-chip:hover, .md-typeset a.isl-more-chip:focus-visible { background: var(--md-primary-fg-color); color: #fff; }
+[data-md-color-scheme="slate"] .md-typeset .isl-more-group { background: rgba(158, 195, 240, 0.14); }
+[data-md-color-scheme="slate"] .md-typeset .isl-more-group__k, [data-md-color-scheme="slate"] .md-typeset a.isl-more-chip { color: #9ec3f0; }
+[data-md-color-scheme="slate"] .md-typeset a.isl-more-chip:hover { background: #4a78b3; color: #fff; }
+
+/* Source numbers [۳] after a Latin word stay after it (to its left in Persian text) */
+.md-typeset sup.isl-cites { unicode-bidi: isolate; direction: rtl; }
