@@ -697,6 +697,10 @@
     document.documentElement.classList.add("isl-search-inline");
     void inner.offsetHeight;   /* lay out the closed card first, so opening is one smooth transition */
     openSearch();
+    /* closed with the mouse (click outside): give focus back without the keyboard ring */
+    var byPointer = false;
+    function pointer() { byPointer = true; }
+    document.addEventListener("pointerdown", pointer, true);
     function back() {
       if (toggle.checked) return;
       toggle.removeEventListener("change", back);
@@ -708,7 +712,8 @@
         if (placeholder !== null) field.setAttribute("placeholder", placeholder);
         slot.parentNode.removeChild(slot);
         document.documentElement.classList.remove("isl-search-inline");
-        button.focus({ preventScroll: true });
+        document.removeEventListener("pointerdown", pointer, true);
+        button.focus({ preventScroll: true, focusVisible: !byPointer });
       }, 470);
     }
     toggle.addEventListener("change", back);
@@ -729,11 +734,14 @@
       if ((e.ctrlKey || e.metaKey) && !e.altKey && (e.code === "KeyK" || e.key === "k" || e.key === "K")) {
         e.preventDefault();
         /* home page: the big box shows «Ctrl K», so the shortcut opens it there when it is in view */
+        /* home page (no header there): the big box, scrolled into view first if needed */
         var big = document.querySelector(".isl-head [data-isl-search]");
-        var r = big && big.getBoundingClientRect();
-        if (r && r.height && r.top > 50 && r.bottom < window.innerHeight &&
-            !document.documentElement.classList.contains("isl-search-inline")) openHere(big);
-        else openSearch();
+        if (!big || document.documentElement.classList.contains("isl-search-inline") ||
+            !window.matchMedia("(min-width: 60em)").matches) { openSearch(); return; }
+        var r = big.getBoundingClientRect();
+        if (r.top >= 0 && r.bottom <= window.innerHeight) { openHere(big); return; }
+        big.scrollIntoView({ block: "center", behavior: "smooth" });
+        setTimeout(function () { openHere(big); }, 450);
       }
     });
     if (document.querySelector(".isl-fab")) return;
