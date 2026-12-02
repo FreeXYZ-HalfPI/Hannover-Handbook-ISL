@@ -77,6 +77,12 @@ a.isl-brand:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .md-header { background: linear-gradient(90deg, var(--isl-hero-a) 0%, var(--isl-hero-a) 35%, var(--isl-hero-b) 100%); }
 }
+/* Phones and tablets: the open search is full screen inside the header; a blurred header
+   would be its frame (backdrop-filter makes one for fixed boxes) and cut it to the header's
+   height, so the results did not show. */
+@media screen and (max-width: 59.9375em) {
+  [data-md-toggle="search"]:checked ~ .md-header { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
 @media print { .md-header::after { display: none; } }
 @media (prefers-reduced-motion: reduce) {
   .md-header, .md-header__button, .md-header__button.md-logo :is(img, svg) { transition: none; }
@@ -290,20 +296,29 @@ body[data-md-color-scheme="slate"] {
   .md-typeset a.isl-situ__card, .md-typeset .isl-go, .md-typeset a.isl-btn .isl-ico { transition: none; }
 }
 
-/* ===== Home page without the header (2026-12): the page opens on its own big title and
-   search. The header stays in the page only for its search: hidden, out of the flow, and
-   not a frame for fixed boxes (no blur), so the phone's full-screen search and the dimming
-   behind the in-page search still cover the screen. */
+/* ===== Home page header (2026-12): none at the top, where the page has its own big title
+   and search; once they have scrolled away the header (name and search) slides in, and slides
+   away again on the way back up (ui.js sets html.isl-home-bar). Hidden, it has no blur, so
+   the search opened at the top (phone full screen, desktop dimming) still covers the screen. */
 body:has(.isl-head) .md-header {
-  position: absolute; top: 0; inset-inline: 0; height: 0; overflow: visible;
-  background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none;
+  position: fixed; top: 0; inset-inline: 0;
+  transition: top 0.38s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.3s ease, box-shadow 0.25s ease, visibility 0s;
 }
-body:has(.isl-head) .md-header::after { display: none; }
-body:has(.isl-head) .md-header__inner { visibility: hidden; }
-body:has(.isl-head) [data-md-toggle="search"]:checked ~ .md-header .md-search { visibility: visible; }
-body:has(.isl-head) .isl-search-ghost { display: none !important; }
+html:not(.isl-home-bar) body:has(.isl-head) .md-header {
+  top: -3.5rem; opacity: 0; visibility: hidden; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none;
+  transition: top 0.38s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.3s ease, visibility 0s 0.38s;
+}
+html:not(.isl-home-bar) body:has(.isl-head) [data-md-toggle="search"]:checked ~ .md-header { top: 0; opacity: 1; background: none; transition: none; }
+html:not(.isl-home-bar) body:has(.isl-head) [data-md-toggle="search"]:checked ~ .md-header .md-search { visibility: visible; }
+body:has(.isl-head) .md-header .md-search { transition: visibility 0s 0.42s; }   /* stays while the search closes */
+html:not(.isl-home-bar) body:has(.isl-head) .isl-search-ghost { display: none !important; }
 body:has(.isl-head) .md-main__inner { margin-top: 0; }
+/* the header always shows the name here, never «صفحه اصلی» (the theme swaps in the page title
+   once the page's own title has scrolled away) */
+body:has(.isl-head) .md-header__title--active .md-header__topic:first-child { opacity: 1; transform: none; pointer-events: auto; z-index: 0; }
+body:has(.isl-head) .md-header__topic + .md-header__topic { display: none; }
 @media print { body:has(.isl-head) .md-header { display: none; } }
+@media (prefers-reduced-motion: reduce) { body:has(.isl-head) .md-header { transition: none !important; } }
 
 /* Floating search button (all pages) — thumb-reachable on phones */
 .isl-fab {
