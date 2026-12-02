@@ -164,11 +164,6 @@ body[data-md-color-scheme="slate"] {
 [dir="rtl"] .isl-magnify { transform: scaleX(-1); }   /* as the theme mirrors its own */
 .isl-search-btn__text { flex: 1; line-height: 1.5; font-weight: 500; }
 .isl-search-btn__hint { color: inherit; }   /* one colour, like the field it turns into (search.css) */
-.md-typeset .isl-kbd {
-  flex: none; padding: 0.15rem 0.5rem; border: 1px solid var(--isl-line); border-radius: 0.45rem; box-shadow: none;
-  background: var(--isl-surface); color: var(--isl-muted); font: 600 0.62rem/1.6 var(--md-code-font-family, monospace);
-}
-
 /* Sections: a small coloured kicker, a big heading, lots of space */
 .md-typeset .isl-sec { margin-top: 4.8rem; }
 .md-typeset .isl-sec__head { margin-bottom: 1.6rem; }
@@ -266,7 +261,6 @@ body[data-md-color-scheme="slate"] {
   .md-typeset .isl-sec--split .isl-sec__head { position: static; margin-bottom: 1.4rem; }
   .md-typeset .isl-intro .isl-sec__head { margin-bottom: 1rem; }
   .isl-map { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .md-typeset .isl-kbd { display: none; }
 }
 /* Phones */
 @media (max-width: 44.9375em) {

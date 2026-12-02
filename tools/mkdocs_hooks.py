@@ -228,7 +228,7 @@ MAGNIFY = ('<svg class="isl-magnify" viewBox="0 0 24 24" aria-hidden="true"><pat
 SEARCH_BTN = ('<button type="button" class="isl-search-btn" data-isl-search>'
               '<span class="isl-search-btn__icon">{search}</span>'
               '<span class="isl-search-btn__text">جست‌وجو در کتابچه<span class="isl-search-btn__hint"> — مثلاً «بیمه»، «Anmeldung»</span></span>'
-              '<kbd class="isl-kbd" dir="ltr">Ctrl K</kbd></button>')
+              '</button>')
 _tree = {}
 
 

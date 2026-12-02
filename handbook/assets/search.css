@@ -229,15 +229,14 @@
   [dir="rtl"] .isl-search-slot .md-search__options { left: 0.9rem; }
   [dir="ltr"] .isl-search-slot .md-search__options { right: 0.9rem; }
   .isl-search-slot .md-search__suggest { display: none; }
-  /* the key hint: «Ctrl K» like the big box, «Esc» once open; hidden once something is typed
-     (the theme's clear button takes its place). On the inner box: the form's ::after is the
-     «searching» bar. */
+  /* «Esc» while open and nothing is typed (then the theme's clear button takes its place);
+     it fades in with the card. On the inner box: the form's ::after is the «searching» bar. */
   .isl-search-slot .md-search__inner::after {
-    content: "Ctrl K"; position: absolute; top: 1.8rem; inset-inline-end: 0.8rem; translate: 0 -50%; z-index: 2; pointer-events: none;
+    content: "Esc"; opacity: 0; transition: opacity 0.14s ease; position: absolute; top: 1.8rem; inset-inline-end: 0.8rem; translate: 0 -50%; z-index: 2; pointer-events: none;
     padding: 0.15rem 0.5rem; border: 1px solid var(--isl-s-line); border-radius: 0.45rem; background: var(--isl-surface, var(--isl-s-soft));
     color: var(--isl-muted, color-mix(in srgb, var(--md-default-fg-color) 55%, transparent)); font: 600 0.62rem/1.6 var(--md-code-font-family, monospace);
   }
-  [data-md-toggle="search"]:checked ~ .md-container .isl-search-slot .md-search__inner::after { content: "Esc"; }
+  [data-md-toggle="search"]:checked ~ .md-container .isl-search-slot .md-search__inner::after { opacity: 1; transition: opacity 0.26s ease 0.1s; }
   .isl-search-slot .md-search__inner:not(:has(.md-search__input:placeholder-shown))::after { display: none; }
 
   /* the panel: part of the card, its height grows from nothing (grid rows 0fr → 1fr) */
