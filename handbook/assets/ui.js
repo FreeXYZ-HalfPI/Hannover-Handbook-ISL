@@ -687,10 +687,15 @@
     ghost.setAttribute("aria-hidden", "true");
     ghost.innerHTML = '<svg viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>';
     ghost.appendChild(el("span", "", input().getAttribute("placeholder") || ""));
+    /* the field says what the big box said, so the swap from box to field is not seen */
+    var field = input(), placeholder = field.getAttribute("placeholder");
+    var said = button.querySelector(".isl-search-btn__text");
+    if (said) field.setAttribute("placeholder", said.textContent);
     button.parentNode.insertBefore(slot, button.nextSibling);
     slot.appendChild(inner);
     home.appendChild(ghost);
     document.documentElement.classList.add("isl-search-inline");
+    void inner.offsetHeight;   /* lay out the closed card first, so opening is one smooth transition */
     openSearch();
     function back() {
       if (toggle.checked) return;
@@ -700,6 +705,7 @@
       setTimeout(function () {
         if (toggle.checked) { toggle.addEventListener("change", back); return; }
         home.replaceChild(inner, ghost);
+        if (placeholder !== null) field.setAttribute("placeholder", placeholder);
         slot.parentNode.removeChild(slot);
         document.documentElement.classList.remove("isl-search-inline");
         button.focus({ preventScroll: true });

@@ -222,6 +222,9 @@ FIRST_WEEK = [
     ("بیمه درمانی را ثبت کنید", "بیمه دولتی و ارسال M10", "01-arriving-in-hannover/07-health-insurance/"),
     ("ثبت‌نام نهایی دانشگاه", "Immatrikulation", "02-starting-your-studies/12-admission-enrolment/"),
 ]
+# the theme's own search icon (Material Design Icons «magnify»), so the big box and the
+# search field it opens into (ui.js openHere) show the very same icon
+MAGNIFY = ('<svg class="isl-magnify" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>')
 SEARCH_BTN = ('<button type="button" class="isl-search-btn" data-isl-search>'
               '<span class="isl-search-btn__icon">{search}</span>'
               '<span class="isl-search-btn__text">جست‌وجو در کتابچه<span class="isl-search-btn__hint"> — مثلاً «بیمه»، «Anmeldung»</span></span>'
@@ -292,7 +295,7 @@ def _hero():
         f'<h1>{title}</h1>'
         '<p class="isl-head__lead">نگران نباشید؛ لازم نیست همه‌چیز را همین حالا بدانید. '
         'هر کار اداری اینجا قدم‌به‌قدم و به ترتیب آمده است.</p>'
-        + SEARCH_BTN.format(search=_svg("search")) +
+        + SEARCH_BTN.format(search=MAGNIFY) +
         '<p class="isl-head__actions">'
         f'<a class="isl-btn isl-btn--solid" href="{HERO["home_start"]}">{HERO["start"]}{arrow}</a>'
         f'<a class="isl-btn isl-btn--text" href="{pdf}">{_svg("download")}دانلود PDF</a></p>'

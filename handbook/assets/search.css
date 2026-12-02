@@ -175,7 +175,9 @@
 /* ===== Home page (2026-12): the big box opens the search right where it is (ui.js openHere
    moves the header's .md-search__inner into .isl-search-slot while the search is open, and
    leaves .isl-search-ghost, a look-alike of the closed header box, in the header).
-   Open, it is one floating card: the field on top, a hairline, suggestions or results. */
+   One card, one motion: closed, the card looks exactly like the big box (same pill, text,
+   icon, key hint); opening, it grows downward while the page dims, both with the same
+   duration and curve; closing is the same motion backwards. */
 .isl-search-ghost { display: none; }
 @media screen and (min-width: 60em) {
   .md-header .isl-search-ghost {
@@ -189,60 +191,88 @@
 
   .isl-search-inline .isl-head .isl-search-btn { display: none; }
   .isl-search-slot {
+    --isl-s-t: 0.38s cubic-bezier(0.32, 0.72, 0, 1);          /* the one motion */
     --isl-s-line: color-mix(in srgb, var(--md-default-fg-color) 9%, transparent);
-    --isl-s-bg: var(--md-default-bg-color);
+    --isl-s-bg: var(--isl-card-bg, var(--md-default-bg-color));
     --isl-s-soft: color-mix(in srgb, #1d4e89 5%, var(--md-default-bg-color));
     --isl-s-ink: var(--isl-ink, var(--md-default-fg-color));
-    position: relative; z-index: 5; width: 100%; max-width: 36rem; height: 3.6rem; margin: 2rem auto 0; text-align: start;
+    --isl-s-rest: 0 0 0 1px var(--isl-s-line), 0 1px 2px rgba(13, 27, 46, 0.04), 0 14px 34px -14px rgba(13, 27, 46, 0.28);
+    --isl-s-lift: 0 0 0 1px transparent, 0 2px 6px rgba(13, 27, 46, 0.06), 0 2.2rem 4rem -1.2rem rgba(13, 27, 46, 0.45);
+    position: relative; z-index: 5; width: 100%; max-width: 34rem; height: 3.6rem; margin: 2rem auto 0; text-align: start;
   }
-  [data-md-color-scheme="slate"] .isl-search-slot { --isl-s-bg: color-mix(in srgb, #fff 6%, var(--md-default-bg-color)); --isl-s-soft: color-mix(in srgb, #fff 10%, var(--md-default-bg-color)); }
-  .isl-search-slot .md-search__inner { float: none; width: 100% !important; padding: 0; }
+  [data-md-color-scheme="slate"] .isl-search-slot { --isl-s-soft: color-mix(in srgb, #fff 10%, var(--md-default-bg-color)); }
 
-  /* the field */
-  .isl-search-slot .md-search__form,
-  [data-md-toggle="search"]:checked ~ .md-container .isl-search-slot .md-search__form {
-    height: 3.6rem; border-radius: 1.6rem 1.6rem 0 0; background: var(--isl-s-bg); color: var(--isl-s-ink);
-    box-shadow: none; clip-path: none;
+  /* the card: the inner box itself, laid over the page (the page does not move) */
+  .isl-search-slot .md-search__inner {
+    position: absolute; top: 0; inset-inline: 0; float: none; width: auto !important; padding: 0;
+    border-radius: 1.8rem; background: var(--isl-s-bg); box-shadow: var(--isl-s-rest);
+    transition: box-shadow var(--isl-s-t);
   }
-  .isl-search-slot .md-search__form:hover { background: var(--isl-s-bg); }
-  .isl-search-slot .md-search__input { font-size: 0.95rem; font-weight: 500; color: var(--isl-s-ink); caret-color: var(--md-accent-fg-color); }
-  [dir="rtl"] .isl-search-slot .md-search__input { padding-right: 3.3rem; padding-left: 4.5rem; }
-  [dir="ltr"] .isl-search-slot .md-search__input { padding-left: 3.3rem; padding-right: 4.5rem; }
+  [data-md-toggle="search"]:checked ~ .md-container .isl-search-slot .md-search__inner { box-shadow: var(--isl-s-lift); }
+
+  /* the field: the big box's text, icon and key hint in the same places */
+  .isl-search-slot .md-search__form,
+  .isl-search-slot .md-search__form:hover,
+  [data-md-toggle="search"]:checked ~ .md-container .isl-search-slot .md-search__form {
+    height: 3.6rem; border-radius: 1.8rem; background: none; color: var(--isl-s-ink); box-shadow: none; clip-path: none; transition: none;
+  }
+  .isl-search-slot .md-search__input { font-size: 0.88rem; font-weight: 500; color: var(--isl-s-ink); caret-color: var(--md-accent-fg-color); }
+  [dir="rtl"] .isl-search-slot .md-search__input { padding-right: 3.2rem; padding-left: 4.5rem; }
+  [dir="ltr"] .isl-search-slot .md-search__input { padding-left: 3.2rem; padding-right: 4.5rem; }
   .isl-search-slot .md-search__input::placeholder,
-  [data-md-toggle="search"]:checked ~ .md-container .isl-search-slot .md-search__input::placeholder { color: color-mix(in srgb, var(--md-default-fg-color) 40%, transparent); }
+  [data-md-toggle="search"]:checked ~ .md-container .isl-search-slot .md-search__input::placeholder { color: var(--isl-muted, color-mix(in srgb, var(--md-default-fg-color) 55%, transparent)); transition: none; }
   .isl-search-slot .md-search__icon { color: var(--isl-s-ink) !important; }
   .isl-search-slot .md-search__icon[for="__search"] { top: 1.2rem; }
-  [dir="rtl"] .isl-search-slot .md-search__icon[for="__search"] { right: 1.35rem; }
-  [dir="ltr"] .isl-search-slot .md-search__icon[for="__search"] { left: 1.35rem; }
+  [dir="rtl"] .isl-search-slot .md-search__icon[for="__search"] { right: 1.3rem; }
+  [dir="ltr"] .isl-search-slot .md-search__icon[for="__search"] { left: 1.3rem; }
   .isl-search-slot .md-search__options { top: 1.2rem; }
-  [dir="rtl"] .isl-search-slot .md-search__options { left: 1.1rem; }
-  [dir="ltr"] .isl-search-slot .md-search__options { right: 1.1rem; }
+  [dir="rtl"] .isl-search-slot .md-search__options { left: 0.9rem; }
+  [dir="ltr"] .isl-search-slot .md-search__options { right: 0.9rem; }
   .isl-search-slot .md-search__suggest { display: none; }
-  /* «Esc» while nothing is typed (then the theme's clear button takes its place); on the
-     inner box, as the form's ::after is the «searching» bar */
+  /* the key hint: «Ctrl K» like the big box, «Esc» once open; hidden once something is typed
+     (the theme's clear button takes its place). On the inner box: the form's ::after is the
+     «searching» bar. */
   .isl-search-slot .md-search__inner::after {
-    content: "Esc"; position: absolute; top: 50%; inset-inline-end: 1.2rem; translate: 0 -50%; z-index: 2; pointer-events: none;
-    padding: 0.1rem 0.45rem; border: 1px solid var(--isl-s-line); border-radius: 0.4rem; background: var(--isl-s-soft);
-    color: color-mix(in srgb, var(--md-default-fg-color) 55%, transparent); font: 600 0.58rem/1.6 var(--md-code-font-family, monospace);
+    content: "Ctrl K"; position: absolute; top: 1.8rem; inset-inline-end: 0.8rem; translate: 0 -50%; z-index: 2; pointer-events: none;
+    padding: 0.15rem 0.5rem; border: 1px solid var(--isl-s-line); border-radius: 0.45rem; background: var(--isl-surface, var(--isl-s-soft));
+    color: var(--isl-muted, color-mix(in srgb, var(--md-default-fg-color) 55%, transparent)); font: 600 0.62rem/1.6 var(--md-code-font-family, monospace);
   }
-  .isl-search-slot .md-search__inner::after { top: 1.8rem; }
+  [data-md-toggle="search"]:checked ~ .md-container .isl-search-slot .md-search__inner::after { content: "Esc"; }
   .isl-search-slot .md-search__inner:not(:has(.md-search__input:placeholder-shown))::after { display: none; }
+
+  /* the panel: part of the card, its height grows from nothing (grid rows 0fr → 1fr) */
+  .isl-search-slot .md-search__output,
+  .isl-closing .isl-search-slot .md-search__output,
+  [data-md-toggle="search"]:checked ~ .md-container .isl-search-slot .md-search__output {
+    position: relative; top: auto; margin: 0; display: grid; grid-template-rows: 0fr; opacity: 1; visibility: visible;
+    border-radius: 0 0 1.8rem 1.8rem; background: none; box-shadow: none; clip-path: none; animation: none; overflow: hidden;
+    transition: grid-template-rows var(--isl-s-t);
+  }
+  [data-md-toggle="search"]:checked ~ .md-container .isl-search-slot .md-search__output { grid-template-rows: 1fr; }
+  .isl-search-slot .md-search__output::before {
+    content: ""; position: absolute; z-index: 1; top: 0; inset-inline: 1.3rem; border-top: 1px solid var(--isl-s-line);
+    opacity: 0; transition: opacity 0.2s ease;
+  }
+  [data-md-toggle="search"]:checked ~ .md-container .isl-search-slot .md-search__output::before { opacity: 1; transition-delay: 0.05s; }
+  .isl-search-slot .md-search__scrollwrap,
+  .isl-closing .isl-search-slot .md-search__scrollwrap,
+  [data-md-toggle="search"]:checked ~ .md-container .isl-search-slot .md-search__scrollwrap {
+    min-height: 0; width: auto; max-height: min(55vh, 30rem); padding-bottom: 0.5rem; background: none; box-shadow: none;
+  }
+  /* the content: fades in as the card opens, out first as it closes */
+  .isl-search-slot .md-search__scrollwrap > *,
+  .isl-closing .isl-search-slot .md-search__scrollwrap > *,
+  [data-md-toggle="search"]:checked ~ .md-container .isl-search-slot .md-search__scrollwrap > * {
+    animation: none; opacity: 0; transition: opacity 0.14s ease;
+  }
+  [data-md-toggle="search"]:checked ~ .md-container .isl-search-slot .md-search__scrollwrap > * { opacity: 1; transition: opacity 0.26s ease 0.1s; }
+
+  /* the page dims with the same motion as the card */
+  html.isl-search-inline body .md-search__overlay { transition: width 0ms 0.38s, height 0ms 0.38s, opacity var(--isl-s-t, 0.38s ease); --isl-s-t: 0.38s cubic-bezier(0.32, 0.72, 0, 1); }
+  html.isl-search-inline [data-md-toggle="search"]:checked ~ .md-header .md-search__overlay { transition: width 0ms, height 0ms, opacity 0.38s cubic-bezier(0.32, 0.72, 0, 1); }
+
   /* nothing typed: only the suggestions (the empty results list still took room) */
   .isl-search-slot .md-search__inner:has(.md-search__input:placeholder-shown) .md-search-result { display: none; }
-
-  /* the panel under it */
-  .isl-search-slot .md-search__output, .isl-closing .isl-search-slot .md-search__output { top: calc(3.6rem - 1px); margin-top: 0; border-radius: 0 0 1.6rem 1.6rem; }
-  [data-md-toggle="search"]:checked ~ .md-container .isl-search-slot .md-search__output {
-    opacity: 1; background: var(--isl-s-bg);
-    box-shadow: 0 2rem 3.5rem -1.2rem rgba(13, 27, 46, 0.42);
-    clip-path: inset(0 -3rem -4rem -3rem);
-    animation: isl-unfold-here 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  }
-  .isl-search-slot .md-search__output::before { content: ""; position: absolute; z-index: 1; top: 1px; inset-inline: 1.3rem; border-top: 1px solid var(--isl-s-line); }
-  [data-md-toggle="search"]:checked ~ .md-container .isl-search-slot .md-search__scrollwrap { width: auto; max-height: min(55vh, 30rem); box-shadow: none; background: none; padding-bottom: 0.5rem; }
-  [data-md-toggle="search"]:checked ~ .md-container .isl-search-slot .md-search__scrollwrap > * { animation: isl-fade 0.3s 0.12s ease-out both; }
-  @keyframes isl-unfold-here { from { clip-path: inset(0 -3rem 100% -3rem); } to { clip-path: inset(0 -3rem -4rem -3rem); } }
-  .isl-closing .isl-search-slot .md-search__output { animation: isl-fold 0.24s cubic-bezier(0.45, 0, 0.55, 1) both; }
 
   /* suggestions: quiet title, soft chips */
   .isl-search-slot .isl-suggest { padding: 1.1rem 1.35rem 0.8rem; }
@@ -250,7 +280,7 @@
   .isl-search-slot .isl-suggest__chips { gap: 0.4rem; }
   .isl-search-slot .isl-suggest__chip {
     min-height: 2rem; padding: 0.25rem 0.85rem; border: 0; border-radius: 999px; background: var(--isl-s-soft);
-    color: var(--isl-s-ink); font-size: 0.72rem; font-weight: 500; transition: background 0.15s ease, color 0.15s ease;
+    color: var(--isl-s-ink); font-size: 0.72rem; font-weight: 500; transition: background 0.15s ease, box-shadow 0.15s ease;
   }
   .isl-search-slot .isl-suggest__chip:hover, .isl-search-slot .isl-suggest__chip:focus-visible {
     background: color-mix(in srgb, var(--md-accent-fg-color) 14%, var(--isl-s-bg)); color: var(--isl-s-ink);
@@ -270,7 +300,7 @@
   .isl-search-slot .md-search-result__link:is(:hover, :focus, [data-md-state="active"]) { background: var(--isl-s-soft); }
 
   @media (prefers-reduced-motion: reduce) {
-    [data-md-toggle="search"]:checked ~ .md-container .isl-search-slot .md-search__output,
-    [data-md-toggle="search"]:checked ~ .md-container .isl-search-slot .md-search__scrollwrap > * { animation: none; }
+    .isl-search-slot .md-search__inner, .isl-search-slot .md-search__output, .isl-search-slot .md-search__output::before,
+    .isl-search-slot .md-search__scrollwrap > *, html.isl-search-inline body .md-search__overlay { transition: none !important; }
   }
 }
