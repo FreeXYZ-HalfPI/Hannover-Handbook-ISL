@@ -713,7 +713,12 @@
     document.addEventListener("keydown", function (e) {
       if ((e.ctrlKey || e.metaKey) && !e.altKey && (e.code === "KeyK" || e.key === "k" || e.key === "K")) {
         e.preventDefault();
-        openSearch();
+        /* home page: the big box shows «Ctrl K», so the shortcut opens it there when it is in view */
+        var big = document.querySelector(".isl-head [data-isl-search]");
+        var r = big && big.getBoundingClientRect();
+        if (r && r.height && r.top > 50 && r.bottom < window.innerHeight &&
+            !document.documentElement.classList.contains("isl-search-inline")) openHere(big);
+        else openSearch();
       }
     });
     if (document.querySelector(".isl-fab")) return;
