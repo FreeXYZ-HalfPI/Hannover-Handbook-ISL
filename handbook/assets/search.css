@@ -229,16 +229,6 @@
   [dir="rtl"] .isl-search-slot .md-search__options { left: 0.9rem; }
   [dir="ltr"] .isl-search-slot .md-search__options { right: 0.9rem; }
   .isl-search-slot .md-search__suggest { display: none; }
-  /* «Esc» while open and nothing is typed (then the theme's clear button takes its place);
-     it fades in with the card. On the inner box: the form's ::after is the «searching» bar. */
-  .isl-search-slot .md-search__inner::after {
-    content: "Esc"; opacity: 0; transition: opacity 0.14s ease; position: absolute; top: 1.8rem; inset-inline-end: 0.8rem; translate: 0 -50%; z-index: 2; pointer-events: none;
-    padding: 0.15rem 0.5rem; border: 1px solid var(--isl-s-line); border-radius: 0.45rem; background: var(--isl-surface, var(--isl-s-soft));
-    color: var(--isl-muted, color-mix(in srgb, var(--md-default-fg-color) 55%, transparent)); font: 600 0.62rem/1.6 var(--md-code-font-family, monospace);
-  }
-  [data-md-toggle="search"]:checked ~ .md-container .isl-search-slot .md-search__inner::after { opacity: 1; transition: opacity 0.26s ease 0.1s; }
-  .isl-search-slot .md-search__inner:not(:has(.md-search__input:placeholder-shown))::after { display: none; }
-
   /* the panel: part of the card, its height grows from nothing (grid rows 0fr → 1fr) */
   .isl-search-slot .md-search__output,
   .isl-closing .isl-search-slot .md-search__output,
@@ -256,8 +246,11 @@
   .isl-search-slot .md-search__scrollwrap,
   .isl-closing .isl-search-slot .md-search__scrollwrap,
   [data-md-toggle="search"]:checked ~ .md-container .isl-search-slot .md-search__scrollwrap {
-    min-height: 0; width: auto; max-height: min(55vh, 30rem); padding-bottom: 0.5rem; background: none; box-shadow: none;
+    min-height: 0; width: auto; max-height: min(55vh, 30rem); padding: 0; background: none; box-shadow: none;
   }
+  /* room under the last result: inside the content, as padding on the panel itself stays when
+     its row is 0fr (the closed card then was 9px taller than the box it turns back into) */
+  .isl-search-slot .md-search-result__list { padding-bottom: 0.5rem; }
   /* the content: fades in as the card opens, out first as it closes */
   .isl-search-slot .md-search__scrollwrap > *,
   .isl-closing .isl-search-slot .md-search__scrollwrap > *,

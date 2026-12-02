@@ -110,7 +110,7 @@ body[data-md-color-scheme="slate"] {
 .md-typeset .isl-head .isl-ico, .md-typeset .isl-sec .isl-ico { width: 1em; height: 1em; stroke-width: 1.75; }
 
 /* Head */
-.md-typeset .isl-head { position: relative; text-align: center; padding: 4.2rem 1rem 3.2rem; margin: -1rem 0 0; }
+.md-typeset .isl-head { position: relative; text-align: center; padding: 5.2rem 1rem 3.2rem; margin: -1rem 0 0; }
 .md-typeset .isl-head::before {
   content: ""; position: absolute; z-index: 0; inset: -1.5rem 0 0;
   background:
@@ -289,6 +289,21 @@ body[data-md-color-scheme="slate"] {
 @media (prefers-reduced-motion: reduce) {
   .md-typeset a.isl-situ__card, .md-typeset .isl-go, .md-typeset a.isl-btn .isl-ico { transition: none; }
 }
+
+/* ===== Home page without the header (2026-12): the page opens on its own big title and
+   search. The header stays in the page only for its search: hidden, out of the flow, and
+   not a frame for fixed boxes (no blur), so the phone's full-screen search and the dimming
+   behind the in-page search still cover the screen. */
+body:has(.isl-head) .md-header {
+  position: absolute; top: 0; inset-inline: 0; height: 0; overflow: visible;
+  background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+body:has(.isl-head) .md-header::after { display: none; }
+body:has(.isl-head) .md-header__inner { visibility: hidden; }
+body:has(.isl-head) [data-md-toggle="search"]:checked ~ .md-header .md-search { visibility: visible; }
+body:has(.isl-head) .isl-search-ghost { display: none !important; }
+body:has(.isl-head) .md-main__inner { margin-top: 0; }
+@media print { body:has(.isl-head) .md-header { display: none; } }
 
 /* Floating search button (all pages) — thumb-reachable on phones */
 .isl-fab {
