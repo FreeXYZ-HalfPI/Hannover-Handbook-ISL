@@ -19,10 +19,11 @@
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
-          <span class="isl-brand">
+          {#- a link to the home page: on phones and tablets the theme hides the logo link -#}
+          <a class="isl-brand" href="{{ config.extra.homepage | d(nav.homepage.url, true) | url }}">
             <span class="isl-brand__name">کتابچه هانوفر</span>
             <span class="isl-brand__sub">انجمن دانشجویان ایرانی · LUH</span>
-          </span>
+          </a>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
