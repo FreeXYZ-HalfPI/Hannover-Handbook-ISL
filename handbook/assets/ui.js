@@ -719,7 +719,20 @@
     toggle.addEventListener("change", back);
   }
 
+  /* Home page: the header shows only once the big title and search have scrolled away
+     (site.css «Home page header»). Watched on the row under the search box, which is always
+     laid out (the box itself is hidden while the search is open in its place). */
+  function homeBar() {
+    var mark = document.querySelector(".isl-head__actions");
+    if (!mark || !("IntersectionObserver" in window)) return;
+    new IntersectionObserver(function (entries) {
+      var e = entries[entries.length - 1];
+      document.documentElement.classList.toggle("isl-home-bar", !e.isIntersecting && e.boundingClientRect.top < 0);
+    }).observe(mark);
+  }
+
   function init() {
+    homeBar();
     if (!input()) return;
     softClose();
     document.querySelectorAll("[data-isl-search]").forEach(function (b) {
@@ -737,6 +750,7 @@
         /* home page (no header there): the big box, scrolled into view first if needed */
         var big = document.querySelector(".isl-head [data-isl-search]");
         if (!big || document.documentElement.classList.contains("isl-search-inline") ||
+            document.documentElement.classList.contains("isl-home-bar") ||
             !window.matchMedia("(min-width: 60em)").matches) { openSearch(); return; }
         var r = big.getBoundingClientRect();
         if (r.top >= 0 && r.bottom <= window.innerHeight) { openHere(big); return; }
