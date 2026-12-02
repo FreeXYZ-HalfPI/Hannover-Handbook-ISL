@@ -90,6 +90,19 @@ ICON = {   # small line icons (Feather, MIT) for the «about this page» tiles
     "bell": '<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',
     "info": '<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>',
     "edit": '<path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>',
+    # home page (Lucide, ISC): one line style instead of emoji
+    "search": '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+    "arrow": '<path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>',
+    "download": '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>',
+    "plane": '<path d="M2 22h20"/><path d="M6.36 17.4 4 17l-2-4 1.1-.55a2 2 0 0 1 1.8 0l.17.1a2 2 0 0 0 1.8 0L8 12 5 6l.9-.45a2 2 0 0 1 2.09.2l4.02 3a2 2 0 0 0 2.1.2l4.19-2.06a2.41 2.41 0 0 1 1.73-.17L21 7a1.4 1.4 0 0 1 .87 1.99l-.38.76c-.23.46-.6.84-1.07 1.08L7.58 17.2a2 2 0 0 1-1.22.18Z"/>',
+    "file": '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m9 15 2 2 4-4"/>',
+    "pin": '<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
+    "cap": '<path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>',
+    "siren": '<path d="M7 18v-6a5 5 0 1 1 10 0v6"/><path d="M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z"/><path d="M21 12h1"/><path d="M18.5 4.5 18 5"/><path d="M2 12h1"/><path d="M12 2v1"/><path d="m4.929 4.929.707.707"/><path d="M12 12v6"/>',
+    "luggage": '<path d="M6 20a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2"/><path d="M8 18V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v14"/><path d="M10 20h4"/><circle cx="16" cy="20" r="2"/><circle cx="8" cy="20" r="2"/>',
+    "home": '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+    "briefcase": '<path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/>',
+    "book": '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
 }
 MD_LINK = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
 
@@ -188,19 +201,19 @@ def _meta_alert(kind, body):
     return " · ".join(parts) + "\n{: .isl-meta }\n\n"
 
 
-STAGES = [
-    ("🧳", "قبل و بعد از رسیدن", ["01"]),
-    ("🎓", "دانشگاه", ["02", "03"]),
-    ("🏠", "زندگی در هانوفر", ["04", "06"]),
-    ("💼", "کار و آینده", ["05"]),
-    ("📚", "مرجع و دانلود", ["07", "08", "09"]),
+STAGES = [   # icon names: ICON above
+    ("luggage", "قبل و بعد از رسیدن", ["01"]),
+    ("cap", "دانشگاه", ["02", "03"]),
+    ("home", "زندگی در هانوفر", ["04", "06"]),
+    ("briefcase", "کار و آینده", ["05"]),
+    ("book", "مرجع و دانلود", ["07", "08", "09"]),
 ]
 SITUATIONS = [
-    ("🛫", "هنوز درخواست پذیرش نداده‌ام", "01-arriving-in-hannover/01-application-uni-assist/"),
-    ("📄", "پذیرش دارم و هنوز در ایران‌ام", "01-arriving-in-hannover/02-before-arrival-visa/"),
-    ("📍", "تازه به هانوفر رسیده‌ام", "07-resources/54-checklist/"),
-    ("🎓", "تحصیلم دارد تمام می‌شود", "05-work-finance-career/46-after-graduation/"),
-    ("🚑", "وضعیت اضطراری", "04-everyday-life/37-emergency/"),
+    ("plane", "هنوز درخواست پذیرش نداده‌ام", "01-arriving-in-hannover/01-application-uni-assist/"),
+    ("file", "پذیرش دارم و هنوز در ایران‌ام", "01-arriving-in-hannover/02-before-arrival-visa/"),
+    ("pin", "تازه به هانوفر رسیده‌ام", "07-resources/54-checklist/"),
+    ("cap", "تحصیلم دارد تمام می‌شود", "05-work-finance-career/46-after-graduation/"),
+    ("siren", "وضعیت اضطراری", "04-everyday-life/37-emergency/"),
 ]
 FIRST_WEEK = [
     ("تأییدیه صاحبخانه بگیرید", "Wohnungsgeberbestätigung", "01-arriving-in-hannover/05-anmeldung/"),
@@ -210,8 +223,9 @@ FIRST_WEEK = [
     ("ثبت‌نام نهایی دانشگاه", "Immatrikulation", "02-starting-your-studies/12-admission-enrolment/"),
 ]
 SEARCH_BTN = ('<button type="button" class="isl-search-btn" data-isl-search>'
-              '<span class="isl-search-btn__icon" aria-hidden="true">🔍</span>'
-              '<span class="isl-search-btn__text">جست‌وجو در کتابچه<span class="isl-search-btn__hint"> — مثلاً «بیمه»، «Anmeldung»، «سیم‌کارت»</span></span></button>')
+              '<span class="isl-search-btn__icon">{search}</span>'
+              '<span class="isl-search-btn__text">جست‌وجو در کتابچه<span class="isl-search-btn__hint"> — مثلاً «بیمه»، «Anmeldung»</span></span>'
+              '<kbd class="isl-kbd" dir="ltr">Ctrl K</kbd></button>')
 _tree = {}
 
 
@@ -220,29 +234,34 @@ def _short(title):
     return re.split(r"\s+[—–]\s+", title, maxsplit=1)[0].strip()
 
 
+def _sec_head(kicker, title, note=""):
+    return (f'<header class="isl-sec__head"><p class="isl-kicker">{kicker}</p>'
+            f'<h2 class="isl-sec__title">{title}</h2>'
+            + (f'<p class="isl-sec__note">{note}</p>' if note else "") + '</header>')
+
+
 def _tree_html():
-    """The book as five stage cards; each section folds open to its pages."""
+    """The book as five stage blocks; each section folds open to its pages."""
     by_folder = {c[4]: c for c in _cards}
     cards = ""
     for icon, label, folders in STAGES:
-        sections, total = "", 0
+        sections = ""
         for f in folders:
             if f not in by_folder:
                 continue
-            title, url, count, sicon, _ = by_folder[f]
-            total += count
+            title, url, count, _, _ = by_folder[f]
             title = re.sub(r"^بخش\s*\S+\s*[—–-]\s*", "", title)
             items = "".join(f'<li><a href="{u}">{t}</a></li>' for t, u in _tree.get(f, []))
             sections += (f'<li><details><summary><a class="isl-map__sec" href="{url}">{title}</a>'
-                         f'<span class="isl-map__count">{_num(count)} صفحه</span></summary>'
+                         f'<span class="isl-map__count">{_num(count)}</span></summary>'
                          f'<ul class="isl-map__pages">{items}</ul></details></li>')
         cards += (f'<section class="isl-map__card"><h3 class="isl-map__stage">'
-                  f'<span class="isl-map__icon" aria-hidden="true">{icon}</span>{label}</h3>'
+                  f'<span class="isl-map__icon">{_svg(icon)}</span>{label}</h3>'
                   f'<ul class="isl-map__secs">{sections}</ul></section>')
     return (
-        '<h2 class="isl-block-title" id="map">نقشه کتابچه</h2>'
-        '<p class="isl-block-note">لازم نیست همه را بخوانید؛ فقط همان بخشی را باز کنید که الان به آن نیاز دارید.</p>'
-        f'<nav class="isl-map" aria-label="نقشه کتابچه">{cards}</nav>'
+        '<section class="isl-sec" id="map">'
+        + _sec_head("همه بخش‌ها", "نقشه کتابچه", "لازم نیست همه را بخوانید؛ فقط همان بخشی را باز کنید که الان به آن نیاز دارید.")
+        + f'<nav class="isl-map" aria-label="نقشه کتابچه">{cards}</nav></section>'
     )
 
 
@@ -251,38 +270,40 @@ SHORTCUTS = "<!-- isl-shortcuts -->"
 
 def _hero():
     pdf = f"{GITHUB}/releases/latest/download/{HERO['pdf']}"
+    arrow = _svg("arrow")
     week = "".join(
         f'<li><a class="isl-week__step" href="{u}"><span class="isl-week__n">{_num(i)}</span>'
-        f'<strong>{t}</strong><small>{d}</small></a></li>'
+        f'<span class="isl-week__b"><strong>{t}</strong><small>{d}</small></span>'
+        f'<span class="isl-go">{arrow}</span></a></li>'
         for i, (t, d, u) in enumerate(FIRST_WEEK, 1)
     )
     situ = "".join(
-        f'<a class="isl-situ__card{" isl-situ__card--sos" if "اضطراری" in t else ""}" href="{u}">'
-        f'<span class="isl-situ__icon" aria-hidden="true">{i}</span><span>{t}</span></a>'
+        f'<a class="isl-situ__card{" isl-situ__card--sos" if i == "siren" else ""}" href="{u}">'
+        f'<span class="isl-situ__icon">{_svg(i)}</span><span class="isl-situ__t">{t}</span>'
+        f'<span class="isl-go">{arrow}</span></a>'
         for i, t, u in SITUATIONS
     )
     pages = sum(c[2] for c in _cards)
-    facts = (f'<p class="isl-head__facts"><span>{_num(len(_cards))} بخش</span>'
-             f'<span>{_num(pages)} صفحه</span><span>{HERO["free"]}</span></p>')
+    words = HERO["title"].rsplit(" ", 1)
+    title = f'{words[0]} <span class="isl-head__accent">{words[1]}</span>' if len(words) == 2 else HERO["title"]
     return (
         '<section class="isl-head">'
-        f'<p class="isl-head__eyebrow">{HERO["eyebrow"]}</p>'
-        f'<h1>{HERO["title"]}</h1>'
-        f'<p class="isl-head__sub" dir="ltr" lang="en">{HERO["sub"]}</p>'
+        f'<p class="isl-head__eyebrow"><span class="isl-dot" aria-hidden="true"></span>{HERO["eyebrow"]}</p>'
+        f'<h1>{title}</h1>'
         '<p class="isl-head__lead">نگران نباشید؛ لازم نیست همه‌چیز را همین حالا بدانید. '
-        'اینجا هر کار اداری قدم‌به‌قدم و به ترتیب آمده است — هر بار فقط یک قدم.</p>'
-        f'{SEARCH_BTN}'
+        'هر کار اداری اینجا قدم‌به‌قدم و به ترتیب آمده است.</p>'
+        + SEARCH_BTN.format(search=_svg("search")) +
         '<p class="isl-head__actions">'
-        f'<a class="md-button md-button--primary" href="{HERO["home_start"]}">{HERO["start"]}</a> '
-        f'<a class="md-button" href="{pdf}">{HERO["pdf_label"]}</a></p>'
-        f'{facts}'
+        f'<a class="isl-btn isl-btn--solid" href="{HERO["home_start"]}">{HERO["start"]}{arrow}</a>'
+        f'<a class="isl-btn isl-btn--text" href="{pdf}">{_svg("download")}دانلود PDF</a></p>'
+        f'<p class="isl-head__facts">{_num(len(_cards))} بخش · {_num(pages)} صفحه · {HERO["free"]}</p>'
         '</section>'
-        '<h2 class="isl-block-title" id="situation">الان در کدام مرحله‌اید؟</h2>'
-        f'<div class="isl-situ">{situ}</div>'
-        f'{SHORTCUTS}'
-        '<h2 class="isl-block-title" id="first-week">هفته اول: فقط این ۵ کار</h2>'
-        '<p class="isl-block-note">بقیه کارها بعداً می‌رسند. همین پنج‌تا را که انجام دهید، شروع خوبی دارید.</p>'
-        f'<ol class="isl-week">{week}</ol>'
+        '<section class="isl-sec" id="situation">'
+        + _sec_head("شروع سریع", "الان در کدام مرحله‌اید؟")
+        + f'<div class="isl-situ">{situ}</div>{SHORTCUTS}</section>'
+        '<section class="isl-sec isl-sec--split" id="first-week">'
+        + _sec_head("هفته اول", "فقط همین پنج کار", "بقیه کارها بعداً می‌رسند. همین پنج‌تا را که انجام دهید، شروع خوبی دارید.")
+        + f'<ol class="isl-week">{week}</ol></section>'
         + _tree_html()
     )
 
@@ -316,14 +337,15 @@ def _calm_home(html):
     about = _h2_block(html, "این کتابچه چیست")
     if about:
         body = html[about[2]:about[1]].strip()
-        intro = f'<section class="isl-intro"><h2 id="about-book">این کتابچه چیست؟</h2>{body}'
+        intro = ('<section class="isl-sec isl-intro" id="about-book">'
+                 + _sec_head("درباره", "این کتابچه چیست؟") + f'<div class="isl-intro__body">{body}')
         rest_start = about[1]
         end = html.find('<div class="isl-about"', rest_start)
         end = len(html) if end == -1 else end
         rest = re.sub(r"<hr\s*/?>\s*$", "", html[rest_start:end].strip())
         if rest:
             intro += f'<details class="isl-more"><summary>ساختار صفحه‌ها، راهنمای نشانه‌ها و مشارکت</summary>{rest}</details>'
-        intro += "</section>"
+        intro += "</div></section>"
         html = html[: about[0]] + intro + html[end:]
     return html
 
