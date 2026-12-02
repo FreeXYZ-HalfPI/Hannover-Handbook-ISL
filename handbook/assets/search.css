@@ -173,39 +173,102 @@
 .md-search__suggest { display: none !important; }
 
 /* ===== Home page (2026-12): the big box opens the search right where it is (ui.js openHere
-   moves the header's .md-search__inner into .isl-search-slot while the search is open).
-   The box takes the big box's place and size; the results drop down under it. */
+   moves the header's .md-search__inner into .isl-search-slot while the search is open, and
+   leaves .isl-search-ghost, a look-alike of the closed header box, in the header).
+   Open, it is one floating card: the field on top, a hairline, suggestions or results. */
+.isl-search-ghost { display: none; }
 @media screen and (min-width: 60em) {
-  .isl-search-inline .isl-head .isl-search-btn { display: none; }
-  .isl-search-slot { position: relative; z-index: 5; width: 100%; max-width: 34rem; height: 3.6rem; margin: 2rem auto 0; text-align: start; }
-  .isl-search-slot .md-search__inner { float: none; width: 100% !important; padding: 0; }
-  .isl-search-slot .md-search__form {
-    height: 3.6rem; border-radius: 1.8rem; background: var(--md-default-bg-color); color: var(--md-default-fg-color);
-    box-shadow: 0 0 0 1px var(--md-accent-fg-color), 0 0 0 4px color-mix(in srgb, var(--md-accent-fg-color) 22%, transparent);
+  .md-header .isl-search-ghost {
+    display: flex; align-items: center; gap: 0.45rem; float: left; width: 15rem; height: 1.8rem; margin: 0.1rem 0;
+    padding: 0 0.5rem; border: 0; border-radius: 0.5rem; cursor: pointer; font: inherit; font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.85); background: rgba(255, 255, 255, 0.16); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
   }
-  .isl-search-slot .md-search__form:hover { background: var(--md-default-bg-color); }
-  [data-md-toggle="search"]:checked ~ .md-container .isl-search-slot .md-search__form { border-radius: 1.4rem 1.4rem 0 0; clip-path: inset(-6px -6px 0 -6px); box-shadow: 0 0 0 1px var(--md-accent-fg-color); }
-  .isl-search-slot .md-search__input { font-size: 0.92rem; color: var(--md-default-fg-color); }
-  [dir="rtl"] .isl-search-slot .md-search__input { padding-right: 3.2rem; }
-  [dir="ltr"] .isl-search-slot .md-search__input { padding-left: 2.9rem; }
-  .isl-search-slot .md-search__input::placeholder { color: var(--md-default-fg-color--light); }
-  .isl-search-slot .md-search__icon { color: var(--md-default-fg-color--light) !important; }
+  [dir="ltr"] .md-header .isl-search-ghost { float: right; }
+  .isl-search-ghost svg { width: 1.2rem; height: 1.2rem; fill: #fff; flex: none; transform: scaleX(-1); }
+  [dir="ltr"] .isl-search-ghost svg { transform: none; }
+
+  .isl-search-inline .isl-head .isl-search-btn { display: none; }
+  .isl-search-slot {
+    --isl-s-line: color-mix(in srgb, var(--md-default-fg-color) 9%, transparent);
+    --isl-s-bg: var(--md-default-bg-color);
+    --isl-s-soft: color-mix(in srgb, #1d4e89 5%, var(--md-default-bg-color));
+    --isl-s-ink: var(--isl-ink, var(--md-default-fg-color));
+    position: relative; z-index: 5; width: 100%; max-width: 36rem; height: 3.6rem; margin: 2rem auto 0; text-align: start;
+  }
+  [data-md-color-scheme="slate"] .isl-search-slot { --isl-s-bg: color-mix(in srgb, #fff 6%, var(--md-default-bg-color)); --isl-s-soft: color-mix(in srgb, #fff 10%, var(--md-default-bg-color)); }
+  .isl-search-slot .md-search__inner { float: none; width: 100% !important; padding: 0; }
+
+  /* the field */
+  .isl-search-slot .md-search__form,
+  [data-md-toggle="search"]:checked ~ .md-container .isl-search-slot .md-search__form {
+    height: 3.6rem; border-radius: 1.6rem 1.6rem 0 0; background: var(--isl-s-bg); color: var(--isl-s-ink);
+    box-shadow: none; clip-path: none;
+  }
+  .isl-search-slot .md-search__form:hover { background: var(--isl-s-bg); }
+  .isl-search-slot .md-search__input { font-size: 0.95rem; font-weight: 500; color: var(--isl-s-ink); caret-color: var(--md-accent-fg-color); }
+  [dir="rtl"] .isl-search-slot .md-search__input { padding-right: 3.3rem; padding-left: 4.5rem; }
+  [dir="ltr"] .isl-search-slot .md-search__input { padding-left: 3.3rem; padding-right: 4.5rem; }
+  .isl-search-slot .md-search__input::placeholder,
+  [data-md-toggle="search"]:checked ~ .md-container .isl-search-slot .md-search__input::placeholder { color: color-mix(in srgb, var(--md-default-fg-color) 40%, transparent); }
+  .isl-search-slot .md-search__icon { color: var(--isl-s-ink) !important; }
   .isl-search-slot .md-search__icon[for="__search"] { top: 1.2rem; }
-  [dir="rtl"] .isl-search-slot .md-search__icon[for="__search"] { right: 1.3rem; }
-  [dir="ltr"] .isl-search-slot .md-search__icon[for="__search"] { left: 1rem; }
+  [dir="rtl"] .isl-search-slot .md-search__icon[for="__search"] { right: 1.35rem; }
+  [dir="ltr"] .isl-search-slot .md-search__icon[for="__search"] { left: 1.35rem; }
   .isl-search-slot .md-search__options { top: 1.2rem; }
+  [dir="rtl"] .isl-search-slot .md-search__options { left: 1.1rem; }
+  [dir="ltr"] .isl-search-slot .md-search__options { right: 1.1rem; }
   .isl-search-slot .md-search__suggest { display: none; }
-  .isl-search-slot .md-search__output, .isl-closing .isl-search-slot .md-search__output { top: 3.6rem; margin-top: 0; border-radius: 0 0 1.4rem 1.4rem; }
+  /* «Esc» while nothing is typed (then the theme's clear button takes its place); on the
+     inner box, as the form's ::after is the «searching» bar */
+  .isl-search-slot .md-search__inner::after {
+    content: "Esc"; position: absolute; top: 50%; inset-inline-end: 1.2rem; translate: 0 -50%; z-index: 2; pointer-events: none;
+    padding: 0.1rem 0.45rem; border: 1px solid var(--isl-s-line); border-radius: 0.4rem; background: var(--isl-s-soft);
+    color: color-mix(in srgb, var(--md-default-fg-color) 55%, transparent); font: 600 0.58rem/1.6 var(--md-code-font-family, monospace);
+  }
+  .isl-search-slot .md-search__inner::after { top: 1.8rem; }
+  .isl-search-slot .md-search__inner:not(:has(.md-search__input:placeholder-shown))::after { display: none; }
+  /* nothing typed: only the suggestions (the empty results list still took room) */
+  .isl-search-slot .md-search__inner:has(.md-search__input:placeholder-shown) .md-search-result { display: none; }
+
+  /* the panel under it */
+  .isl-search-slot .md-search__output, .isl-closing .isl-search-slot .md-search__output { top: calc(3.6rem - 1px); margin-top: 0; border-radius: 0 0 1.6rem 1.6rem; }
   [data-md-toggle="search"]:checked ~ .md-container .isl-search-slot .md-search__output {
-    opacity: 1; background: var(--md-default-bg-color);
-    box-shadow: 0 0 0 1px var(--md-accent-fg-color), 0 1.1rem 1.8rem -0.6rem rgba(0, 0, 0, 0.35);
-    clip-path: inset(0 -1rem -3rem -1rem);
+    opacity: 1; background: var(--isl-s-bg);
+    box-shadow: 0 2rem 3.5rem -1.2rem rgba(13, 27, 46, 0.42);
+    clip-path: inset(0 -3rem -4rem -3rem);
     animation: isl-unfold-here 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   }
-  [data-md-toggle="search"]:checked ~ .md-container .isl-search-slot .md-search__scrollwrap { width: auto; max-height: min(55vh, 30rem); box-shadow: none; }
+  .isl-search-slot .md-search__output::before { content: ""; position: absolute; z-index: 1; top: 1px; inset-inline: 1.3rem; border-top: 1px solid var(--isl-s-line); }
+  [data-md-toggle="search"]:checked ~ .md-container .isl-search-slot .md-search__scrollwrap { width: auto; max-height: min(55vh, 30rem); box-shadow: none; background: none; padding-bottom: 0.5rem; }
   [data-md-toggle="search"]:checked ~ .md-container .isl-search-slot .md-search__scrollwrap > * { animation: isl-fade 0.3s 0.12s ease-out both; }
-  @keyframes isl-unfold-here { from { clip-path: inset(0 -1rem 100% -1rem); } to { clip-path: inset(0 -1rem -3rem -1rem); } }
+  @keyframes isl-unfold-here { from { clip-path: inset(0 -3rem 100% -3rem); } to { clip-path: inset(0 -3rem -4rem -3rem); } }
   .isl-closing .isl-search-slot .md-search__output { animation: isl-fold 0.24s cubic-bezier(0.45, 0, 0.55, 1) both; }
+
+  /* suggestions: quiet title, soft chips */
+  .isl-search-slot .isl-suggest { padding: 1.1rem 1.35rem 0.8rem; }
+  .isl-search-slot .isl-suggest__title { margin: 0 0 0.7rem; font-size: 0.64rem; font-weight: 600; color: color-mix(in srgb, var(--md-default-fg-color) 50%, transparent); }
+  .isl-search-slot .isl-suggest__chips { gap: 0.4rem; }
+  .isl-search-slot .isl-suggest__chip {
+    min-height: 2rem; padding: 0.25rem 0.85rem; border: 0; border-radius: 999px; background: var(--isl-s-soft);
+    color: var(--isl-s-ink); font-size: 0.72rem; font-weight: 500; transition: background 0.15s ease, color 0.15s ease;
+  }
+  .isl-search-slot .isl-suggest__chip:hover, .isl-search-slot .isl-suggest__chip:focus-visible {
+    background: color-mix(in srgb, var(--md-accent-fg-color) 14%, var(--isl-s-bg)); color: var(--isl-s-ink);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--md-accent-fg-color) 35%, transparent);
+  }
+  .isl-search-slot .isl-suggest p.isl-suggest__more { margin: 0.9rem 0 0; font-size: 0.66rem; }
+  .isl-search-slot .isl-suggest__more a { color: color-mix(in srgb, var(--md-default-fg-color) 55%, transparent); text-decoration: none; }
+  .isl-search-slot .isl-suggest__more a:hover { color: var(--md-typeset-a-color); }
+
+  /* results: rows that light up softly, no rules between them */
+  .isl-search-slot .md-search-result__meta { padding-inline: 1.35rem; border: 0; font-size: 0.6rem; color: color-mix(in srgb, var(--md-default-fg-color) 50%, transparent); }
+  .isl-search-slot .md-search-result__list { padding: 0 0.6rem; }
+  .isl-search-slot .md-search-result__item { border-radius: 1rem; }
+  .isl-search-slot .md-search-result__item::before, .isl-search-slot .md-search-result__item::after { display: none !important; }
+  .isl-search-slot .md-search-result__item + .md-search-result__item { box-shadow: none; border: 0; }
+  .isl-search-slot .md-search-result__link { border-radius: 1rem; transition: background 0.12s ease; }
+  .isl-search-slot .md-search-result__link:is(:hover, :focus, [data-md-state="active"]) { background: var(--isl-s-soft); }
+
   @media (prefers-reduced-motion: reduce) {
     [data-md-toggle="search"]:checked ~ .md-container .isl-search-slot .md-search__output,
     [data-md-toggle="search"]:checked ~ .md-container .isl-search-slot .md-search__scrollwrap > * { animation: none; }

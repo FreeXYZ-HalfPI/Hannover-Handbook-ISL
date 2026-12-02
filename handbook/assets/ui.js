@@ -679,8 +679,17 @@
     var toggle = document.querySelector("[data-md-toggle=search]");
     if (!inner || !toggle || !window.matchMedia("(min-width: 60em)").matches) { openSearch(); return; }
     var home = inner.parentNode, slot = el("div", "isl-search-slot");
+    /* the header keeps a look-alike of its closed box meanwhile, so it does not go empty;
+       clicking it opens the search in the header as usual */
+    var ghost = el("button", "isl-search-ghost");
+    ghost.type = "button";
+    ghost.tabIndex = -1;
+    ghost.setAttribute("aria-hidden", "true");
+    ghost.innerHTML = '<svg viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>';
+    ghost.appendChild(el("span", "", input().getAttribute("placeholder") || ""));
     button.parentNode.insertBefore(slot, button.nextSibling);
     slot.appendChild(inner);
+    home.appendChild(ghost);
     document.documentElement.classList.add("isl-search-inline");
     openSearch();
     function back() {
@@ -690,7 +699,7 @@
          earlier, the results folded up a second time in the header box */
       setTimeout(function () {
         if (toggle.checked) { toggle.addEventListener("change", back); return; }
-        home.appendChild(inner);
+        home.replaceChild(inner, ghost);
         slot.parentNode.removeChild(slot);
         document.documentElement.classList.remove("isl-search-inline");
         button.focus({ preventScroll: true });
