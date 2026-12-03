@@ -771,3 +771,10 @@ html:has(body[data-md-color-scheme="slate"]) { background-color: rgb(17, 20, 23)
 body { background-color: var(--md-default-bg-color); }
 .md-footer-meta { padding-bottom: env(safe-area-inset-bottom); }
 .md-footer-meta .md-social__link.isl-foot__link, .md-footer-meta .isl-foot__social .isl-foot__by { white-space: nowrap; }
+
+/* Header: the site name and the page title swap without overlapping — the outgoing one
+   fades out quickly, the incoming one only starts after it (Material cross-fades them). */
+.md-header__title .md-header__topic { transition: opacity 0.12s ease, transform 0.25s ease; }
+.md-header__title--active .md-header__topic + .md-header__topic,
+.md-header__title:not(.md-header__title--active) .md-header__topic:first-child { transition: opacity 0.18s ease 0.12s, transform 0.25s ease 0.12s; }
+@media (prefers-reduced-motion: reduce) { .md-header__title .md-header__topic { transition: none !important; } }
