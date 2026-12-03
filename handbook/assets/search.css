@@ -189,7 +189,7 @@
   .isl-search-ghost svg { width: 1.2rem; height: 1.2rem; fill: #fff; flex: none; transform: scaleX(-1); }
   [dir="ltr"] .isl-search-ghost svg { transform: none; }
 
-  .isl-search-inline .isl-head :is(.isl-search-btn, .isl-search-dock) { display: none; }
+  .isl-search-inline .isl-head .isl-search-btn { display: none; }
   .isl-search-slot {
     --isl-s-t: 0.38s cubic-bezier(0.32, 0.72, 0, 1);          /* the one motion */
     --isl-s-line: color-mix(in srgb, var(--md-default-fg-color) 9%, transparent);

@@ -691,8 +691,7 @@
     var field = input(), placeholder = field.getAttribute("placeholder");
     var said = button.querySelector(".isl-search-btn__text");
     if (said) field.setAttribute("placeholder", said.textContent);
-    var spot = button.parentNode.classList.contains("isl-search-dock") ? button.parentNode : button;
-    spot.parentNode.insertBefore(slot, spot.nextSibling);
+    button.parentNode.insertBefore(slot, button.nextSibling);
     slot.appendChild(inner);
     home.appendChild(ghost);
     document.documentElement.classList.add("isl-search-inline");
@@ -720,151 +719,16 @@
     toggle.addEventListener("change", back);
   }
 
-  /* Home page: no header at the top, where the page has its own big title and search. While
-     the page scrolls, those two turn into the header: the big search box glides up, shrinks
-     and becomes the header's search box, the title shrinks into the name in the corner, the
-     rest of the head fades, and the bar fills in behind them. It follows the scroll position
-     (no timed animation), so it goes as slowly or as fast as the reader scrolls, and backwards
-     on the way up. Done: html.isl-home-bar, the real header takes over (site.css «Home page
-     header»). Reduced motion or an old browser: the header just slides in at that point. */
-  var morph = null;
+  /* Home page: the header shows only once the big title and search have scrolled away
+     (site.css «Home page header»). Watched on the row under the search box, which is always
+     laid out (the box itself is hidden while the search is open in its place). */
   function homeBar() {
-    var root = document.documentElement;
-    var head = document.querySelector(".isl-head");
-    var btn = head && head.querySelector(".isl-search-dock > .isl-search-btn");
-    var title = head && head.querySelector("h1");
-    var header = document.querySelector(".md-header");
-    var brand = header && header.querySelector(".isl-brand__name");
-    if (!head) return;
-    var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!btn || !title || !header || !brand || still || !window.requestAnimationFrame || !CSS.supports("color", "color-mix(in srgb, red 50%, blue)")) {
-      var mark = head.querySelector(".isl-head__actions");
-      if (!mark || !("IntersectionObserver" in window)) return;
-      new IntersectionObserver(function (entries) {
-        var e = entries[entries.length - 1];
-        root.classList.toggle("isl-home-bar", !e.isIntersecting && e.boundingClientRect.top < 0);
-      }).observe(mark);
-      return;
-    }
-    root.classList.add("isl-morph");
-    var rtl = getComputedStyle(head).direction === "rtl";
-    var field = header.querySelector(".md-search__input");
-    var said = btn.querySelector(".isl-search-btn__text");
-    /* the header's field says what the big box says, so the hand-over is not seen */
-    if (field && said && said.firstChild) field.setAttribute("placeholder", said.firstChild.textContent.trim());
-    var m = null, ticking = false, last = -1;
-
-    function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
-    function lerp(a, b, t) { return a + (b - a) * t; }
-    function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
-    function band(t, a, b) { return clamp((t - a) / (b - a)); }
-    function px(el, prop) { return parseFloat(getComputedStyle(el)[prop]) || 0; }
-
-    function measure() {
-      btn.removeAttribute("style"); title.removeAttribute("style");
-      root.style.removeProperty("--isl-p"); root.style.removeProperty("--isl-bar");
-      var y = window.scrollY, h = header.getBoundingClientRect();
-      var b = btn.getBoundingClientRect(), t = title.getBoundingClientRect(), n = brand.getBoundingClientRect();
-      var form = header.querySelector(".md-search__form"), fr = form && form.getBoundingClientRect();
-      var wide = !!(fr && fr.width > 40 && getComputedStyle(form).display !== "none");
-      var tg, pad, gap, font, radius, ink;
-      if (wide) {
-        var icon = form.querySelector(".md-search__icon[for=__search]"), ir = icon.getBoundingClientRect();
-        tg = { x: fr.left, y: fr.top - h.top, w: fr.width, h: fr.height };
-        pad = rtl ? fr.right - ir.right : ir.left - fr.left;
-        gap = px(field, rtl ? "paddingRight" : "paddingLeft") - pad - ir.width;
-        font = px(field, "fontSize"); radius = px(form, "borderTopLeftRadius"); ink = 1;
-      } else {
-        var lab = header.querySelector("label.md-header__button[for=__search]");
-        if (!lab) return null;
-        var lr = lab.getBoundingClientRect(), svg = lab.querySelector("svg").getBoundingClientRect();
-        tg = { x: lr.left, y: lr.top - h.top, w: lr.width, h: lr.height };
-        pad = rtl ? lr.right - svg.right : svg.left - lr.left;
-        gap = 0; font = px(btn, "fontSize"); radius = lr.width / 2; ink = 0;
-      }
-      var tScale = px(brand, "fontSize") / px(title, "fontSize");
-      var start = b.top + y;
-      return {
-        wide: wide, end: Math.max(1, start - tg.y),
-        b: { x: b.left, y: start, w: b.width, h: b.height, dockR: b.right, dockL: b.left,
-             pad: px(btn, rtl ? "paddingRight" : "paddingLeft"), gap: px(btn, "columnGap"), font: px(btn, "fontSize") },
-        tg: tg, pad: pad, gap: gap, font: font, radius: radius, ink: ink,
-        t: { cx: t.left + t.width / 2, cy: t.top + y + t.height / 2, h: t.height, top: t.top + y },
-        n: { cx: n.left + n.width / 2, cy: n.top - h.top + n.height / 2 }, tScale: tScale
-      };
-    }
-
-    function paint() {
-      ticking = false;
-      if (!m || root.classList.contains("isl-search-inline")) return;
-      var y = window.scrollY, p = clamp(y / m.end);
-      if (p === last) return;
-      last = p;
-      var e = ease(p);
-      root.style.setProperty("--isl-p", p.toFixed(4));
-      root.style.setProperty("--isl-bar", band(p, 0.6, 1).toFixed(4));
-      root.classList.toggle("isl-home-bar", p >= 1);
-      root.classList.toggle("isl-bar-live", p > 0.6);
-      if (p <= 0 || p >= 1) { btn.removeAttribute("style"); title.removeAttribute("style"); return; }
-      /* the box: from its place in the page to the header's search box */
-      var w = lerp(m.b.w, m.tg.w, e), h = lerp(m.b.h, m.tg.h, e);
-      var top = lerp(m.b.y, m.tg.y, p);                 /* moves with the scroll, lands in the bar */
-      var left = lerp(m.b.x, m.tg.x, e);
-      var natLeft = rtl ? m.b.dockR - w : m.b.dockL;
-      btn.style.cssText =
-        "width:" + w + "px;height:" + h + "px;min-height:0;" +
-        "transform:translate(" + (left - natLeft) + "px," + (top - (m.b.y - y)) + "px);" +
-        "border-radius:" + lerp(m.b.h / 2, m.radius, e) + "px;" +
-        "padding-inline:" + lerp(m.b.pad, m.pad, e) + "px " + lerp(m.b.pad * 0.6, m.pad, e) + "px;" +
-        "column-gap:" + lerp(m.b.gap, m.gap, e) + "px;font-size:" + lerp(m.b.font, m.font, e) + "px;" +
-        "--m:" + e.toFixed(4) + ";--c:" + ease(band(p, 0.7, 1)).toFixed(4) + ";--ink:" + m.ink;
-      /* (--c: its colours turn only as it reaches the bar, so it stays readable on the page) */
-      /* the title: shrinks into the name in the bar, and hands over to it */
-      var s = lerp(1, m.tScale, e);
-      var cx = lerp(m.t.cx, m.n.cx, e), cy = lerp(m.t.cy, m.n.cy, e);   /* in the window */
-      title.style.cssText =
-        "transform:translate(" + (cx - m.t.cx) + "px," + (cy - (m.t.cy - y)) + "px) scale(" + s + ");" +
-        "opacity:" + (1 - band(p, 0.8, 0.93));
-    }
-    function update() { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }
-    function remeasure() { last = -1; m = measure(); paint(); }
-
-    morph = {
-      progress: function () { return m ? clamp(window.scrollY / m.end) : (root.classList.contains("isl-home-bar") ? 1 : 0); },
-      end: function () { return m ? m.end : 0; },
-      refresh: remeasure
-    };
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", function () { clearTimeout(remeasure.t); remeasure.t = setTimeout(remeasure, 120); });
-    window.addEventListener("load", remeasure);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(remeasure);
-    remeasure();
-  }
-
-  /* The big box: opens the search where it is when the page is at the top; half-way turned
-     into the header, it first finishes the turn (a short scroll) and opens there. */
-  function goSearch(big) {
-    var root = document.documentElement;
-    if (root.classList.contains("isl-search-inline") || root.classList.contains("isl-home-bar") ||
-        !window.matchMedia("(min-width: 60em)").matches) { openSearch(); return; }
-    var p = morph ? morph.progress() : 0;
-    function after(fn) {
-      var done = false;
-      function go() { if (done) return; done = true; window.removeEventListener("scrollend", go); fn(); }
-      if ("onscrollend" in window) window.addEventListener("scrollend", go);
-      setTimeout(go, 650);
-    }
-    if (morph && p > 0 && p < 0.15) { window.scrollTo({ top: 0, behavior: "smooth" }); after(function () { openHere(big); }); return; }
-    if (morph && p >= 0.15) { window.scrollTo({ top: morph.end() + 1, behavior: "smooth" }); after(openSearch); return; }
-    if (!morph) {
-      var r = big.getBoundingClientRect();
-      if (!(r.top >= 0 && r.bottom <= window.innerHeight)) {
-        big.scrollIntoView({ block: "center", behavior: "smooth" });
-        setTimeout(function () { openHere(big); }, 450);
-        return;
-      }
-    }
-    openHere(big);
+    var mark = document.querySelector(".isl-head__actions");
+    if (!mark || !("IntersectionObserver" in window)) return;
+    new IntersectionObserver(function (entries) {
+      var e = entries[entries.length - 1];
+      document.documentElement.classList.toggle("isl-home-bar", !e.isIntersecting && e.boundingClientRect.top < 0);
+    }).observe(mark);
   }
 
   function init() {
@@ -873,7 +737,6 @@
     softClose();
     document.querySelectorAll("[data-isl-search]").forEach(function (b) {
       b.addEventListener("click", function () {
-        if (b.closest(".isl-head")) { goSearch(b); return; }
         if (document.documentElement.classList.contains("isl-search-inline")) { openSearch(); return; }
         openHere(b);
       });
@@ -883,9 +746,16 @@
     document.addEventListener("keydown", function (e) {
       if ((e.ctrlKey || e.metaKey) && !e.altKey && (e.code === "KeyK" || e.key === "k" || e.key === "K")) {
         e.preventDefault();
-        /* home page (no header at the top): the big box */
+        /* home page: the big box shows «Ctrl K», so the shortcut opens it there when it is in view */
+        /* home page (no header there): the big box, scrolled into view first if needed */
         var big = document.querySelector(".isl-head [data-isl-search]");
-        if (big) goSearch(big); else openSearch();
+        if (!big || document.documentElement.classList.contains("isl-search-inline") ||
+            document.documentElement.classList.contains("isl-home-bar") ||
+            !window.matchMedia("(min-width: 60em)").matches) { openSearch(); return; }
+        var r = big.getBoundingClientRect();
+        if (r.top >= 0 && r.bottom <= window.innerHeight) { openHere(big); return; }
+        big.scrollIntoView({ block: "center", behavior: "smooth" });
+        setTimeout(function () { openHere(big); }, 450);
       }
     });
     if (document.querySelector(".isl-fab")) return;

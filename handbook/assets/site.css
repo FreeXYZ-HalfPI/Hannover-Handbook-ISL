@@ -297,88 +297,27 @@ body[data-md-color-scheme="slate"] {
 }
 
 /* ===== Home page header (2026-12): none at the top, where the page has its own big title
-   and search. Scrolling down turns those two into the header (ui.js homeBar, html.isl-morph):
-   the big box glides up and shrinks into the header's search box, the title shrinks into the
-   name, the rest of the head fades and the bar fills in behind (--isl-p: how far, 0…1;
-   --isl-bar: the bar). Once it is done (html.isl-home-bar) the real header takes over.
-   Without the morph (reduced motion, old browsers) the header slides in at that point. */
-body:has(.isl-head) .md-header { position: fixed; top: 0; inset-inline: 0; }
-body:has(.isl-head) .md-main__inner { margin-top: 0; }
+   and search; once they have scrolled away the header (name and search) slides in, and slides
+   away again on the way back up (ui.js sets html.isl-home-bar). Hidden, it has no blur, so
+   the search opened at the top (phone full screen, desktop dimming) still covers the screen. */
+body:has(.isl-head) .md-header {
+  position: fixed; top: 0; inset-inline: 0;
+  transition: top 0.38s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.3s ease, box-shadow 0.25s ease, visibility 0s;
+}
+html:not(.isl-home-bar) body:has(.isl-head) .md-header {
+  top: -3.5rem; opacity: 0; visibility: hidden; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none;
+  transition: top 0.38s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.3s ease, visibility 0s 0.38s;
+}
+html:not(.isl-home-bar) body:has(.isl-head) [data-md-toggle="search"]:checked ~ .md-header { top: 0; opacity: 1; background: none; transition: none; }
+html:not(.isl-home-bar) body:has(.isl-head) [data-md-toggle="search"]:checked ~ .md-header .md-search { visibility: visible; }
+body:has(.isl-head) .md-header .md-search { transition: visibility 0s 0.42s; }   /* stays while the search closes */
 html:not(.isl-home-bar) body:has(.isl-head) .isl-search-ghost { display: none !important; }
+body:has(.isl-head) .md-main__inner { margin-top: 0; }
 /* the header always shows the name here, never «صفحه اصلی» (the theme swaps in the page title
    once the page's own title has scrolled away) */
 body:has(.isl-head) .md-header__title--active .md-header__topic:first-child { opacity: 1; transform: none; pointer-events: auto; z-index: 0; }
 body:has(.isl-head) .md-header__topic + .md-header__topic { display: none; }
-
-/* the big box sits in a dock of its own size, so it can change size without moving the page */
-.md-typeset .isl-search-dock { max-width: 34rem; height: 3.6rem; margin: 2rem auto 0; }
-.md-typeset .isl-head > .isl-search-dock { z-index: 5; }          /* above the bar it flies into */
-.md-typeset .isl-head .isl-search-dock .isl-search-btn { margin: 0; height: 100%; min-height: 0; }
-.isl-search-btn__icon { flex: none; }
-@media screen and (max-width: 44.9375em) { .md-typeset .isl-search-dock { margin-top: 1.5rem; height: 3.3rem; } }
-
-/* -- without the morph: the header slides in */
-html:not(.isl-morph) body:has(.isl-head) .md-header {
-  transition: top 0.38s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.3s ease, box-shadow 0.25s ease, visibility 0s;
-}
-html:not(.isl-morph):not(.isl-home-bar) body:has(.isl-head) .md-header {
-  top: -3.5rem; opacity: 0; visibility: hidden; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none;
-  transition: top 0.38s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.3s ease, visibility 0s 0.38s;
-}
-html:not(.isl-morph):not(.isl-home-bar) body:has(.isl-head) [data-md-toggle="search"]:checked ~ .md-header { top: 0; opacity: 1; background: none; transition: none; }
-html:not(.isl-morph):not(.isl-home-bar) body:has(.isl-head) [data-md-toggle="search"]:checked ~ .md-header .md-search { visibility: visible; }
-html:not(.isl-morph) body:has(.isl-head) .md-header .md-search { transition: visibility 0s 0.42s; }   /* stays while the search closes */
-
-/* -- the morph */
-html.isl-morph body:has(.isl-head) .md-header {
-  background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; transition: none;
-}
-html.isl-morph body:has(.isl-head) .md-header::before {          /* the bar, filling in */
-  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: linear-gradient(90deg,
-    color-mix(in srgb, var(--isl-hero-a) 86%, transparent) 0%,
-    color-mix(in srgb, var(--isl-hero-a) 84%, transparent) 35%,
-    color-mix(in srgb, var(--isl-hero-b) 82%, transparent) 100%);
-  -webkit-backdrop-filter: blur(14px) saturate(1.5); backdrop-filter: blur(14px) saturate(1.5);
-  opacity: var(--isl-bar, 0);
-}
-html.isl-morph body:has(.isl-head) .md-header::after { opacity: calc(0.85 * var(--isl-bar, 0)); }
-html.isl-morph.isl-home-bar body:has(.isl-head) .md-header.isl-scrolled { box-shadow: 0 0.3rem 1.2rem -0.3rem rgba(8, 24, 48, 0.45); transition: box-shadow 0.25s ease; }
-/* the bar's buttons come with it; the name takes over from the shrinking title */
-html.isl-morph body:has(.isl-head) .md-header__inner > :not(.md-header__title, .md-search, label[for="__search"]) { opacity: var(--isl-bar, 0); }
-html.isl-morph body:has(.isl-head) .md-header__title { opacity: calc((var(--isl-p, 0) - 0.86) / 0.14); }
-/* the header's own search shows once the big box has landed on it (or while it is open) */
-html.isl-morph:not(.isl-home-bar) body:has(.isl-head) [data-md-toggle="search"]:not(:checked) ~ .md-header :is(.md-search, label[for="__search"]) { visibility: hidden; }
-html.isl-morph body.isl-closing:has(.isl-head) .md-header .md-search { visibility: visible !important; }
-html.isl-morph:not(.isl-bar-live) body:has(.isl-head) [data-md-toggle="search"]:not(:checked) ~ .md-header { pointer-events: none; }
-html.isl-morph.isl-home-bar .md-typeset .isl-head .isl-search-btn { visibility: hidden; }
-
-/* the big box on its way: from the white pill to the bar's glassy field (phones: to the
-   round search button, so the words go and only the magnifier lands) */
-html.isl-morph .md-typeset .isl-head .isl-search-btn { white-space: nowrap; overflow: hidden; }
-html.isl-morph .md-typeset .isl-head .isl-search-btn[style] {
-  transition: none; will-change: transform;
-  background: color-mix(in srgb, var(--isl-card-bg) calc((1 - var(--c)) * 100%), rgb(255 255 255 / calc(0.16 * var(--ink))));
-  border-color: color-mix(in srgb, var(--isl-line) calc((1 - var(--c)) * 100%), transparent);
-  color: color-mix(in srgb, var(--isl-muted) calc((1 - var(--c)) * 100%), rgb(255 255 255 / 0.85));
-  box-shadow: 0 14px 34px -14px rgb(13 27 46 / calc(0.28 * (1 - var(--c)))), inset 0 0 0 1px rgb(255 255 255 / calc(0.25 * var(--c) * var(--ink)));
-}
-html.isl-morph .isl-head .isl-search-btn[style] .isl-search-btn__icon { color: color-mix(in srgb, var(--isl-ink) calc((1 - var(--c)) * 100%), #fff); }
-html.isl-morph .isl-head .isl-search-btn[style] .isl-search-btn__hint { opacity: calc(1 - var(--m) * 3.5); }
-html.isl-morph .isl-head .isl-search-btn[style] .isl-search-btn__text { overflow: hidden; opacity: calc(1 - var(--m) * 2.2 * (1 - var(--ink))); }
-/* the title, shrinking into the name */
-html.isl-morph .md-typeset .isl-head > h1[style] { z-index: 5; transform-origin: 50% 50%; will-change: transform, opacity; }
-/* the rest of the head fades and drifts up */
-html.isl-morph .md-typeset .isl-head__eyebrow { opacity: calc(1 - var(--isl-p, 0) * 4); }
-html.isl-morph .md-typeset :is(.isl-head__lead, .isl-head__actions, .isl-head__facts) { transform: translateY(calc(var(--isl-p, 0) * -1.2rem)); }
-html.isl-morph .md-typeset .isl-head__lead { opacity: calc(1 - var(--isl-p, 0) * 5); }
-html.isl-morph .md-typeset :is(.isl-head__actions, .isl-head__facts) { opacity: calc(1 - var(--isl-p, 0) * 3.2); }
-html.isl-morph .md-typeset .isl-head::before { opacity: calc(1 - var(--isl-p, 0) * 1.6); }
-@media print {
-  body:has(.isl-head) .md-header { display: none; }
-  .md-typeset .isl-head :is(h1, p, .isl-head__eyebrow) { opacity: 1 !important; transform: none !important; }
-  .md-typeset .isl-search-dock { display: none; }
-}
+@media print { body:has(.isl-head) .md-header { display: none; } }
 @media (prefers-reduced-motion: reduce) { body:has(.isl-head) .md-header { transition: none !important; } }
 
 /* Floating search button (all pages) — thumb-reachable on phones */
