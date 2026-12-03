@@ -165,7 +165,6 @@
   .md-search-result__meta { padding-inline: 1rem; background: none; box-shadow: none; border-bottom: 1px solid color-mix(in srgb, var(--md-default-fg-color) 7%, transparent); font-size: 0.62rem; }
 
   /* The header box is always visible here, so no floating button */
-  .isl-fab { display: none; }
 }
 
 /* No faded completion under the typed word: in Persian (joined letters, and a different

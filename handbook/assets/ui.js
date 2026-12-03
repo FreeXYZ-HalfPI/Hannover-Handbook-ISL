@@ -1,8 +1,7 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
 /* Copyleft 🄯 2026 ISL and contributors — the search, easy to find and easy to read:
    (1) every [data-isl-search] button (home page) opens the theme's search,
-   (2) a floating «جست‌وجو» button on phones and tablets,
-   (3) on wide screens the header box grows in place and the results drop down
+   (2) on wide screens the header box grows in place and the results drop down
        under it (see search.css): Ctrl+K / ⌘K opens it (no visible hint), five suggestions show before anything is typed,
        and only the few most relevant results are shown, each kept short. */
 (function () {
@@ -758,15 +757,6 @@
         setTimeout(function () { openHere(big); }, 450);
       }
     });
-    if (document.querySelector(".isl-fab")) return;
-    var fab = el("button", "isl-fab");
-    fab.type = "button";
-    fab.setAttribute("aria-label", "جست‌وجو در کتابچه");
-    fab.title = "جست‌وجو";
-    /* icon only (2026-12): a round button with the magnifier, no word */
-    fab.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>';
-    fab.addEventListener("click", openSearch);
-    document.body.appendChild(fab);
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
