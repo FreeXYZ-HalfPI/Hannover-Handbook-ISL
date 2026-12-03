@@ -320,18 +320,6 @@ body:has(.isl-head) .md-header__topic + .md-header__topic { display: none; }
 @media print { body:has(.isl-head) .md-header { display: none; } }
 @media (prefers-reduced-motion: reduce) { body:has(.isl-head) .md-header { transition: none !important; } }
 
-/* Floating search button (all pages) — thumb-reachable on phones */
-.isl-fab {
-  position: fixed; z-index: 3; inset-inline-start: max(1rem, env(safe-area-inset-left));
-  bottom: max(1rem, env(safe-area-inset-bottom));
-  display: grid; place-items: center; width: 3.2rem; height: 3.2rem; padding: 0;
-  border: 0; border-radius: 50%; background: var(--md-accent-fg-color); color: #fff; cursor: pointer;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
-}
-.isl-fab svg { width: 1.45rem; height: 1.45rem; fill: currentColor; }
-.isl-fab:focus-visible { outline: 3px solid var(--md-primary-fg-color); outline-offset: 2px; }
-body:has([data-md-toggle="search"]:checked) .isl-fab { display: none; }
-@media print { .isl-fab { display: none; } }
 
 /* Header search field: easier to see on desktop */
 @media (min-width: 60em) {
@@ -351,7 +339,6 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
   .md-header__button { padding: 0.5rem; }
 }
 @media (max-width: 44.9375em) {
-  body { padding-bottom: 4.5rem; }                          /* room under the floating button */
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 
@@ -770,3 +757,17 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
 [data-md-color-scheme="slate"] .md-typeset a.isl-pcard:hover .isl-pcard__n { background: #4a78b3; color: #fff; }
 [data-md-color-scheme="slate"] .md-typeset a.isl-pcard:hover { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); }
 @media (prefers-reduced-motion: reduce) { .md-typeset a.isl-pcard, .isl-pcard__go { transition: none; } }
+
+/* Just a little room between the last thing on a page and the footer */
+.md-content__inner { margin-bottom: 0; padding-bottom: 0.5rem; }
+.md-content__inner > :last-child { margin-bottom: 0; }
+.md-typeset .isl-pcards:last-child { margin-bottom: 0; }
+.md-footer { margin-top: 1.4rem; }
+
+/* No white strip under the footer when a phone scrolls past the end (iOS bounce, home bar):
+   the page canvas below the content has the footer's colour; the footer covers the safe area. */
+html { background-color: #181818; }
+html:has(body[data-md-color-scheme="slate"]) { background-color: rgb(17, 20, 23); }
+body { background-color: var(--md-default-bg-color); }
+.md-footer-meta { padding-bottom: env(safe-area-inset-bottom); }
+.md-footer-meta .md-social__link.isl-foot__link, .md-footer-meta .isl-foot__social .isl-foot__by { white-space: nowrap; }
