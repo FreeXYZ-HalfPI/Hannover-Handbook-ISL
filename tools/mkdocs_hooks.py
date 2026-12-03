@@ -295,7 +295,7 @@ def _hero():
         f'<h1>{title}</h1>'
         '<p class="isl-head__lead">نگران نباشید؛ لازم نیست همه‌چیز را همین حالا بدانید. '
         'هر کار اداری اینجا قدم‌به‌قدم و به ترتیب آمده است.</p>'
-        + SEARCH_BTN.format(search=MAGNIFY) +
+        '<div class="isl-search-dock">' + SEARCH_BTN.format(search=MAGNIFY) + '</div>'
         '<p class="isl-head__actions">'
         f'<a class="isl-btn isl-btn--solid" href="{HERO["home_start"]}">{HERO["start"]}{arrow}</a>'
         f'<a class="isl-btn isl-btn--text" href="{pdf}">{_svg("download")}دانلود PDF</a></p>'
