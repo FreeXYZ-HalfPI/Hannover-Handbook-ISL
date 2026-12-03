@@ -697,6 +697,26 @@ def _new_tab(output, site_url):
 _BUILD = str(int(__import__("time").time()))
 
 
+SECTION_LIST = re.compile(r'(<h2 id="[^"]*">صفحه‌های این بخش.*?</h2>)\s*<ul>(.*?)</ul>', re.S)
+SECTION_ITEM = re.compile(r'<li><a href="([^"]+)">\s*([۰-۹0-9]+)\.\s*(.*?)</a>\s*(?:[—–-]\s*(.*?))?</li>', re.S)
+
+
+def _section_cards(html):
+    """Section start pages: «صفحه‌های این بخش» as a grid of cards (number, title, what it covers)."""
+    def cards(m):
+        items = SECTION_ITEM.findall(m.group(2))
+        if not items:
+            return m.group(0)
+        out = "".join(
+            f'<a class="isl-pcard" href="{href}"><span class="isl-pcard__n">{num}</span>'
+            f'<span class="isl-pcard__body"><span class="isl-pcard__t">{title}</span>'
+            + (f'<span class="isl-pcard__d">{desc}</span>' if desc else "")
+            + '</span><span class="isl-pcard__go" aria-hidden="true">←</span></a>'
+            for href, num, title, desc in items)
+        return m.group(1) + f'<nav class="isl-pcards" aria-label="صفحه‌های این بخش">{out}</nav>'
+    return SECTION_LIST.sub(cards, html, count=1)
+
+
 def on_post_page(output, page, config, **kwargs):
     """Side menu and prev/next links: the German or English tail of a long title
     («— Anmeldung / Bürgeramt», «(Arriving in Hannover)») is marked so CSS can hide it."""
@@ -705,6 +725,8 @@ def on_post_page(output, page, config, **kwargs):
             return m.group(0)
         return f'{m.group(1)}{m.group(2)}<span class="isl-tail">{m.group(3)}</span>{m.group(4)}'
     output = ELLIPSIS.sub(tail, output)
+    if page.file.src_uri.endswith("/README.md"):
+        output = _section_cards(output)
     if page.file.src_uri != "README.md":
         start, end = output.find("<article"), output.find("</article>")
         if start != -1 and end > start:
