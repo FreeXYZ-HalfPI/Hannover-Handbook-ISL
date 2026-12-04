@@ -185,7 +185,7 @@
 *Download*
 
 - [۶۶. دریافت کل کتابچه در یک فایل PDF](09-download/66-download-pdf.md)
-- [۶۷. رایگان و کپی‌لفت — یعنی چه؟](09-download/67-free-copyleft.md)
+- [۶۸. رایگان و کپی‌لفت — یعنی چه؟](09-download/68-free-copyleft.md)
 
 ## مشارکت و نگهداری
 

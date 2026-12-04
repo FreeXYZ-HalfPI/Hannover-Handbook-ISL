@@ -1,4 +1,4 @@
-# ۶۷. رایگان و کپی‌لفت — یعنی چه؟ — Frei & Copyleft
+# ۶۸. رایگان و کپی‌لفت — یعنی چه؟ — Frei & Copyleft
 
 <!-- disclaimer:start -->
 > [!CAUTION]
@@ -12,7 +12,7 @@
 >
 > کپی‌لفت 🄯 ISL و مشارکت‌کنندگان — آزاد برای استفاده، پخش و تغییر، به شرط انتشار با همین مجوز ([GNU GPL نسخه ۳ یا بالاتر](../../LICENSE))
 >
-> 💬 درباره این صفحه: [🐞 گزارش خطا یا پیوند خراب](https://github.com/FreeXYZ-HalfPI/Hannover-Handbook-ISL/issues/new?template=broken-link-or-error.md&title=%5Bhandbook/09-download/67-free-copyleft.md%5D%20) · [💡 پیشنهاد یا ایده](https://github.com/FreeXYZ-HalfPI/Hannover-Handbook-ISL/issues/new?template=idea.md&title=%5Bhandbook/09-download/67-free-copyleft.md%5D%20) · [✍️ ثبت تجربه](https://github.com/FreeXYZ-HalfPI/Hannover-Handbook-ISL/issues/new?template=experience.md&title=%5Bhandbook/09-download/67-free-copyleft.md%5D%20) · [✏️ ویرایش مستقیم](https://github.com/FreeXYZ-HalfPI/Hannover-Handbook-ISL/edit/main/handbook/09-download/67-free-copyleft.md)
+> 💬 درباره این صفحه: [🐞 گزارش خطا یا پیوند خراب](https://github.com/FreeXYZ-HalfPI/Hannover-Handbook-ISL/issues/new?template=broken-link-or-error.md&title=%5Bhandbook/09-download/68-free-copyleft.md%5D%20) · [💡 پیشنهاد یا ایده](https://github.com/FreeXYZ-HalfPI/Hannover-Handbook-ISL/issues/new?template=idea.md&title=%5Bhandbook/09-download/68-free-copyleft.md%5D%20) · [✍️ ثبت تجربه](https://github.com/FreeXYZ-HalfPI/Hannover-Handbook-ISL/issues/new?template=experience.md&title=%5Bhandbook/09-download/68-free-copyleft.md%5D%20) · [✏️ ویرایش مستقیم](https://github.com/FreeXYZ-HalfPI/Hannover-Handbook-ISL/edit/main/handbook/09-download/68-free-copyleft.md)
 <!-- disclaimer:end -->
 
 > [!TIP]
