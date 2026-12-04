@@ -972,3 +972,9 @@ body { background-color: var(--md-default-bg-color); }
   .md-typeset .isl-news .isl-sec__head .isl-sec__title { order: 3; flex-basis: 100%; }
   .md-typeset a.isl-news__all { margin-inline-start: auto; }
 }
+
+/* Phones: no «همه تازه‌ها» under the news heading (it floated on a row of its own); the
+   menu's quick links and every news page lead to all the news. */
+@media screen and (max-width: 59.9375em) {
+  .md-typeset .isl-news:not(.isl-news--more) a.isl-news__all { display: none; }
+}
