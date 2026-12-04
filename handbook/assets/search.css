@@ -383,6 +383,12 @@ html:not(.isl-home-bar) body:has(.isl-head) [data-md-toggle="search"]:checked ~ 
   [data-md-toggle="search"]:checked ~ .md-container .isl-search-slot .md-search__scrollwrap {
     height: auto; max-height: calc(100vh - 6rem); max-height: calc(100dvh - 6rem);
   }
+  /* the stand-in that takes the focus at the tap, where the box ends up (ui.js openHere):
+     invisible, 16px so iPhones do not zoom */
+  .isl-stand-in {
+    position: fixed; top: 12px; left: 1rem; right: 1rem; height: 3.3rem; opacity: 0; border: 0; padding: 0;
+    font-size: 16px; background: none; color: transparent; caret-color: transparent; pointer-events: none; z-index: -1;
+  }
   /* the glide (ui.js .isl-glide): the page does not move; the card leaves the big box's place
      for the top of the screen and comes back to it, with the motion of the wide-screen card */
   html.isl-glide [data-md-toggle="search"] ~ .md-container .isl-search-slot .md-search__inner {

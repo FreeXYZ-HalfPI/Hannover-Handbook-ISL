@@ -9,14 +9,15 @@
 
   function input() { return document.querySelector(".md-search__input"); }
 
-  function openSearch() {
+  function openSearch(focusLater) {
     var toggle = document.querySelector("[data-md-toggle=search]");
     var field = input();
     if (!toggle || !field) return;
     toggle.checked = true;
     toggle.dispatchEvent(new Event("change", { bubbles: true }));
-    /* focus inside the click handler: iOS only opens the keyboard for focus that follows a tap */
-    field.focus();
+    /* focus inside the click handler: iOS only opens the keyboard for focus that follows a tap;
+       never with a scroll (the page should not move under the search) */
+    if (!focusLater) field.focus({ preventScroll: true });
   }
 
   function runQuery(text) {
@@ -709,16 +710,46 @@
       slot.style.setProperty("--isl-l", r.left + "px");
       slot.style.setProperty("--isl-r", (document.documentElement.clientWidth - r.right) + "px");
     }
+    /* Phones: the keyboard. Focused where it is now, in the middle of the screen, the field
+       made the browser scroll the page up above the keyboard (a jump under the glide, and the
+       page stayed there, even after a reload). So the tap focuses a stand-in field that already
+       sits where the box ends up, at the top (the keyboard opens, nothing scrolls), and the
+       box takes the focus and anything typed meanwhile once it has arrived. The page's place
+       is kept and given back on closing, whatever the browser did. */
+    var scrolled = window.scrollY, stand = null;
     if (narrow) {
       placeGlide(button);
       document.documentElement.classList.add("isl-glide");
+      stand = document.createElement("input");
+      stand.className = "isl-stand-in";
+      stand.setAttribute("aria-hidden", "true");
+      stand.tabIndex = -1;
+      document.body.appendChild(stand);
+      stand.focus({ preventScroll: true });
     }
     button.parentNode.insertBefore(slot, button.nextSibling);
     slot.appendChild(inner);
     home.appendChild(ghost);
     document.documentElement.classList.add("isl-search-inline");
     void inner.offsetHeight;   /* lay out the closed card first, so opening is one smooth transition */
-    openSearch();
+    openSearch(!!stand);
+    if (stand) {
+      /* what is typed into the stand-in shows in the box at once */
+      var before = field.value;
+      var mirror = function () {
+        field.value = before + stand.value;
+        field.dispatchEvent(new Event("input", { bubbles: true }));
+      };
+      stand.addEventListener("input", mirror);
+      setTimeout(function () {
+        stand.removeEventListener("input", mirror);
+        if (toggle.checked) {
+          field.focus({ preventScroll: true });
+          field.setSelectionRange(field.value.length, field.value.length);
+        }
+        stand.parentNode.removeChild(stand);
+      }, 440);
+    }
     /* closed with the mouse (click outside): give focus back without the keyboard ring */
     var byPointer = false;
     function pointer() { byPointer = true; }
@@ -726,7 +757,11 @@
     function back() {
       if (toggle.checked) return;
       toggle.removeEventListener("change", back);
-      /* phones: glide back to where the box is now (the page may have moved meanwhile) */
+      /* the page back where it was before the search (the theme's scroll lock gives back the
+         place kept in body.top, so that is set; without the lock, the page is scrolled back) */
+      if (document.body.hasAttribute("data-md-scrolllock")) document.body.style.top = -scrolled + "px";
+      else if (Math.abs(window.scrollY - scrolled) > 1) window.scrollTo({ top: scrolled, behavior: "instant" });
+      /* phones: glide back to where the box is now */
       if (narrow) placeGlide(slot);
       /* the box gets the searched word now, while hidden, so the field and the box show the
          same text the moment they swap */
