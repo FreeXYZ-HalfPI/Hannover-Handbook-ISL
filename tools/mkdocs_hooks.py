@@ -102,6 +102,11 @@ ICON = {   # small line icons (Feather, MIT) for the «about this page» tiles
     "luggage": '<path d="M6 20a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2"/><path d="M8 18V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v14"/><path d="M10 20h4"/><circle cx="16" cy="20" r="2"/><circle cx="8" cy="20" r="2"/>',
     "home": '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
     "briefcase": '<path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/>',
+    "calendar": '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>',
+    "train": '<path d="M8 3.1V7a4 4 0 0 0 8 0V3.1"/><path d="m9 15-1-1"/><path d="m15 15 1-1"/><path d="M9 19c-2.8 0-5-2.2-5-5v-4a8 8 0 0 1 16 0v4c0 2.8-2.2 5-5 5Z"/><path d="m8 19-2 3"/><path d="m16 19 2 3"/>',
+    "id": '<path d="M16 10h2"/><path d="M16 14h2"/><path d="M6.17 15a3 3 0 0 1 5.66 0"/><circle cx="9" cy="11" r="2"/><rect x="2" y="5" width="20" height="14" rx="2"/>',
+    "euro": '<path d="M4 10h12"/><path d="M4 14h9"/><path d="M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2"/>',
+    "food": '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
     "book": '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
 }
 MD_LINK = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
@@ -271,6 +276,52 @@ def _tree_html():
 SHORTCUTS = "<!-- isl-shortcuts -->"
 
 
+NEWS_FILE = Path(__file__).resolve().parent.parent / "news.yml"
+NEWS_DUE = DATE
+
+
+def _news(today=None):
+    """«تازه‌ها»: the three newest current items of news.yml as cards (nothing if none is current).
+    Items past `until` are dropped here and, between builds, by ui.js (data-until)."""
+    import datetime
+    import yaml
+    try:
+        items = yaml.safe_load(NEWS_FILE.read_text(encoding="utf-8")) or []
+    except FileNotFoundError:
+        return ""
+    today = today or datetime.date.today()
+    day = lambda v: v if isinstance(v, datetime.date) else datetime.date.fromisoformat(str(v))
+    live = [i for i in items if day(i["until"]) >= today and day(i["date"]) <= today]
+    live.sort(key=lambda i: -day(i["date"]).toordinal())   # newest first …
+    live.sort(key=lambda i: day(i["due"]) if i.get("due") else datetime.date.max)   # … deadlines before all
+    if not live:
+        return ""
+    esc = htmllib.escape
+    cards = ""
+    for i in live[:3]:
+        date, until = day(i["date"]).isoformat(), day(i["until"]).isoformat()
+        page = i.get("page")
+        href = re.sub(r"\.md$", "/", re.sub(r"README\.md$", "", page)) if page else i["source"]
+        host = re.sub(r"^https?://(www\.)?([^/]+).*$", r"\2", i["source"])
+        due = ""
+        if i.get("due"):
+            due = f'<span class="isl-news__due">مهلت: {_date(NEWS_DUE.match(day(i["due"]).isoformat()))}</span>'
+        when = _date(NEWS_DUE.match(date))
+        cards += (
+            f'<article class="isl-news__card" data-until="{until}">'
+            f'<p class="isl-news__top"><span class="isl-news__tag">{_svg(i.get("icon", "bell"))}{esc(i["tag"])}</span>'
+            f'<span class="isl-news__when" data-date="{date}">{when}</span></p>'
+            f'<h3 class="isl-news__t"><a href="{esc(href)}">{esc(i["title"])}</a></h3>'
+            f'<p class="isl-news__text">{esc(i["text"])}</p>'
+            f'<p class="isl-news__foot"><a class="isl-news__src" href="{esc(i["source"])}">منبع: <span dir="ltr">{esc(host)}</span></a>{due}</p>'
+            '</article>'
+        )
+    return ('<section class="isl-sec isl-news" id="news" aria-labelledby="news-title">'
+            '<header class="isl-sec__head"><p class="isl-kicker">تازه‌ها</p>'
+            '<h2 class="isl-sec__title" id="news-title">این روزها حواستان باشد</h2></header>'
+            f'<div class="isl-news__list">{cards}</div></section>')
+
+
 def _hero():
     pdf = f"{GITHUB}/releases/latest/download/{HERO['pdf']}"
     arrow = _svg("arrow")
@@ -301,6 +352,7 @@ def _hero():
         f'<a class="isl-btn isl-btn--text" href="{pdf}">{_svg("download")}دانلود PDF</a></p>'
         f'<p class="isl-head__facts">{_num(len(_cards))} بخش · {_num(pages)} صفحه · {HERO["free"]}</p>'
         '</section>'
+        + _news() +
         '<section class="isl-sec" id="situation">'
         + _sec_head("شروع سریع", "الان در کدام مرحله‌اید؟")
         + f'<div class="isl-situ">{situ}</div>{SHORTCUTS}</section>'

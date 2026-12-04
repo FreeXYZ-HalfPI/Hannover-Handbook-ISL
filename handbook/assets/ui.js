@@ -800,3 +800,25 @@
     if (e.key === "Escape" && drawer && drawer.checked) { drawer.checked = false; drawer.dispatchEvent(new Event("change")); }
   });
 })();
+/* «تازه‌ها» on the home page: hide items whose `until` has passed since the last build (the whole
+   block when none is left) and show «۳ روز پیش» instead of the date for recent ones. */
+(function () {
+  function news() {
+    var box = document.querySelector(".isl-news");
+    if (!box) return;
+    var now = new Date(), today = now.toISOString().slice(0, 10);
+    var fa = function (n) { return String(n).replace(/\d/g, function (d) { return "۰۱۲۳۴۵۶۷۸۹"[d]; }); };
+    box.querySelectorAll(".isl-news__card").forEach(function (card) {
+      if (card.dataset.until < today) card.remove();
+    });
+    if (!box.querySelector(".isl-news__card")) { box.remove(); return; }
+    box.querySelectorAll(".isl-news__when[data-date]").forEach(function (el) {
+      var days = Math.floor((now - new Date(el.dataset.date + "T00:00:00")) / 864e5), t;
+      if (days < 0 || days > 27) return;
+      t = days === 0 ? "امروز" : days === 1 ? "دیروز" : days < 7 ? fa(days) + " روز پیش" : fa(Math.floor(days / 7)) + " هفته پیش";
+      var time = el.querySelector("time");
+      if (time) { time.title = time.textContent; time.textContent = t; }
+    });
+  }
+  if (window.document$) document$.subscribe(news); else document.addEventListener("DOMContentLoaded", news);
+})();
