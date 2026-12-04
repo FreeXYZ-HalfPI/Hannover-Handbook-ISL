@@ -196,6 +196,19 @@ body[data-md-color-scheme="slate"] {
    (search.css .isl-search-slot, z-index 5) stays above the search overlay */
 .md-typeset .isl-head > :not(.isl-search-slot) { position: relative; z-index: 1; }
 .md-typeset .isl-head__eyebrow { display: inline-flex; align-items: center; gap: 0.55rem; font-size: 0.7rem; font-weight: 500; color: var(--isl-muted); }
+/* the eyebrow (2026-12): one quiet pill, «رایگان و کپی‌لفت» as its tinted tag, then who makes it */
+.md-typeset p.isl-head__eyebrow {
+  gap: 0.6rem; padding: 0.25rem 0.3rem; padding-inline-end: 0.9rem; border: 1px solid var(--isl-line); border-radius: 999px;
+  background: color-mix(in srgb, var(--isl-card-bg) 70%, transparent); max-width: 100%;
+}
+.isl-free {
+  display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.2rem 0.7rem 0.2rem 0.75rem; border-radius: 999px; white-space: nowrap;
+  font-weight: 700; color: var(--isl-brand); background: color-mix(in srgb, var(--md-accent-fg-color) 14%, transparent);
+}
+.isl-free .isl-dot { width: 0.34rem; height: 0.34rem; box-shadow: none; }
+.isl-head__org { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.isl-org--short { display: none; }
+@media screen and (max-width: 44.9375em) { .isl-org--long { display: none; } .isl-org--short { display: inline; } }
 .isl-dot { width: 0.4rem; height: 0.4rem; border-radius: 50%; background: var(--md-accent-fg-color); box-shadow: 0 0 0 0.25rem color-mix(in srgb, var(--md-accent-fg-color) 18%, transparent); }
 .md-typeset .isl-head h1 {
   margin: 1.1rem auto 0; max-width: 16em; color: var(--isl-ink); text-wrap: balance;

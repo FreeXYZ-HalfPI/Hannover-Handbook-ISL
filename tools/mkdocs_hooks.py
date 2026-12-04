@@ -439,12 +439,13 @@ def _hero():
         f'<span class="isl-go">{arrow}</span></a>'
         for i, t, u in SITUATIONS
     )
-    pages = sum(c[2] for c in _cards)
     words = HERO["title"].rsplit(" ", 1)
     title = f'{words[0]} <span class="isl-head__accent">{words[1]}</span>' if len(words) == 2 else HERO["title"]
     return (
         '<div class="isl-first"><section class="isl-head">'
-        f'<p class="isl-head__eyebrow"><span class="isl-dot" aria-hidden="true"></span>{HERO["eyebrow"]}</p>'
+        f'<p class="isl-head__eyebrow"><span class="isl-free"><span class="isl-dot" aria-hidden="true"></span>{HERO["free"]}</span>'
+        f'<span class="isl-head__org"><span class="isl-org--long">{HERO["eyebrow"]}</span>'
+        '<span class="isl-org--short">انجمن دانشجویان ایرانی · LUH</span></span></p>'
         f'<h1>{title}</h1>'
         '<p class="isl-head__lead">نگران نباشید؛ لازم نیست همه‌چیز را همین حالا بدانید. '
         'هر کار اداری اینجا قدم‌به‌قدم و به ترتیب آمده است.</p>'
@@ -452,7 +453,6 @@ def _hero():
         '<p class="isl-head__actions">'
         f'<a class="isl-btn isl-btn--solid" href="{HERO["home_start"]}">{HERO["start"]}{arrow}</a>'
         f'<a class="isl-btn isl-btn--text" href="{pdf}">{_svg("download")}دانلود PDF</a></p>'
-        f'<p class="isl-head__facts">{_num(len(_cards))} بخش · {_num(pages)} صفحه · {HERO["free"]}</p>'
         '</section>'
         + _news() + '</div>'
         '<section class="isl-sec" id="situation">'
