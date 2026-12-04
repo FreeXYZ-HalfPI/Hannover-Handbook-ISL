@@ -90,9 +90,9 @@
 .isl-suggest__more a { color: var(--md-typeset-a-color); }
 
 @media screen and (min-width: 60em) {
-  /* Closed: a calm search box */
+  /* Closed: a calm search box, a pill like the other header buttons (rounder corners open too) */
   .md-search__inner { width: 15rem; }
-  .md-search__form { position: relative; height: 1.8rem; border-radius: 0.5rem; background: rgba(255, 255, 255, 0.16); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25); }
+  .md-search__form { position: relative; height: 1.8rem; border-radius: 0.9rem; background: rgba(255, 255, 255, 0.16); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25); }
   .md-search__form:hover { background: rgba(255, 255, 255, 0.24); }
   .md-search__input { font-size: 0.75rem; }
 
@@ -104,13 +104,13 @@
   .isl-closing .md-search__overlay { transition: width 0ms 0.32s, height 0ms 0.32s, opacity 0.32s cubic-bezier(0.4, 0, 0.2, 1); }
   /* Box and results read as one piece: one surface, one shadow that falls only below it */
   [data-md-toggle="search"]:checked ~ .md-header .md-search__form {
-    border-radius: 0.5rem 0.5rem 0 0; background: var(--md-default-bg-color); box-shadow: none;
+    border-radius: 0.9rem 0.9rem 0 0; background: var(--md-default-bg-color); box-shadow: none;
   }
   [data-md-toggle="search"]:checked ~ .md-header .md-search__input { font-size: 0.8rem; }
   [data-md-toggle="search"]:checked ~ .md-header .md-search__input::placeholder { color: var(--md-default-fg-color--lighter); }
   .md-search__output { top: 1.9rem; }
   [data-md-toggle="search"]:checked ~ .md-header .md-search__output {
-    top: 1.9rem; margin-top: -0.1rem; border-radius: 0 0 0.7rem 0.7rem; background: var(--md-default-bg-color);
+    top: 1.9rem; margin-top: -0.1rem; border-radius: 0 0 1rem 1rem; background: var(--md-default-bg-color);
     box-shadow: 0 1.1rem 1.8rem -0.6rem rgba(0, 0, 0, 0.35);
   }
   [data-md-toggle="search"]:checked ~ .md-header .md-search__scrollwrap { box-shadow: none; }
@@ -128,7 +128,7 @@
      results fold up into the box, then the box turns back to the header colour and narrows.
      Without it the white box turned blue at full width in one frame (a flash), then jumped. */
   .isl-closing .md-search__output {
-    opacity: 1; visibility: visible; top: 1.9rem; margin-top: -0.1rem; border-radius: 0 0 0.7rem 0.7rem;
+    opacity: 1; visibility: visible; top: 1.9rem; margin-top: -0.1rem; border-radius: 0 0 1rem 1rem;
     background: var(--md-default-bg-color); box-shadow: 0 1.1rem 1.8rem -0.6rem rgba(0, 0, 0, 0.35);
     animation: isl-fold 0.24s cubic-bezier(0.45, 0, 0.55, 1) both;
   }
@@ -181,7 +181,7 @@
 @media screen and (min-width: 60em) {
   .md-header .isl-search-ghost {
     display: flex; align-items: center; gap: 0.45rem; float: left; width: 15rem; height: 1.8rem; margin: 0.1rem 0;
-    padding: 0 0.5rem; border: 0; border-radius: 0.5rem; cursor: pointer; font: inherit; font-size: 0.75rem;
+    padding: 0 0.5rem; border: 0; border-radius: 0.9rem; cursor: pointer; font: inherit; font-size: 0.75rem;
     color: rgba(255, 255, 255, 0.85); background: rgba(255, 255, 255, 0.16); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
   }
   [dir="ltr"] .md-header .isl-search-ghost { float: right; }
@@ -334,12 +334,12 @@ html:not(.isl-home-bar) body:has(.isl-head) [data-md-toggle="search"]:checked ~ 
   .md-header .md-search__input { height: 1.9rem; }
   .md-header .md-search__icon[for="__search"], .md-header .md-search__options { top: 0.35rem; }
   [data-md-toggle="search"]:checked ~ .md-header .md-search__form {
-    height: 1.9rem; border-radius: 0.5rem 0.5rem 0 0; background: var(--md-default-bg-color); box-shadow: none;
+    height: 1.9rem; border-radius: 0.95rem 0.95rem 0 0; background: var(--md-default-bg-color); box-shadow: none;
     transform-origin: 100% 50%; animation: isl-m-grow 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   }
   [dir="ltr"] [data-md-toggle="search"]:checked ~ .md-header .md-search__form { transform-origin: 0 50%; }
   [data-md-toggle="search"]:checked ~ .md-header .md-search__output, .isl-closing .md-header .md-search__output {
-    top: 1.9rem; bottom: auto; margin-top: -0.05rem; border-radius: 0 0 0.7rem 0.7rem; background: var(--md-default-bg-color);
+    top: 1.9rem; bottom: auto; margin-top: -0.05rem; border-radius: 0 0 1rem 1rem; background: var(--md-default-bg-color);
     box-shadow: 0 1.1rem 1.8rem -0.6rem rgba(0, 0, 0, 0.35);
   }
   [data-md-toggle="search"]:checked ~ .md-header .md-search__output { animation: isl-m-unfold 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
@@ -354,7 +354,7 @@ html:not(.isl-home-bar) body:has(.isl-head) [data-md-toggle="search"]:checked ~ 
   .isl-closing .md-header .md-search-result__list[hidden] { display: block; }
   .isl-closing .md-header .md-search__output { animation: isl-m-fold 0.26s cubic-bezier(0.45, 0, 0.55, 1) both; }
   .isl-closing .md-header .md-search__form {
-    height: 1.9rem; border-radius: 0.5rem; background: var(--md-default-bg-color);
+    height: 1.9rem; border-radius: 0.95rem; background: var(--md-default-bg-color);
     transform-origin: 100% 50%; animation: isl-m-shrink 0.2s 0.14s cubic-bezier(0.4, 0, 1, 1) both;
   }
   [dir="ltr"] .isl-closing .md-header .md-search__form { transform-origin: 0 50%; }
