@@ -171,7 +171,7 @@ def _outside_link(page, config):
 
 
 # --- Look and feel: home page hero, section cards, compact page header -------------
-HERO = {'pdf': 'ISL-Handbook-Living-in-Hannover.pdf', 'home_start': '07-resources/54-checklist/', 'eyebrow': 'دانشگاه لایبنیتس هانوفر · انجمن دانشجویان ایرانی (ISL)', 'title': 'کتابچه راهنمای زندگی و تحصیل در هانوفر', 'sub': 'Living in Hannover — A Practical Handbook', 'lead': 'راهنمای عملی و قدم\u200cبه\u200cقدم برای دانشجویان تازه\u200cوارد: هر کار اداری به ترتیب، با منبع رسمی و تاریخ بررسی.', 'start': 'از کجا شروع کنم؟', 'pdf_label': '📥 دانلود PDF', 'pages': 'صفحه', 'sections': 'بخش', 'free': 'رایگان و کپی\u200cلفت', 'free_page': '09-download/67-free-copyleft/', 'pagesword': 'صفحه', 'digits': True, 'cards_title': 'بخش\u200cها'}
+HERO = {'pdf': 'ISL-Handbook-Living-in-Hannover.pdf', 'home_start': '07-resources/54-checklist/', 'eyebrow': 'دانشگاه لایبنیتس هانوفر · انجمن دانشجویان ایرانی (ISL)', 'title': 'کتابچه راهنمای زندگی و تحصیل در هانوفر', 'sub': 'Living in Hannover — A Practical Handbook', 'lead': 'راهنمای عملی و قدم\u200cبه\u200cقدم برای دانشجویان تازه\u200cوارد: هر کار اداری به ترتیب، با منبع رسمی و تاریخ بررسی.', 'start': 'از کجا شروع کنم؟', 'pdf_label': '📥 دانلود PDF', 'pages': 'صفحه', 'sections': 'بخش', 'free': 'رایگان و کپی\u200cلفت', 'free_page': '09-download/68-free-copyleft/', 'pagesword': 'صفحه', 'digits': True, 'cards_title': 'بخش\u200cها'}
 ICONS = {"01": "🧳", "02": "🎓", "03": "🏛️", "04": "🏠", "05": "💼", "06": "🤝", "07": "📚", "08": "🏷️", "09": "📥"}
 _cards = []
 
