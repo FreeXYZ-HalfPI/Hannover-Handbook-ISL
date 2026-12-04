@@ -268,8 +268,7 @@ def _tree_html():
                   f'<ul class="isl-map__secs">{sections}</ul></section>')
     return (
         '<section class="isl-sec" id="map">'
-        + _sec_head("همه بخش‌ها", "نقشه کتابچه", f'<span class="isl-map__facts">{_num(len(_cards))} بخش · {_num(sum(c[2] for c in _cards))} صفحه · {HERO["free"]}. </span>'
-                    "لازم نیست همه را بخوانید؛ فقط همان بخشی را باز کنید که الان به آن نیاز دارید.")
+        + _sec_head("همه بخش‌ها", "نقشه کتابچه", "لازم نیست همه را بخوانید؛ فقط همان بخشی را باز کنید که الان به آن نیاز دارید.")
         + f'<nav class="isl-map" aria-label="نقشه کتابچه">{cards}</nav></section>'
     )
 
