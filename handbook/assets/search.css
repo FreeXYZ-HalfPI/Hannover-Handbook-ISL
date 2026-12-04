@@ -290,9 +290,11 @@ html:not(.isl-home-bar) body:has(.isl-head) [data-md-toggle="search"]:checked ~ 
   .isl-search-slot .isl-suggest__more a { color: color-mix(in srgb, var(--md-default-fg-color) 55%, transparent); text-decoration: none; }
   .isl-search-slot .isl-suggest__more a:hover { color: var(--md-typeset-a-color); }
 
-  /* results: rows that light up softly, no rules between them */
-  .isl-search-slot .md-search-result__meta { padding-inline: 1.35rem; border: 0; font-size: 0.6rem; color: color-mix(in srgb, var(--md-default-fg-color) 50%, transparent); }
-  .isl-search-slot .md-search-result__list { padding: 0 0.6rem; }
+  /* results: rows that light up softly, no rules between them; the card sits in the page's
+     text (.md-typeset), whose margins around lists made a wide empty band between «۳ نتیجه
+     مرتبط» and the first result: none here, and a compact line above the results */
+  .isl-search-slot .md-search-result__meta { padding-inline: 1.35rem; padding-top: 0.35rem; line-height: 1.3rem; border: 0; font-size: 0.6rem; color: color-mix(in srgb, var(--md-default-fg-color) 50%, transparent); }
+  .md-typeset .isl-search-slot .md-search-result__list { margin: 0; padding: 0 0.6rem; }
   .isl-search-slot .md-search-result__item { border-radius: 1rem; }
   .isl-search-slot .md-search-result__item::before, .isl-search-slot .md-search-result__item::after { display: none !important; }
   .isl-search-slot .md-search-result__item + .md-search-result__item { box-shadow: none; border: 0; }
