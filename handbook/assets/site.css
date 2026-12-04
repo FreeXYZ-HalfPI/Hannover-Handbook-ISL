@@ -249,6 +249,8 @@ body[data-md-color-scheme="slate"] {
 [dir="rtl"] .isl-magnify { transform: scaleX(-1); }   /* as the theme mirrors its own */
 .isl-search-btn__text { flex: 1; line-height: 1.5; font-weight: 500; }
 .isl-search-btn__hint { color: inherit; }   /* one colour, like the field it turns into (search.css) */
+/* a word was searched: the box shows it as the field did, in ink (ui.js openHere) */
+.isl-search-btn--query .isl-search-btn__text { color: var(--isl-ink, var(--md-default-fg-color)); }
 /* Sections: a small coloured kicker, a big heading, lots of space */
 .md-typeset .isl-sec { margin-top: 4.8rem; }
 .md-typeset .isl-sec__head { margin-bottom: 1.6rem; }

@@ -692,10 +692,12 @@
     var field = input(), placeholder = field.getAttribute("placeholder");
     var said = button.querySelector(".isl-search-btn__text");
     if (said) {
-      /* what the box shows: on phones the example («— مثلاً «بیمه»…») is hidden, and copied
-         along it cut the field's text off in the middle */
-      var shown = said.cloneNode(true), hint = said.querySelector(".isl-search-btn__hint");
-      if (hint && getComputedStyle(hint).display === "none") shown.removeChild(shown.querySelector(".isl-search-btn__hint"));
+      /* the box's own words (it may show a typed word instead, see back()); on phones the
+         example («— مثلاً «بیمه»…») is hidden, and copied along it cut the text off */
+      if (!button.dataset.islSaid) button.dataset.islSaid = said.innerHTML;
+      var shown = el("span"); shown.innerHTML = button.dataset.islSaid;
+      var hint = shown.querySelector(".isl-search-btn__hint");
+      if (hint && window.matchMedia("(max-width: 44.9375em)").matches) shown.removeChild(hint);
       field.setAttribute("placeholder", shown.textContent);
     }
     button.parentNode.insertBefore(slot, button.nextSibling);
@@ -721,6 +723,13 @@
         if (toggle.checked) { toggle.addEventListener("change", back); return; }
         home.replaceChild(inner, ghost);
         if (placeholder !== null) field.setAttribute("placeholder", placeholder);
+        /* the box shows the word that was searched, as the header box does: it was gone
+           after closing and came back on opening */
+        if (said) {
+          var query = field.value.trim();
+          if (query) said.textContent = query; else said.innerHTML = button.dataset.islSaid;
+          button.classList.toggle("isl-search-btn--query", !!query);
+        }
         slot.parentNode.removeChild(slot);
         document.documentElement.classList.remove("isl-search-inline");
         document.removeEventListener("pointerdown", pointer, true);

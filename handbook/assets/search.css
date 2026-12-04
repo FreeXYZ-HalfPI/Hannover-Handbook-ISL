@@ -361,8 +361,15 @@
   .isl-search-slot .md-search__form,
   .isl-search-slot .md-search__form:hover,
   [data-md-toggle="search"]:checked ~ .md-container .isl-search-slot .md-search__form { height: 3.3rem; border-radius: 1.65rem; animation: none; }
-  .isl-search-slot .md-search__input { height: 3.3rem; font-size: 16px; }
+  /* the card looks exactly like the big box it opens from: the same text size (0.86rem, the
+     phone box; at least 16px, so iPhones do not zoom in) and the same magnifier in the same
+     place (the theme shows a back arrow there on phones; a tap on the dark area closes) */
+  .isl-search-slot .md-search__input { height: 3.3rem; font-size: 0.86rem; font-weight: 500; }
   .isl-search-slot .md-search__icon[for="__search"], .isl-search-slot .md-search__options { top: 1.05rem; }
+  [dir="rtl"] .isl-search-slot .md-search__icon[for="__search"] { right: 1.15rem; }
+  [dir="ltr"] .isl-search-slot .md-search__icon[for="__search"] { left: 1.15rem; }
+  .isl-search-slot .md-search__icon[for="__search"] svg:first-child { display: block; }
+  .isl-search-slot .md-search__icon[for="__search"] svg:last-child:not(:first-child) { display: none; }
   .isl-search-slot .md-search__output, .isl-closing .isl-search-slot .md-search__output,
   [data-md-toggle="search"]:checked ~ .md-container .isl-search-slot .md-search__output { top: auto; bottom: auto; border-radius: 0 0 1.65rem 1.65rem; }
   .isl-search-slot .md-search__scrollwrap, .isl-closing .isl-search-slot .md-search__scrollwrap,
