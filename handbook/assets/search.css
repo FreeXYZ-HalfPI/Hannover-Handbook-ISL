@@ -188,6 +188,10 @@
   .isl-search-ghost svg { width: 1.2rem; height: 1.2rem; fill: #fff; flex: none; transform: scaleX(-1); }
   [dir="ltr"] .isl-search-ghost svg { transform: none; }
 }
+/* The home page hides its header's search part only after the search has closed (site.css
+   «Home page header»: visibility 0s 0.42s); on opening it shows at once, or the page dimmed
+   only after 0.42s. */
+html:not(.isl-home-bar) body:has(.isl-head) [data-md-toggle="search"]:checked ~ .md-header .md-search { transition: none; }
 /* the card itself, on every screen (phones: sizes below, «Phones and tablets») */
 @media screen {
   .isl-search-inline .isl-head .isl-search-btn { display: none; }
@@ -249,6 +253,9 @@
   [data-md-toggle="search"]:checked ~ .md-container .isl-search-slot .md-search__scrollwrap {
     min-height: 0; width: auto; max-height: min(55vh, 30rem); padding: 0; background: none; box-shadow: none;
   }
+  /* the theme hides the list the moment the search closes: kept while the card folds, or the
+     results dropped away at once, ahead of the card */
+  .isl-closing .isl-search-slot .md-search-result__list[hidden] { display: block; }
   /* room under the last result: inside the content, as padding on the panel itself stays when
      its row is 0fr (the closed card then was 9px taller than the box it turns back into) */
   .isl-search-slot .md-search-result__list { padding-bottom: 0.5rem; }
@@ -375,6 +382,25 @@
   .isl-search-slot .md-search__scrollwrap, .isl-closing .isl-search-slot .md-search__scrollwrap,
   [data-md-toggle="search"]:checked ~ .md-container .isl-search-slot .md-search__scrollwrap {
     height: auto; max-height: calc(100vh - 6rem); max-height: calc(100dvh - 6rem);
+  }
+  /* the glide (ui.js .isl-glide): the page does not move; the card leaves the big box's place
+     for the top of the screen and comes back to it, with the motion of the wide-screen card */
+  html.isl-glide [data-md-toggle="search"] ~ .md-container .isl-search-slot .md-search__inner {
+    position: fixed; top: 12px; left: var(--isl-l, 1rem); right: var(--isl-r, 1rem);
+    transform: translateY(var(--isl-dy, 0)); will-change: transform;
+    transition: transform 0.42s cubic-bezier(0.32, 0.72, 0, 1), box-shadow 0.42s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  html.isl-glide [data-md-toggle="search"]:checked ~ .md-container .isl-search-slot .md-search__inner { transform: translateY(0); }
+  /* the results under the box at the top: at most 55% of the screen, so a good part of the
+     dimmed page stays below the card to tap on and close it (as outside the card on wide screens) */
+  html.isl-glide [data-md-toggle="search"]:checked ~ .md-container .isl-search-slot .md-search__scrollwrap {
+    max-height: 55vh; max-height: 55dvh;
+  }
+  /* closing, the content goes with the card as it folds (the width does not change here, so
+     there is nothing to hide early, and an early fade left an empty white card for a moment) */
+  html.isl-glide .isl-closing .isl-search-slot .md-search__scrollwrap > * { opacity: 1; transition: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html.isl-glide [data-md-toggle="search"] ~ .md-container .isl-search-slot .md-search__inner { transition: none; }
   }
   /* the content comes with the card, no wait (an empty white card showed for a moment) */
   [data-md-toggle="search"]:checked ~ .md-container .isl-search-slot .md-search__scrollwrap > * { transition: opacity 0.2s ease; }

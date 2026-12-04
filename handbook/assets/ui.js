@@ -671,8 +671,9 @@
 
   /* (2026-12) The big box on the home page opens the search right where it is, on every
      screen: while open, the header's search box and its results move into the page in place
-     of the big box, and go back to the header when the search closes. On phones the page then
-     glides so the box sits at the top, and the results have the room above the keyboard (the
+     of the big box, and go back to the header when the search closes. On phones the page does
+     not move: the box itself glides from its place to the top of the screen, where the results
+     have the room above the keyboard, and glides back on closing (search.css .isl-glide; the
      box takes the focus at once, in the tap itself, or iPhones do not show the keyboard). */
   function openHere(button) {
     var inner = document.querySelector(".md-header .md-search__inner");
@@ -700,16 +701,24 @@
       if (hint && window.matchMedia("(max-width: 44.9375em)").matches) shown.removeChild(hint);
       field.setAttribute("placeholder", shown.textContent);
     }
+    /* where the box is now, for the glide to the top (12px) and back */
+    var GLIDE_TOP = 12;
+    function placeGlide(box) {
+      var r = box.getBoundingClientRect();
+      slot.style.setProperty("--isl-dy", (r.top - GLIDE_TOP) + "px");
+      slot.style.setProperty("--isl-l", r.left + "px");
+      slot.style.setProperty("--isl-r", (document.documentElement.clientWidth - r.right) + "px");
+    }
+    if (narrow) {
+      placeGlide(button);
+      document.documentElement.classList.add("isl-glide");
+    }
     button.parentNode.insertBefore(slot, button.nextSibling);
     slot.appendChild(inner);
     home.appendChild(ghost);
     document.documentElement.classList.add("isl-search-inline");
     void inner.offsetHeight;   /* lay out the closed card first, so opening is one smooth transition */
     openSearch();
-    if (narrow) {
-      var top = slot.getBoundingClientRect().top + window.scrollY - 12;
-      window.scrollTo({ top: Math.max(0, top), behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-    }
     /* closed with the mouse (click outside): give focus back without the keyboard ring */
     var byPointer = false;
     function pointer() { byPointer = true; }
@@ -717,21 +726,23 @@
     function back() {
       if (toggle.checked) return;
       toggle.removeEventListener("change", back);
+      /* phones: glide back to where the box is now (the page may have moved meanwhile) */
+      if (narrow) placeGlide(slot);
+      /* the box gets the searched word now, while hidden, so the field and the box show the
+         same text the moment they swap */
+      if (said) {
+        var query = field.value.trim();
+        if (query) said.textContent = query; else said.innerHTML = button.dataset.islSaid;
+        button.classList.toggle("isl-search-btn--query", !!query);
+      }
       /* only after the soft close is over (softClose: .isl-closing for 420 ms): moved back
          earlier, the results folded up a second time in the header box */
       setTimeout(function () {
         if (toggle.checked) { toggle.addEventListener("change", back); return; }
         home.replaceChild(inner, ghost);
         if (placeholder !== null) field.setAttribute("placeholder", placeholder);
-        /* the box shows the word that was searched, as the header box does: it was gone
-           after closing and came back on opening */
-        if (said) {
-          var query = field.value.trim();
-          if (query) said.textContent = query; else said.innerHTML = button.dataset.islSaid;
-          button.classList.toggle("isl-search-btn--query", !!query);
-        }
         slot.parentNode.removeChild(slot);
-        document.documentElement.classList.remove("isl-search-inline");
+        document.documentElement.classList.remove("isl-search-inline", "isl-glide");
         document.removeEventListener("pointerdown", pointer, true);
         button.focus({ preventScroll: true, focusVisible: !byPointer });
       }, 470);
