@@ -994,22 +994,17 @@ body { background-color: var(--md-default-bg-color); }
   .md-typeset .isl-news:not(.isl-news--more) a.isl-news__all { display: none; }
 }
 
-/* The amber dot above the home title beats softly, like a heart: two quick beats, a pause,
-   and a ring that spreads out and fades with each beat. Still for reduced motion and print. */
-.md-typeset .isl-head__eyebrow .isl-dot { position: relative; animation: isl-beat 1.6s ease-in-out infinite; }
+/* The amber dot above the home title: a quiet «live» pulse, like a news ticker's dot. The dot
+   itself stays still; only a faint ring grows out of it and fades, slowly. Still for reduced
+   motion and print. */
+.md-typeset .isl-head__eyebrow .isl-dot { position: relative; }
 .md-typeset .isl-head__eyebrow .isl-dot::after {
   content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--md-accent-fg-color);
-  animation: isl-ring 1.6s ease-out infinite;
+  opacity: 0; animation: isl-live 2.8s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
 }
-@keyframes isl-beat {
-  0%, 40%, 100% { transform: scale(1); }
-  10% { transform: scale(1.35); }
-  20% { transform: scale(1.05); }
-  30% { transform: scale(1.25); }
-}
-@keyframes isl-ring {
-  0% { transform: scale(1); opacity: 0.55; }
-  60%, 100% { transform: scale(3.4); opacity: 0; }
+@keyframes isl-live {
+  0% { transform: scale(1); opacity: 0.35; }
+  70%, 100% { transform: scale(2.6); opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .md-typeset .isl-head__eyebrow .isl-dot, .md-typeset .isl-head__eyebrow .isl-dot::after { animation: none; }
