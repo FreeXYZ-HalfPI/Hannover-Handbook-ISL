@@ -171,7 +171,7 @@
    font size on phones) it never lines up with the text and makes it unreadable. */
 .md-search__suggest { display: none !important; }
 
-/* ===== Home page (2026-12): the big box opens the search right where it is (ui.js openHere
+/* ===== Home page (2026-12): the big box opens the search right where it is, on every screen (ui.js openHere
    moves the header's .md-search__inner into .isl-search-slot while the search is open, and
    leaves .isl-search-ghost, a look-alike of the closed header box, in the header).
    One card, one motion: closed, the card looks exactly like the big box (same pill, text,
@@ -187,7 +187,9 @@
   [dir="ltr"] .md-header .isl-search-ghost { float: right; }
   .isl-search-ghost svg { width: 1.2rem; height: 1.2rem; fill: #fff; flex: none; transform: scaleX(-1); }
   [dir="ltr"] .isl-search-ghost svg { transform: none; }
-
+}
+/* the card itself, on every screen (phones: sizes below, «Phones and tablets») */
+@media screen {
   .isl-search-inline .isl-head .isl-search-btn { display: none; }
   .isl-search-slot {
     --isl-s-t: 0.38s cubic-bezier(0.32, 0.72, 0, 1);          /* the one motion */
@@ -295,3 +297,96 @@
     .isl-search-slot .md-search__scrollwrap > *, html.isl-search-inline body .md-search__overlay { transition: none !important; }
   }
 }
+
+/* ===== Phones and tablets (2026-12): the search as on wide screens, not a page of its own.
+   The theme covered the screen with a white sheet (a growing white circle) and showed the
+   results as a separate page. Here the page stays visible under the same soft dark overlay,
+   and the results hang under the box as a rounded card that unfolds on opening and folds up
+   on closing: in the blue header on the pages, in place of the big box on the home page.
+   The arrow in the box or a tap on the dark area closes it. */
+@media screen and (max-width: 59.984375em) {
+  .md-search__overlay,
+  [dir="rtl"] .md-search__overlay, [dir="ltr"] .md-search__overlay {
+    position: fixed; top: 0; left: 0; right: 0; width: 100%; height: 0; border-radius: 0; pointer-events: none;
+    transform: none !important; background-color: rgba(10, 20, 35, 0.35); opacity: 0;
+    transition: opacity 0.32s cubic-bezier(0.4, 0, 0.2, 1), height 0ms 0.32s;
+  }
+  [data-md-toggle="search"]:checked ~ .md-header .md-search__overlay {
+    height: 100%; opacity: 1; pointer-events: auto; transition: opacity 0.32s cubic-bezier(0.2, 0.8, 0.2, 1), height 0ms;
+  }
+  .md-search-result__meta { padding-inline: 1rem; background: none; box-shadow: none; border-bottom: 1px solid color-mix(in srgb, var(--md-default-fg-color) 7%, transparent); font-size: 0.62rem; }
+
+  /* -- in the header (every page but the top of the home page) -- */
+  [data-md-toggle="search"]:checked ~ .md-header .md-search__inner, .isl-closing .md-header .md-search__inner,
+  [dir="rtl"] [data-md-toggle="search"]:checked ~ .md-header .md-search__inner, [dir="rtl"] .isl-closing .md-header .md-search__inner {
+    top: 0.35rem; left: 0.5rem; right: 0.5rem; width: auto; height: auto; overflow: visible;
+    opacity: 1; transform: none; transition: none;
+  }
+  .md-header .md-search__input { height: 1.9rem; }
+  .md-header .md-search__icon[for="__search"], .md-header .md-search__options { top: 0.35rem; }
+  [data-md-toggle="search"]:checked ~ .md-header .md-search__form {
+    height: 1.9rem; border-radius: 0.5rem 0.5rem 0 0; background: var(--md-default-bg-color); box-shadow: none;
+    transform-origin: 100% 50%; animation: isl-m-grow 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  [dir="ltr"] [data-md-toggle="search"]:checked ~ .md-header .md-search__form { transform-origin: 0 50%; }
+  [data-md-toggle="search"]:checked ~ .md-header .md-search__output, .isl-closing .md-header .md-search__output {
+    top: 1.9rem; bottom: auto; margin-top: -0.05rem; border-radius: 0 0 0.7rem 0.7rem; background: var(--md-default-bg-color);
+    box-shadow: 0 1.1rem 1.8rem -0.6rem rgba(0, 0, 0, 0.35);
+  }
+  [data-md-toggle="search"]:checked ~ .md-header .md-search__output { animation: isl-m-unfold 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  [data-md-toggle="search"]:checked ~ .md-header .md-search__scrollwrap, .isl-closing .md-header .md-search__scrollwrap {
+    height: auto; max-height: calc(100vh - 3.6rem); max-height: calc(100dvh - 3.6rem); box-shadow: none;
+  }
+  /* the card and its content move as one (the width does not change here, so unlike wide
+     screens nothing re-wraps): never an empty white card, opening or closing */
+  [data-md-toggle="search"]:checked ~ .md-header .md-search__scrollwrap > * { animation: isl-m-in 0.2s ease-out both; }
+  /* closing (ui.js sets .isl-closing for a moment): the card folds up into the box with its
+     content and fades, the box draws back, the dark overlay fades */
+  .isl-closing .md-header .md-search-result__list[hidden] { display: block; }
+  .isl-closing .md-header .md-search__output { animation: isl-m-fold 0.26s cubic-bezier(0.45, 0, 0.55, 1) both; }
+  .isl-closing .md-header .md-search__form {
+    height: 1.9rem; border-radius: 0.5rem; background: var(--md-default-bg-color);
+    transform-origin: 100% 50%; animation: isl-m-shrink 0.2s 0.14s cubic-bezier(0.4, 0, 1, 1) both;
+  }
+  [dir="ltr"] .isl-closing .md-header .md-search__form { transform-origin: 0 50%; }
+
+  /* -- on the home page, in place of the big box (the card of «Home page» above, phone sizes;
+     the theme's phone rules for the fixed full-screen search are undone here) -- */
+  .isl-search-slot { height: 3.3rem; max-width: none; margin-top: 1.5rem; }
+  .isl-search-slot .md-search__inner, .isl-closing .isl-search-slot .md-search__inner,
+  [data-md-toggle="search"]:checked ~ .md-container .isl-search-slot .md-search__inner {
+    position: absolute; top: 0; left: 0; right: 0; width: auto; height: auto; overflow: visible;
+    opacity: 1; transform: none; border-radius: 1.65rem; transition: box-shadow var(--isl-s-t);
+  }
+  .isl-search-slot .md-search__form,
+  .isl-search-slot .md-search__form:hover,
+  [data-md-toggle="search"]:checked ~ .md-container .isl-search-slot .md-search__form { height: 3.3rem; border-radius: 1.65rem; animation: none; }
+  .isl-search-slot .md-search__input { height: 3.3rem; font-size: 16px; }
+  .isl-search-slot .md-search__icon[for="__search"], .isl-search-slot .md-search__options { top: 1.05rem; }
+  .isl-search-slot .md-search__output, .isl-closing .isl-search-slot .md-search__output,
+  [data-md-toggle="search"]:checked ~ .md-container .isl-search-slot .md-search__output { top: auto; bottom: auto; border-radius: 0 0 1.65rem 1.65rem; }
+  .isl-search-slot .md-search__scrollwrap, .isl-closing .isl-search-slot .md-search__scrollwrap,
+  [data-md-toggle="search"]:checked ~ .md-container .isl-search-slot .md-search__scrollwrap {
+    height: auto; max-height: calc(100vh - 6rem); max-height: calc(100dvh - 6rem);
+  }
+  /* the content comes with the card, no wait (an empty white card showed for a moment) */
+  [data-md-toggle="search"]:checked ~ .md-container .isl-search-slot .md-search__scrollwrap > * { transition: opacity 0.2s ease; }
+  html.isl-search-inline body .md-search__overlay { transition: opacity var(--isl-s-t, 0.38s ease), height 0ms 0.38s; }
+  html.isl-search-inline [data-md-toggle="search"]:checked ~ .md-header .md-search__overlay { transition: opacity 0.38s cubic-bezier(0.32, 0.72, 0, 1), height 0ms; }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-md-toggle="search"]:checked ~ .md-header .md-search__form,
+    [data-md-toggle="search"]:checked ~ .md-header .md-search__output,
+    [data-md-toggle="search"]:checked ~ .md-header .md-search__scrollwrap > * { animation: none; }
+    .isl-closing .md-header .md-search__inner { visibility: hidden; }
+  }
+}
+@keyframes isl-m-grow { from { opacity: 0; transform: scaleX(0.6); } to { opacity: 1; transform: none; } }
+@keyframes isl-m-shrink { from { opacity: 1; transform: none; } to { opacity: 0; transform: scaleX(0.6); } }
+@keyframes isl-m-unfold { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 -3rem 0); } }
+@keyframes isl-m-fold {
+  from { clip-path: inset(0 0 -3rem 0); opacity: 1; }
+  to { clip-path: inset(0 0 100% 0); opacity: 0; }
+}
+@keyframes isl-m-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes isl-m-out { from { opacity: 1; } to { opacity: 0; } }

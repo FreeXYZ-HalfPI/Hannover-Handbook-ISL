@@ -669,14 +669,16 @@
     });
   }
 
-  /* (2026-12) The big box on the home page opens the search right where it is, on wide
-     screens: while open, the header's search box and its results move into the page in
-     place of the big box, and go back to the header when the search closes. Phones and
-     tablets keep the theme's full-screen search. */
+  /* (2026-12) The big box on the home page opens the search right where it is, on every
+     screen: while open, the header's search box and its results move into the page in place
+     of the big box, and go back to the header when the search closes. On phones the page then
+     glides so the box sits at the top, and the results have the room above the keyboard (the
+     box takes the focus at once, in the tap itself, or iPhones do not show the keyboard). */
   function openHere(button) {
     var inner = document.querySelector(".md-header .md-search__inner");
     var toggle = document.querySelector("[data-md-toggle=search]");
-    if (!inner || !toggle || !window.matchMedia("(min-width: 60em)").matches) { openSearch(); return; }
+    if (!inner || !toggle) { openSearch(); return; }
+    var narrow = !window.matchMedia("(min-width: 60em)").matches;
     var home = inner.parentNode, slot = el("div", "isl-search-slot");
     /* the header keeps a look-alike of its closed box meanwhile, so it does not go empty;
        clicking it opens the search in the header as usual */
@@ -689,13 +691,23 @@
     /* the field says what the big box said, so the swap from box to field is not seen */
     var field = input(), placeholder = field.getAttribute("placeholder");
     var said = button.querySelector(".isl-search-btn__text");
-    if (said) field.setAttribute("placeholder", said.textContent);
+    if (said) {
+      /* what the box shows: on phones the example («— مثلاً «بیمه»…») is hidden, and copied
+         along it cut the field's text off in the middle */
+      var shown = said.cloneNode(true), hint = said.querySelector(".isl-search-btn__hint");
+      if (hint && getComputedStyle(hint).display === "none") shown.removeChild(shown.querySelector(".isl-search-btn__hint"));
+      field.setAttribute("placeholder", shown.textContent);
+    }
     button.parentNode.insertBefore(slot, button.nextSibling);
     slot.appendChild(inner);
     home.appendChild(ghost);
     document.documentElement.classList.add("isl-search-inline");
     void inner.offsetHeight;   /* lay out the closed card first, so opening is one smooth transition */
     openSearch();
+    if (narrow) {
+      var top = slot.getBoundingClientRect().top + window.scrollY - 12;
+      window.scrollTo({ top: Math.max(0, top), behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    }
     /* closed with the mouse (click outside): give focus back without the keyboard ring */
     var byPointer = false;
     function pointer() { byPointer = true; }
