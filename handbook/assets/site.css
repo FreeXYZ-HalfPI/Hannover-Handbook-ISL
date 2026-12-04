@@ -438,17 +438,22 @@ body[data-md-color-scheme="slate"] {
    and search; once they have scrolled away the header (name and search) slides in, and slides
    away again on the way back up (ui.js sets html.isl-home-bar). Hidden, it has no blur, so
    the search opened at the top (phone full screen, desktop dimming) still covers the screen. */
+/* (2026-12) it glides in: a slide down with a soft landing, while it fades in and its blur
+   builds up, all on one curve; its search box comes with it, never a moment later */
 body:has(.isl-head) .md-header {
   position: fixed; top: 0; inset-inline: 0;
-  transition: top 0.38s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.3s ease, box-shadow 0.25s ease, visibility 0s;
+  --isl-bar-t: 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform var(--isl-bar-t), opacity 0.45s ease, -webkit-backdrop-filter var(--isl-bar-t), backdrop-filter var(--isl-bar-t), box-shadow 0.4s ease, visibility 0s;
 }
 html:not(.isl-home-bar) body:has(.isl-head) .md-header {
-  top: -3.5rem; opacity: 0; visibility: hidden; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none;
-  transition: top 0.38s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.3s ease, visibility 0s 0.38s;
+  transform: translateY(-100%); opacity: 0; visibility: hidden; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 1, 1), opacity 0.3s ease, visibility 0s 0.4s;
 }
-html:not(.isl-home-bar) body:has(.isl-head) [data-md-toggle="search"]:checked ~ .md-header { top: 0; opacity: 1; background: none; transition: none; }
+html:not(.isl-home-bar) body:has(.isl-head) [data-md-toggle="search"]:checked ~ .md-header { transform: none; opacity: 1; background: none; transition: none; }
 html:not(.isl-home-bar) body:has(.isl-head) [data-md-toggle="search"]:checked ~ .md-header .md-search { visibility: visible; }
-body:has(.isl-head) .md-header .md-search { transition: visibility 0s 0.42s; }   /* stays while the search closes */
+/* hidden only after a search opened at the top has closed (the box stays while it closes);
+   in the bar it shows at once */
+html:not(.isl-home-bar) body:has(.isl-head) .md-header .md-search { transition: visibility 0s 0.42s; }
 html:not(.isl-home-bar) body:has(.isl-head) .isl-search-ghost { display: none !important; }
 body:has(.isl-head) .md-main__inner { margin-top: 0; }
 /* the header always shows the name here, never «صفحه اصلی» (the theme swaps in the page title
