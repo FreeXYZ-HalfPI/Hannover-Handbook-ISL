@@ -10,6 +10,9 @@ The files stay written for GitHub; only the built site changes:
   GitHub; the Handbook Searcher is copied into the site under searcher/.
 - Section titles in the navigation come from each section's README heading;
   the start page is called «صفحه اصلی».
+- News pages (handbook/news/*.md, front matter + Persian translation) are left out of
+  the navigation; the current ones are cards on the home page, all are listed on
+  news/README.md («همه تازه‌ها»).
 - Under «۷. تجربه دانشجویان (غیررسمی)» on every page a comment box is added
   (utterances, assets/comments.js): each comment is stored as a GitHub issue
   comment in this repository, so feedback stays there and reaches the team.
@@ -107,6 +110,8 @@ ICON = {   # small line icons (Feather, MIT) for the «about this page» tiles
     "id": '<path d="M16 10h2"/><path d="M16 14h2"/><path d="M6.17 15a3 3 0 0 1 5.66 0"/><circle cx="9" cy="11" r="2"/><rect x="2" y="5" width="20" height="14" rx="2"/>',
     "euro": '<path d="M4 10h12"/><path d="M4 14h9"/><path d="M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2"/>',
     "food": '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
+    "languages": '<path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>',
+    "external": '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
     "book": '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
 }
 MD_LINK = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
@@ -276,52 +281,146 @@ def _tree_html():
 SHORTCUTS = "<!-- isl-shortcuts -->"
 
 
-NEWS_FILE = Path(__file__).resolve().parent.parent / "news.yml"
+NEWS_DIR = Path(__file__).resolve().parent.parent / "handbook" / "news"
 NEWS_DUE = DATE
+FRONT = re.compile(r"\A---\n(.*?)\n---\n", re.S)
+
+
+def _day(v):
+    import datetime
+    return v if isinstance(v, datetime.date) else datetime.date.fromisoformat(str(v))
+
+
+def _news_items():
+    """Every news page in handbook/news/ (its front matter), newest first. `url` is relative to the site root."""
+    import yaml
+    items = []
+    for f in sorted(NEWS_DIR.glob("*.md")):
+        if f.name == "README.md":
+            continue
+        m = FRONT.match(f.read_text(encoding="utf-8"))
+        if not m:
+            continue
+        i = yaml.safe_load(m.group(1)) or {}
+        i["url"] = f"news/{f.stem}/"
+        items.append(i)
+    items.sort(key=lambda i: -_day(i["date"]).toordinal())
+    return items
+
+
+def _live(items, today=None):
+    """Current items: deadlines first (soonest first), then the newest."""
+    import datetime
+    today = today or datetime.date.today()
+    live = [i for i in items if _day(i["until"]) >= today and _day(i["date"]) <= today]
+    live.sort(key=lambda i: _day(i["due"]) if i.get("due") else datetime.date.max)   # stable: newest stays first
+    return live
+
+
+def _host(url):
+    return re.sub(r"^https?://(www\.)?([^/]+).*$", r"\2", url)
+
+
+def _news_card(i, base="", tag="h3"):
+    esc = htmllib.escape
+    date, until = _day(i["date"]).isoformat(), _day(i["until"]).isoformat()
+    due = ""
+    if i.get("due"):
+        d = _day(i["due"])   # «مهلت: ۳۰ ژانویه»: the year is clear, and it keeps the phone row one line
+        due = (f'<span class="isl-news__due">مهلت: <time datetime="{d.isoformat()}">'
+               f'{_num(d.day)} {MONTHS[d.month - 1]}</time></span>')
+    return (
+        f'<article class="isl-news__card" data-until="{until}">'
+        f'<p class="isl-news__top"><span class="isl-news__tag">{_svg(i.get("icon", "bell"))}{esc(i["tag"])}</span>'
+        f'<span class="isl-news__when" data-date="{date}">{_date(NEWS_DUE.match(date))}</span></p>'
+        f'<{tag} class="isl-news__t"><a href="{base}{i["url"]}">{esc(i["title"])}</a></{tag}>'
+        f'<p class="isl-news__text">{esc(i["summary"])}</p>'
+        f'<p class="isl-news__foot"><a class="isl-news__src" href="{esc(i["source"])}">منبع: <span dir="ltr">{esc(_host(i["source"]))}</span></a>{due}</p>'
+        '</article>'
+    )
 
 
 def _news(today=None):
-    """«تازه‌ها»: the three newest current items of news.yml as cards (nothing if none is current).
+    """«تازه‌ها» on the home page: the three current news pages as cards (nothing if none is current).
     Items past `until` are dropped here and, between builds, by ui.js (data-until)."""
-    import datetime
-    import yaml
-    try:
-        items = yaml.safe_load(NEWS_FILE.read_text(encoding="utf-8")) or []
-    except FileNotFoundError:
-        return ""
-    today = today or datetime.date.today()
-    day = lambda v: v if isinstance(v, datetime.date) else datetime.date.fromisoformat(str(v))
-    live = [i for i in items if day(i["until"]) >= today and day(i["date"]) <= today]
-    live.sort(key=lambda i: -day(i["date"]).toordinal())   # newest first …
-    live.sort(key=lambda i: day(i["due"]) if i.get("due") else datetime.date.max)   # … deadlines before all
+    live = _live(_news_items(), today)
     if not live:
         return ""
-    esc = htmllib.escape
-    cards = ""
-    for i in live[:3]:
-        date, until = day(i["date"]).isoformat(), day(i["until"]).isoformat()
-        page = i.get("page")
-        href = re.sub(r"\.md$", "/", re.sub(r"README\.md$", "", page)) if page else i["source"]
-        host = re.sub(r"^https?://(www\.)?([^/]+).*$", r"\2", i["source"])
-        due = ""
-        if i.get("due"):
-            d = day(i["due"])   # «مهلت: ۳۰ ژانویه»: the year is clear, and it keeps the phone row one line
-            due = (f'<span class="isl-news__due">مهلت: <time datetime="{d.isoformat()}">'
-                   f'{_num(d.day)} {MONTHS[d.month - 1]}</time></span>')
-        when = _date(NEWS_DUE.match(date))
-        cards += (
-            f'<article class="isl-news__card" data-until="{until}">'
-            f'<p class="isl-news__top"><span class="isl-news__tag">{_svg(i.get("icon", "bell"))}{esc(i["tag"])}</span>'
-            f'<span class="isl-news__when" data-date="{date}">{when}</span></p>'
-            f'<h3 class="isl-news__t"><a href="{esc(href)}">{esc(i["title"])}</a></h3>'
-            f'<p class="isl-news__text">{esc(i["text"])}</p>'
-            f'<p class="isl-news__foot"><a class="isl-news__src" href="{esc(i["source"])}">منبع: <span dir="ltr">{esc(host)}</span></a>{due}</p>'
-            '</article>'
-        )
+    cards = "".join(_news_card(i) for i in live[:3])
     return ('<section class="isl-sec isl-news" id="news" aria-labelledby="news-title">'
             '<header class="isl-sec__head"><p class="isl-kicker">تازه‌ها</p>'
-            '<h2 class="isl-sec__title" id="news-title">این روزها حواستان باشد</h2></header>'
+            '<h2 class="isl-sec__title" id="news-title">این روزها حواستان باشد</h2>'
+            f'<a class="isl-news__all" href="news/">همه تازه‌ها{_svg("arrow")}</a></header>'
             f'<div class="isl-news__list">{cards}</div></section>')
+
+
+def _news_page(html, page):
+    """A news page: back link, kicker, title, date, deadline, «this is a translation» box,
+    the text, then the handbook page about it and the other current news."""
+    import datetime
+    esc = htmllib.escape
+    m = page.meta
+    today = datetime.date.today()
+    date, until = _day(m["date"]), _day(m["until"])
+    translated = m.get("translated", True)
+    old = until < today
+    head = (f'<a class="isl-back" href="../">{_svg("arrow")}همه تازه‌ها</a>'
+            f'<p class="isl-kicker isl-newspage__tag">{_svg(m.get("icon", "bell"))}{esc(m["tag"])}</p>')
+    lead = f'<p class="isl-newspage__lead">{esc(m["summary"])}</p>'
+    meta = f'<p class="isl-newspage__meta">{_date(NEWS_DUE.match(date.isoformat()))}'
+    meta += (' · ترجمه از متن رسمی' if translated else '') + '</p>'
+    due = ""
+    if m.get("due"):
+        d = _day(m["due"])
+        due = (f'<div class="isl-due" data-due="{d.isoformat()}">{_svg("clock")}'
+               f'<span class="isl-due__k">مهلت</span><strong>{_date(NEWS_DUE.match(d.isoformat()))}</strong>'
+               '<span class="isl-due__left"></span></div>')
+    stale = ('<p class="isl-stale"' + ('' if old else ' hidden') + '>'
+             f'{_svg("info")}این خبر قدیمی است و دیگر در صفحه اصلی نشان داده نمی‌شود؛ ممکن است اطلاعاتش تغییر کرده باشد.</p>')
+    src = esc(m["source"])
+    when = _date(NEWS_DUE.match(_day(m.get("checked", date)).isoformat()))
+    if translated:
+        box = (f'<div class="isl-transl">{_svg("languages")}<div><p><strong>این متن ترجمه فارسی صفحه رسمی است.</strong> '
+               'ملاک همیشه متن آلمانی است؛ اگر جایی ناهمخوان بود، متن رسمی درست است.</p>'
+               f'<p><a href="{src}" target="_blank" rel="noopener"><span dir="ltr">{esc(m.get("source_title", _host(m["source"])))}</span>{_svg("external")}</a>'
+               f' <span class="isl-transl__when">خوانده‌شده در {when}</span></p></div></div>')
+    else:
+        box = (f'<div class="isl-transl">{_svg("book")}<div><p>'
+               f'<a href="{src}" target="_blank" rel="noopener">{esc(m.get("source_title", _host(m["source"])))}{_svg("external")}</a>'
+               f' <span class="isl-transl__when">{when}</span></p></div></div>')
+    html = re.sub(r"<h1[^>]*>.*?</h1>", lambda h: head + h.group(0) + lead + meta + due + stale + box, html, count=1, flags=re.S)
+    foot = ""
+    if m.get("page"):
+        target = Path(__file__).resolve().parent.parent / "handbook" / m["page"]
+        title = target.read_text(encoding="utf-8").split("\n", 1)[0].lstrip("# ").strip() if target.exists() else ""
+        href = "../../" + re.sub(r"\.md$", "/", m["page"])
+        foot += (f'<a class="isl-related" href="{href}"><span class="isl-related__icon">{_svg("book")}</span>'
+                 f'<span><small>در کتابچه، قدم‌به‌قدم</small><strong>{esc(_short(title))}</strong></span>'
+                 f'<span class="isl-go">{_svg("arrow")}</span></a>')
+    others = [i for i in _live(_news_items()) if i["url"] != f"news/{Path(page.file.src_uri).stem}/"][:2]
+    if others:
+        foot += ('<section class="isl-news isl-news--more"><header class="isl-sec__head"><p class="isl-kicker">تازه‌ها</p>'
+                 '<h2 class="isl-sec__title">خبرهای دیگر</h2></header><div class="isl-news__list">'
+                 + "".join(_news_card(i, "../../", "h3") for i in others) + '</div></section>')
+    foot += f'<p class="isl-newspage__home"><a href="../../">{_svg("home")}صفحه اصلی</a></p>'
+    return (f'<article class="isl-newspage" data-until="{until.isoformat()}">{html}'
+            f'<footer class="isl-newspage__foot">{foot}</footer></article>')
+
+
+def _news_archive(html):
+    """handbook/news/README.md: every news page, current ones first."""
+    items = _news_items()
+    live = _live(items)
+    past = [i for i in items if i not in live]
+    out = ""
+    if live:
+        out += '<h2>این روزها</h2><div class="isl-news__list isl-news__list--all">' + "".join(_news_card(i, "../", "h3") for i in live) + "</div>"
+    if past:
+        out += '<h2>قدیمی‌تر</h2><div class="isl-news__list isl-news__list--all isl-news__list--old">' + "".join(_news_card(i, "../", "h3") for i in past) + "</div>"
+    html = re.sub(r"<h1[^>]*>(.*?)</h1>", r'<p class="isl-kicker">تازه‌ها</p><h1>\1</h1>', html, count=1, flags=re.S)
+    return ('<div class="isl-newspage isl-newspage--all">'
+            + html.replace("<!-- isl-news-archive -->", f'<div class="isl-news">{out}</div>')
+            + f'<p class="isl-newspage__home"><a href="../">{_svg("home")}صفحه اصلی</a></p></div>')
 
 
 def _hero():
@@ -485,7 +584,7 @@ def _sources_last(markdown):
 
 def on_page_markdown(markdown, page, config, files, **kwargs):
     # Home page: one column. Reading pages: section menu on one side, «on this page» on the other.
-    if page.file.src_uri == "README.md":
+    if page.file.src_uri == "README.md" or page.file.src_uri.startswith("news/"):
         hide = list(page.meta.get("hide", []))
         hide += [h for h in ("toc", "navigation") if h not in hide]
         page.meta["hide"] = hide
@@ -523,6 +622,10 @@ COMMENTS = """
 def on_page_content(html, page, config, files, **kwargs):
     """Home: hero and map. Reading pages: calm header and body. Every page: the comment
     box at the end of the «تجربه دانشجویان» section."""
+    if page.file.src_uri == "news/README.md":
+        return _news_archive(html)
+    if page.file.src_uri.startswith("news/"):
+        return _news_page(html, page)
     home = page.file.src_uri == "README.md"
     if home:
         html = re.sub(r"<h1[^>]*>.*?</h1>", lambda m: _hero(), html, count=1, flags=re.S)
@@ -599,6 +702,8 @@ def on_nav(nav, config, files, **kwargs):
     docs = Path(config["docs_dir"])
     _cards.clear()
     _tree.clear()
+    nav.items[:] = [i for i in nav.items if not (i.is_section and any(
+        c.is_page and c.file.src_uri.startswith("news/") for c in i.children))]
     for item in nav.items:
         if item.is_page and item.file.src_uri == "README.md":
             item.title = "صفحه اصلی"
