@@ -804,21 +804,32 @@
    block when none is left) and show «۳ روز پیش» instead of the date for recent ones. */
 (function () {
   function news() {
-    var box = document.querySelector(".isl-news");
-    if (!box) return;
     var now = new Date(), today = now.toISOString().slice(0, 10);
     var fa = function (n) { return String(n).replace(/\d/g, function (d) { return "۰۱۲۳۴۵۶۷۸۹"[d]; }); };
-    box.querySelectorAll(".isl-news__card").forEach(function (card) {
-      if (card.dataset.until < today) card.remove();
+    document.querySelectorAll(".isl-news").forEach(function (box) {
+      box.querySelectorAll(".isl-news__card").forEach(function (card) {
+        if (card.dataset.until < today && !card.closest(".isl-news__list--old")) card.remove();
+      });
+      if (!box.querySelector(".isl-news__card")) { box.remove(); return; }
+      box.querySelectorAll(".isl-news__when[data-date]").forEach(function (el) {
+        var days = Math.floor((now - new Date(el.dataset.date + "T00:00:00")) / 864e5), t;
+        if (days < 0 || days > 27) return;
+        t = days === 0 ? "امروز" : days === 1 ? "دیروز" : days < 7 ? fa(days) + " روز پیش" : fa(Math.floor(days / 7)) + " هفته پیش";
+        var time = el.querySelector("time");
+        if (time) { time.title = time.textContent; time.textContent = t; }
+      });
     });
-    if (!box.querySelector(".isl-news__card")) { box.remove(); return; }
-    box.querySelectorAll(".isl-news__when[data-date]").forEach(function (el) {
-      var days = Math.floor((now - new Date(el.dataset.date + "T00:00:00")) / 864e5), t;
-      if (days < 0 || days > 27) return;
-      t = days === 0 ? "امروز" : days === 1 ? "دیروز" : days < 7 ? fa(days) + " روز پیش" : fa(Math.floor(days / 7)) + " هفته پیش";
-      var time = el.querySelector("time");
-      if (time) { time.title = time.textContent; time.textContent = t; }
-    });
+    /* a news page: «۵۷ روز مانده» under the deadline, and the «old news» note once `until` has passed */
+    var page = document.querySelector(".isl-newspage");
+    if (!page) return;
+    var stale = page.querySelector(".isl-stale");
+    if (stale && page.dataset.until < today) stale.hidden = false;
+    var due = page.querySelector(".isl-due[data-due]");
+    if (due) {
+      var left = Math.ceil((new Date(due.dataset.due + "T23:59:59") - now) / 864e5);
+      due.querySelector(".isl-due__left").textContent = left < 0 ? "مهلت گذشته است" : left === 0 ? "امروز آخرین روز است" : fa(left) + " روز مانده";
+      if (left < 0) due.classList.add("isl-due--past");
+    }
   }
   if (window.document$) document$.subscribe(news); else document.addEventListener("DOMContentLoaded", news);
 })();
