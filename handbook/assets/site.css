@@ -196,6 +196,19 @@ body[data-md-color-scheme="slate"] {
    (search.css .isl-search-slot, z-index 5) stays above the search overlay */
 .md-typeset .isl-head > :not(.isl-search-slot) { position: relative; z-index: 1; }
 .md-typeset .isl-head__eyebrow { display: inline-flex; align-items: center; gap: 0.55rem; font-size: 0.7rem; font-weight: 500; color: var(--isl-muted); }
+/* «رایگان و کپی‌لفت» (2026-12): the book's own tag, right under its title */
+.md-typeset p.isl-free-row { margin: 1rem 0 0; }
+.md-typeset a.isl-free {
+  display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.3rem 0.85rem; border-radius: 999px;
+  font-size: 0.7rem; font-weight: 700; color: var(--isl-brand); white-space: nowrap; text-decoration: none;
+  background: color-mix(in srgb, var(--md-accent-fg-color) 13%, transparent); transition: background 0.15s ease;
+}
+.md-typeset a.isl-free .isl-ico { width: 0.85rem; height: 0.85rem; transition: transform 0.15s ease; }
+.md-typeset a.isl-free:hover { background: color-mix(in srgb, var(--md-accent-fg-color) 22%, transparent); }
+.md-typeset a.isl-free:hover .isl-ico { transform: translateX(-2px); }
+[dir="ltr"] .md-typeset a.isl-free .isl-ico { transform: scaleX(-1); }
+.md-typeset a.isl-free:focus-visible { outline: 2px solid var(--md-accent-fg-color); outline-offset: 2px; }
+@media screen and (max-width: 44.9375em) { .md-typeset p.isl-free-row { margin-top: 0.8rem; } .md-typeset a.isl-free { font-size: 0.64rem; } }
 .isl-dot { width: 0.4rem; height: 0.4rem; border-radius: 50%; background: var(--md-accent-fg-color); box-shadow: 0 0 0 0.25rem color-mix(in srgb, var(--md-accent-fg-color) 18%, transparent); }
 .md-typeset .isl-head h1 {
   margin: 1.1rem auto 0; max-width: 16em; color: var(--isl-ink); text-wrap: balance;
@@ -971,4 +984,10 @@ body { background-color: var(--md-default-bg-color); }
   /* phones: «همه تازه‌ها» on the kicker's row, the heading keeps its full width below */
   .md-typeset .isl-news .isl-sec__head .isl-sec__title { order: 3; flex-basis: 100%; }
   .md-typeset a.isl-news__all { margin-inline-start: auto; }
+}
+
+/* Phones: no «همه تازه‌ها» under the news heading (it floated on a row of its own); the
+   menu's quick links and every news page lead to all the news. */
+@media screen and (max-width: 59.9375em) {
+  .md-typeset .isl-news:not(.isl-news--more) a.isl-news__all { display: none; }
 }

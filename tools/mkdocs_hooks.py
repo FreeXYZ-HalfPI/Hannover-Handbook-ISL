@@ -171,7 +171,7 @@ def _outside_link(page, config):
 
 
 # --- Look and feel: home page hero, section cards, compact page header -------------
-HERO = {'pdf': 'ISL-Handbook-Living-in-Hannover.pdf', 'home_start': '07-resources/54-checklist/', 'eyebrow': 'دانشگاه لایبنیتس هانوفر · انجمن دانشجویان ایرانی (ISL)', 'title': 'کتابچه راهنمای زندگی و تحصیل در هانوفر', 'sub': 'Living in Hannover — A Practical Handbook', 'lead': 'راهنمای عملی و قدم\u200cبه\u200cقدم برای دانشجویان تازه\u200cوارد: هر کار اداری به ترتیب، با منبع رسمی و تاریخ بررسی.', 'start': 'از کجا شروع کنم؟', 'pdf_label': '📥 دانلود PDF', 'pages': 'صفحه', 'sections': 'بخش', 'free': 'رایگان و کپی\u200cلفت', 'pagesword': 'صفحه', 'digits': True, 'cards_title': 'بخش\u200cها'}
+HERO = {'pdf': 'ISL-Handbook-Living-in-Hannover.pdf', 'home_start': '07-resources/54-checklist/', 'eyebrow': 'دانشگاه لایبنیتس هانوفر · انجمن دانشجویان ایرانی (ISL)', 'title': 'کتابچه راهنمای زندگی و تحصیل در هانوفر', 'sub': 'Living in Hannover — A Practical Handbook', 'lead': 'راهنمای عملی و قدم\u200cبه\u200cقدم برای دانشجویان تازه\u200cوارد: هر کار اداری به ترتیب، با منبع رسمی و تاریخ بررسی.', 'start': 'از کجا شروع کنم؟', 'pdf_label': '📥 دانلود PDF', 'pages': 'صفحه', 'sections': 'بخش', 'free': 'رایگان و کپی\u200cلفت', 'free_page': '09-download/67-free-copyleft/', 'pagesword': 'صفحه', 'digits': True, 'cards_title': 'بخش\u200cها'}
 ICONS = {"01": "🧳", "02": "🎓", "03": "🏛️", "04": "🏠", "05": "💼", "06": "🤝", "07": "📚", "08": "🏷️", "09": "📥"}
 _cards = []
 
@@ -439,20 +439,19 @@ def _hero():
         f'<span class="isl-go">{arrow}</span></a>'
         for i, t, u in SITUATIONS
     )
-    pages = sum(c[2] for c in _cards)
     words = HERO["title"].rsplit(" ", 1)
     title = f'{words[0]} <span class="isl-head__accent">{words[1]}</span>' if len(words) == 2 else HERO["title"]
     return (
         '<div class="isl-first"><section class="isl-head">'
         f'<p class="isl-head__eyebrow"><span class="isl-dot" aria-hidden="true"></span>{HERO["eyebrow"]}</p>'
         f'<h1>{title}</h1>'
+        f'<p class="isl-free-row"><a class="isl-free" href="{HERO["free_page"]}">{HERO["free"]}{_svg("arrow")}</a></p>'
         '<p class="isl-head__lead">نگران نباشید؛ لازم نیست همه‌چیز را همین حالا بدانید. '
         'هر کار اداری اینجا قدم‌به‌قدم و به ترتیب آمده است.</p>'
         + SEARCH_BTN.format(search=MAGNIFY) +
         '<p class="isl-head__actions">'
         f'<a class="isl-btn isl-btn--solid" href="{HERO["home_start"]}">{HERO["start"]}{arrow}</a>'
         f'<a class="isl-btn isl-btn--text" href="{pdf}">{_svg("download")}دانلود PDF</a></p>'
-        f'<p class="isl-head__facts">{_num(len(_cards))} بخش · {_num(pages)} صفحه · {HERO["free"]}</p>'
         '</section>'
         + _news() + '</div>'
         '<section class="isl-sec" id="situation">'
