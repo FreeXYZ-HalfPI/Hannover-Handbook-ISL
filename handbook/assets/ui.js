@@ -833,3 +833,29 @@
   }
   if (window.document$) document$.subscribe(news); else document.addEventListener("DOMContentLoaded", news);
 })();
+
+/* Header quick links: drop news whose `until` passed since the build from the «تازه‌ها» badge, and
+   copy the three links to the top of the phone/tablet menu (site.css «Header quick links»). */
+(function () {
+  function quick() {
+    var nav = document.querySelector(".md-header .isl-hnav");
+    if (!nav) return;
+    var badge = nav.querySelector(".isl-hnav__badge");
+    if (badge) {
+      var today = new Date().toISOString().slice(0, 10);
+      var n = badge.dataset.until.split(" ").filter(function (d) { return d >= today; }).length;
+      var fa = String(n).replace(/\d/g, function (d) { return "۰۱۲۳۴۵۶۷۸۹"[d]; });
+      if (!n) badge.remove();
+      else { badge.firstChild.textContent = fa; badge.lastChild.textContent = "، " + fa + " خبر جاری"; }
+    }
+    /* every level of the menu (it opens on the current section's level, not the top one) */
+    if (document.querySelector(".isl-dnav")) return;
+    document.querySelectorAll(".md-nav--primary[data-md-level] > .md-nav__list, .md-nav--primary .md-nav[data-md-level] > .md-nav__list").forEach(function (list) {
+      var copy = nav.cloneNode(true);
+      copy.className = "isl-dnav";
+      copy.querySelectorAll("[title]").forEach(function (a) { a.removeAttribute("title"); });
+      list.before(copy);
+    });
+  }
+  if (window.document$) document$.subscribe(quick); else document.addEventListener("DOMContentLoaded", quick);
+})();

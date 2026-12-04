@@ -1,6 +1,7 @@
 {#- SPDX-License-Identifier: GPL-3.0-or-later -#}
 {#- Copyleft 🄯 2026 ISL and contributors — header: Material's partials/header.html (9.6) with
-    a logo badge, a two-line brand and an icon-only GitHub link. See site.css «Header». -#}
+    a logo badge, a two-line brand, three quick links («از کجا شروع کنم؟», «تازه‌ها», «اضطراری»)
+    and an icon-only GitHub link. See site.css «Header» and «Header quick links». -#}
 {% set class = "md-header" %}
 {% if "navigation.tabs.sticky" in features %}
   {% set class = class ~ " md-header--shadow md-header--lifted" %}
@@ -35,6 +36,22 @@
           </span>
         </div>
       </div>
+    </div>
+    {#- Quick links: text on desktop, icons on narrow desktops; on phones and tablets ui.js copies
+        them to the top of the menu. isl_svg and isl_news_until come from tools/mkdocs_hooks.py (on_env). -#}
+    {%- set here = page.url if page else "" -%}
+    {%- set links = [
+      ("07-resources/54-checklist/", "flag", "از کجا شروع کنم؟", here.startswith("07-resources/54-checklist")),
+      ("news/", "bell", "تازه‌ها", here.startswith("news/")),
+      ("04-everyday-life/37-emergency/", "siren", "اضطراری", here.startswith("04-everyday-life/37-emergency")),
+    ] -%}
+    <div class="isl-hnav" aria-label="پیوندهای سریع" role="navigation">
+      {%- for url, icon, label, on in links %}
+      <a class="isl-hnav__link isl-hnav__link--{{ icon }}" href="{{ url | url }}" title="{{ label }}"{% if on %} aria-current="page"{% endif %}>
+        {{- isl_svg(icon) -}}<span class="isl-hnav__label">{{ label }}</span>
+        {%- if icon == "bell" and isl_news_until %}<span class="isl-hnav__badge" data-until="{{ isl_news_until | join(' ') }}"><span aria-hidden="true">{{ isl_news_until | length | fa }}</span><span class="isl-sr">، {{ isl_news_until | length | fa }} خبر جاری</span></span>{% endif -%}
+      </a>
+      {%- endfor %}
     </div>
     {% if config.theme.palette %}
       {% if not config.theme.palette is mapping %}
