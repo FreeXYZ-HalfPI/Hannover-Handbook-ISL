@@ -268,7 +268,8 @@ def _tree_html():
                   f'<ul class="isl-map__secs">{sections}</ul></section>')
     return (
         '<section class="isl-sec" id="map">'
-        + _sec_head("همه بخش‌ها", "نقشه کتابچه", "لازم نیست همه را بخوانید؛ فقط همان بخشی را باز کنید که الان به آن نیاز دارید.")
+        + _sec_head("همه بخش‌ها", "نقشه کتابچه", f'{_num(len(_cards))} بخش · {_num(sum(c[2] for c in _cards))} صفحه · {HERO["free"]}. '
+                    "لازم نیست همه را بخوانید؛ فقط همان بخشی را باز کنید که الان به آن نیاز دارید.")
         + f'<nav class="isl-map" aria-label="نقشه کتابچه">{cards}</nav></section>'
     )
 
@@ -305,7 +306,9 @@ def _news(today=None):
         host = re.sub(r"^https?://(www\.)?([^/]+).*$", r"\2", i["source"])
         due = ""
         if i.get("due"):
-            due = f'<span class="isl-news__due">مهلت: {_date(NEWS_DUE.match(day(i["due"]).isoformat()))}</span>'
+            d = day(i["due"])   # «مهلت: ۳۰ ژانویه»: the year is clear, and it keeps the phone row one line
+            due = (f'<span class="isl-news__due">مهلت: <time datetime="{d.isoformat()}">'
+                   f'{_num(d.day)} {MONTHS[d.month - 1]}</time></span>')
         when = _date(NEWS_DUE.match(date))
         cards += (
             f'<article class="isl-news__card" data-until="{until}">'
@@ -337,7 +340,6 @@ def _hero():
         f'<span class="isl-go">{arrow}</span></a>'
         for i, t, u in SITUATIONS
     )
-    pages = sum(c[2] for c in _cards)
     words = HERO["title"].rsplit(" ", 1)
     title = f'{words[0]} <span class="isl-head__accent">{words[1]}</span>' if len(words) == 2 else HERO["title"]
     return (
@@ -350,7 +352,6 @@ def _hero():
         '<p class="isl-head__actions">'
         f'<a class="isl-btn isl-btn--solid" href="{HERO["home_start"]}">{HERO["start"]}{arrow}</a>'
         f'<a class="isl-btn isl-btn--text" href="{pdf}">{_svg("download")}دانلود PDF</a></p>'
-        f'<p class="isl-head__facts">{_num(len(_cards))} بخش · {_num(pages)} صفحه · {HERO["free"]}</p>'
         '</section>'
         + _news() +
         '<section class="isl-sec" id="situation">'

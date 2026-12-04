@@ -13,8 +13,8 @@
 #   due:    YYYY-MM-DD  a deadline, shown as an orange «مهلت» badge               (optional)
 #   tag:    short Persian category, e.g. دانشگاه، حمل‌ونقل، اداره اتباع، مسکن، کار و پول، کتابچه
 #   icon:   calendar | train | id | home | euro | food | book | bell              (optional, default bell)
-#   title:  one line, Persian
-#   text:   one or two sentences, Persian, plain text (no Markdown)
+#   title:  short, Persian — about 30 characters, so it fits one line on a phone
+#   text:   one or two sentences, Persian, plain text (no Markdown); put it in "quotes" if it contains «: »
 #   source: official URL                                                          (required)
 #   checked: YYYY-MM-DD the day you read the source
 #   page:   the handbook page about it, relative to handbook/ (optional), e.g. 02-starting-your-studies/13-semester-fee-leibnizcard.md
@@ -24,8 +24,8 @@
   due: 2027-01-30
   tag: دانشگاه
   icon: calendar
-  title: تمدید ثبت‌نام (Rückmeldung) ترم تابستان ۲۰۲۷
-  text: هزینه ترم ۴۷۸٫۱۶ یورو است (بلیت ترم هم در آن است) و از پورتال Campusmanagement پرداخت می‌شود. اگر تا مهلت تمدید نکنید، از دانشگاه خارج (اکس‌ماتریکوله) می‌شوید.
+  title: تمدید ثبت‌نام ترم تابستان ۲۰۲۷
+  text: برای تمدید ثبت‌نام (Rückmeldung) هزینه ترم ۴۷۸٫۱۶ یورو است (بلیت ترم هم در آن است) و از پورتال Campusmanagement پرداخت می‌شود. اگر تا مهلت تمدید نکنید، از دانشگاه خارج (اکس‌ماتریکوله) می‌شوید.
   source: https://www.uni-hannover.de/de/studium/im-studium/studienorganisation/rueckmeldung
   checked: 2026-12-04
   page: 02-starting-your-studies/13-semester-fee-leibnizcard.md
@@ -44,7 +44,7 @@
   until: 2027-01-15
   tag: کتابچه
   icon: bell
-  title: ظاهر تازه کتابچه و منبع رسمی برای ادعاها
+  title: کتابچه ظاهر تازه گرفت
   text: صفحه‌ها تاریخ بررسی واقعی دارند، منبع‌های غیررسمی در ادعاهای حقوقی با منبع رسمی عوض شدند و بخش نظرها اضافه شد. فهرست کامل در صفحه تغییرات.
   source: https://github.com/FreeXYZ-HalfPI/Hannover-Handbook-ISL/blob/main/CHANGELOG.md
   checked: 2026-12-04
