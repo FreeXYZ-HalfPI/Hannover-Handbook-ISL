@@ -994,19 +994,22 @@ body { background-color: var(--md-default-bg-color); }
   .md-typeset .isl-news:not(.isl-news--more) a.isl-news__all { display: none; }
 }
 
-/* The amber dot above the home title: a quiet «live» pulse, like a news ticker's dot. The dot
-   itself stays still; only a faint ring grows out of it and fades, slowly. Still for reduced
-   motion and print. */
-.md-typeset .isl-head__eyebrow .isl-dot { position: relative; }
+/* The amber dot above the home title: a «live» dot, as on news sites. The dot stays still;
+   thin rings are sent out from it like a radar, growing and fading away, one after the
+   other. Faint on purpose. Still for reduced motion and print. */
+.md-typeset .isl-head__eyebrow .isl-dot { position: relative; box-shadow: none; }
+.md-typeset .isl-head__eyebrow .isl-dot::before,
 .md-typeset .isl-head__eyebrow .isl-dot::after {
-  content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--md-accent-fg-color);
-  opacity: 0; animation: isl-live 2.8s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  border: 1px solid var(--md-accent-fg-color); opacity: 0;
+  animation: isl-radar 3s cubic-bezier(0.1, 0.5, 0.3, 1) infinite;
 }
-@keyframes isl-live {
-  0% { transform: scale(1); opacity: 0.35; }
-  70%, 100% { transform: scale(2.6); opacity: 0; }
+.md-typeset .isl-head__eyebrow .isl-dot::after { animation-delay: 1.5s; }
+@keyframes isl-radar {
+  0% { inset: 0; opacity: 0.55; }
+  100% { inset: -0.55rem; opacity: 0; }   /* grows by its edge, so the line stays hairline-thin */
 }
 @media (prefers-reduced-motion: reduce) {
-  .md-typeset .isl-head__eyebrow .isl-dot, .md-typeset .isl-head__eyebrow .isl-dot::after { animation: none; }
+  .md-typeset .isl-head__eyebrow .isl-dot::before, .md-typeset .isl-head__eyebrow .isl-dot::after { animation: none; }
 }
-@media print { .md-typeset .isl-head__eyebrow .isl-dot::after { display: none; } }
+@media print { .md-typeset .isl-head__eyebrow .isl-dot::before, .md-typeset .isl-head__eyebrow .isl-dot::after { display: none; } }
