@@ -13,7 +13,9 @@
       tip.setAttribute("role", "tooltip");
       document.body.appendChild(tip);
     }
-    tip.textContent = mark.getAttribute("data-tip");
+    var text = mark.getAttribute("data-tip");
+    if (!text) { hide(); return; }
+    tip.textContent = text;
     tip.classList.add("is-on");
     var r = mark.getBoundingClientRect(), t = tip.getBoundingClientRect();
     var x = Math.min(Math.max(8, r.left + r.width / 2 - t.width / 2), window.innerWidth - t.width - 8);
@@ -26,11 +28,13 @@
 
   function init() {
     document.addEventListener("mouseover", function (e) {
-      var m = e.target.closest && e.target.closest(".isl-more, .isl-more-chip");
+      /* only the marks that carry a tip: the home page's folded «ساختار صفحه‌ها» box is also
+         .isl-more, and showed an empty dark tooltip */
+      var m = e.target.closest && e.target.closest(".isl-more[data-tip], .isl-more-chip[data-tip]");
       if (m) show(m); else hide();
     });
     document.addEventListener("focusin", function (e) {
-      if (e.target.classList && (e.target.classList.contains("isl-more") || e.target.classList.contains("isl-more-chip"))) show(e.target);
+      if (e.target.matches && e.target.matches(".isl-more[data-tip], .isl-more-chip[data-tip]")) show(e.target);
     });
     document.addEventListener("focusout", hide);
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") hide(); });
