@@ -830,6 +830,21 @@
   else init();
 })();
 
+/* Home page: a reload opens at the top, with the big title, not where the page last was (the
+   browser gives back the last scroll place, which left the search box at the top of the screen
+   and the title out of sight). Back and forward still return to where the reader was. */
+(function () {
+  if (!document.querySelector(".isl-head") || location.hash) return;
+  var nav = window.performance && performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+  if (!nav || nav.type !== "reload") return;
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  var top = function () { window.scrollTo(0, 0); };
+  top();
+  window.addEventListener("load", function () { top(); requestAnimationFrame(top); });
+  /* the next visit restores as usual */
+  window.addEventListener("pagehide", function () { history.scrollRestoration = "auto"; });
+})();
+
 /* Header: a soft shadow once the page has scrolled (site.css «Header»). */
 (function () {
   var header = document.querySelector(".md-header");
