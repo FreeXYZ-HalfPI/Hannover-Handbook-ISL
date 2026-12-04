@@ -443,10 +443,9 @@ def _hero():
     title = f'{words[0]} <span class="isl-head__accent">{words[1]}</span>' if len(words) == 2 else HERO["title"]
     return (
         '<div class="isl-first"><section class="isl-head">'
-        f'<p class="isl-head__eyebrow"><span class="isl-free"><span class="isl-dot" aria-hidden="true"></span>{HERO["free"]}</span>'
-        f'<span class="isl-head__org"><span class="isl-org--long">{HERO["eyebrow"]}</span>'
-        '<span class="isl-org--short">انجمن دانشجویان ایرانی · LUH</span></span></p>'
+        f'<p class="isl-head__eyebrow"><span class="isl-dot" aria-hidden="true"></span>{HERO["eyebrow"]}</p>'
         f'<h1>{title}</h1>'
+        f'<p class="isl-free">{HERO["free"]}</p>'
         '<p class="isl-head__lead">نگران نباشید؛ لازم نیست همه‌چیز را همین حالا بدانید. '
         'هر کار اداری اینجا قدم‌به‌قدم و به ترتیب آمده است.</p>'
         + SEARCH_BTN.format(search=MAGNIFY) +
