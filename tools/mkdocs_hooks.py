@@ -112,6 +112,7 @@ ICON = {   # small line icons (Feather, MIT) for the «about this page» tiles
     "food": '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
     "languages": '<path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>',
     "external": '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+    "flag": '<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/>',
     "book": '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
 }
 MD_LINK = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
@@ -695,6 +696,15 @@ def _contact_cards(html):
                         f'<span class="isl-kv__v">{value}</span></li>')
         return '<ul class="isl-kv">\n' + "\n".join(rows) + "\n</ul>"
     return re.sub(r"<ul>\s*((?:<li>.*?</li>\s*)+)</ul>", one_list, html, flags=re.S)
+
+
+def on_env(env, config, files, **kwargs):
+    """For the header's quick links (overrides/partials/header.html): the line icons, and the `until`
+    dates of the current news (the badge on «تازه‌ها»; ui.js drops those that pass after the build)."""
+    env.globals["isl_svg"] = _svg
+    env.filters["fa"] = lambda v: str(v).translate(FA_DIGITS)
+    env.globals["isl_news_until"] = [str(i["until"]) for i in _live(_news_items())]
+    return env
 
 
 def on_nav(nav, config, files, **kwargs):
