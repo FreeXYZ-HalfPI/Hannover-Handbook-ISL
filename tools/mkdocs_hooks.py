@@ -209,6 +209,8 @@ def _meta_alert(kind, body):
         # (The section is in the side menu; the content review date is not shown.)
         if "منابع" in key or "Accessed" in key:
             parts.append(f"آخرین بررسی پیوندها و تطابق مطالب با منابع: {value}")
+    if not parts:      # nothing left to show (no sources date): no empty line, no stray «{: .isl-meta }»
+        return "\n"
     return " · ".join(parts) + "\n{: .isl-meta }\n\n"
 
 
@@ -590,7 +592,7 @@ def on_page_markdown(markdown, page, config, files, **kwargs):
         page.meta["hide"] = hide
     _about[0] = ""
     markdown = DISCLAIMER.sub(_disclaimer, markdown)
-    markdown = ALERT.sub(lambda m: _meta_alert(m.group(1), m.group(2)) or _admonition(m.group(1), m.group(2)), markdown)
+    markdown = ALERT.sub(lambda m: (lambda meta: _admonition(m.group(1), m.group(2)) if meta is None else meta)(_meta_alert(m.group(1), m.group(2))), markdown)
     sign = SIGNATURE.search(markdown)
     if sign:   # the «تهیه و تنظیم» line is in the site footer (overrides/partials/copyright.html)
         markdown = markdown[: sign.start()] + markdown[sign.end():]
