@@ -27,6 +27,7 @@ theme:
     code: Roboto Mono
   icon:
     logo: material/book-open-page-variant
+  favicon: assets/favicon.svg
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
