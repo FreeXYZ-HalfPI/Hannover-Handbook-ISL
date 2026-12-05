@@ -1,0 +1,89 @@
+{#- SPDX-License-Identifier: GPL-3.0-or-later -#}
+{#- Copyleft 🄯 2026 ISL and contributors — header: Material's partials/header.html (9.6) with
+    a logo badge, a two-line brand, three quick links («از کجا شروع کنم؟», «تازه‌ها», «اضطراری»)
+    and an icon-only GitHub link. See site.css «Header» and «Header quick links». -#}
+{% set class = "md-header" %}
+{% if "navigation.tabs.sticky" in features %}
+  {% set class = class ~ " md-header--shadow md-header--lifted" %}
+{% elif "navigation.tabs" not in features %}
+  {% set class = class ~ " md-header--shadow" %}
+{% endif %}
+<header class="{{ class }}" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="{{ lang.t('header') }}">
+    <a href="{{ config.extra.homepage | d(nav.homepage.url, true) | url }}" title="{{ config.site_name | e }}" class="md-header__button md-logo" aria-label="{{ config.site_name }}" data-md-component="logo">
+      {% include "partials/logo.html" %}
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      {% set icon = config.theme.icon.menu or "material/menu" %}
+      {% include ".icons/" ~ icon ~ ".svg" %}
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          {#- a link to the home page: on phones and tablets the theme hides the logo link -#}
+          <a class="isl-brand" href="{{ config.extra.homepage | d(nav.homepage.url, true) | url }}">
+            <span class="isl-brand__name">کتابچه هانوفر</span>
+            <span class="isl-brand__sub">انجمن دانشجویان ایرانی · LUH</span>
+          </a>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            {% if page.meta and page.meta.title %}
+              {{ page.meta.title }}
+            {% else %}
+              {{ page.title }}
+            {% endif %}
+          </span>
+        </div>
+      </div>
+    </div>
+    {#- Quick links: text on desktop, icons on narrow desktops; on phones and tablets ui.js copies
+        them to the top of the menu. isl_svg and isl_news_until come from tools/mkdocs_hooks.py (on_env). -#}
+    {%- set here = page.url if page else "" -%}
+    {%- set links = [
+      ("07-resources/54-checklist/", "flag", "از کجا شروع کنم؟", here.startswith("07-resources/54-checklist")),
+      ("news/", "bell", "تازه‌ها", here.startswith("news/")),
+      ("04-everyday-life/37-emergency/", "siren", "اضطراری", here.startswith("04-everyday-life/37-emergency")),
+    ] -%}
+    <div class="isl-hnav" aria-label="پیوندهای سریع" role="navigation">
+      {%- for url, icon, label, on in links %}
+      <a class="isl-hnav__link isl-hnav__link--{{ icon }}" href="{{ url | url }}" title="{{ label }}"{% if on %} aria-current="page"{% endif %}>
+        {{- isl_svg(icon) -}}<span class="isl-hnav__label">{{ label }}</span>
+        {%- if icon == "bell" and isl_news_until %}<span class="isl-hnav__badge" data-until="{{ isl_news_until | join(' ') }}"><span aria-hidden="true">{{ isl_news_until | length | fa }}</span><span class="isl-sr">، {{ isl_news_until | length | fa }} خبر جاری</span></span>{% endif -%}
+      </a>
+      {%- endfor %}
+    </div>
+    {% if config.theme.palette %}
+      {% if not config.theme.palette is mapping %}
+        {% include "partials/palette.html" %}
+      {% endif %}
+    {% endif %}
+    {% if not config.theme.palette is mapping %}
+      {% include "partials/javascripts/palette.html" %}
+    {% endif %}
+    {% if config.extra.alternate %}
+      {% include "partials/alternate.html" %}
+    {% endif %}
+    {% if "material/search" in config.plugins %}
+      {% set search = config.plugins["material/search"] | attr("config") %}
+      {% if search.enabled %}
+        <label class="md-header__button md-icon" for="__search">
+          {% set icon = config.theme.icon.search or "material/magnify" %}
+          {% include ".icons/" ~ icon ~ ".svg" %}
+        </label>
+        {% include "partials/search.html" %}
+      {% endif %}
+    {% endif %}
+    {% if config.repo_url %}
+      {#- Icon only: no repository name, version or star counts in the header -#}
+      <a href="{{ config.repo_url }}" class="md-header__button md-icon isl-repo" title="کد منبع در GitHub" aria-label="کد منبع در GitHub" rel="noopener">
+        {% include ".icons/fontawesome/brands/github.svg" %}
+      </a>
+    {% endif %}
+  </nav>
+  {% if "navigation.tabs.sticky" in features %}
+    {% if "navigation.tabs" in features %}
+      {% include "partials/tabs.html" %}
+    {% endif %}
+  {% endif %}
+</header>

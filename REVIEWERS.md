@@ -89,5 +89,6 @@
 | [۶۴. راهنمای GitHub و مشارکت در این کتابچه — قدم‌به‌قدم، با شکل](handbook/07-resources/64-github-guide.md) | 2026-10-25 | — |  |
 | [۶۵. اساسنامه انجمن دانشجویان ایرانی دانشگاه لایبنیتس هانوفر — Satzung · Constitution](handbook/08-association/65-statute.md) | 2026-11-03 | 5 |  |
 | [۶۶. دریافت کل کتابچه در یک فایل PDF — Download](handbook/09-download/66-download-pdf.md) | 2026-10-25 | — |  |
+| [۶۸. رایگان و کپی‌لفت — یعنی چه؟ — Frei & Copyleft](handbook/09-download/68-free-copyleft.md) | 2026-12-04 | — |  |
 
 [چطور کمک کنم؟](CONTRIBUTING.md) · [اهداف و نقشه راه](ROADMAP.md)
