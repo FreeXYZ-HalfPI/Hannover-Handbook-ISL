@@ -10,7 +10,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-JOBS="${JOBS:-4}"
+JOBS="${JOBS:-8}"
 files=$(find handbook -name '*.md'; ls ./*.md | sed 's#^\./##')
 export files
 urls=$(mktemp); trap 'rm -f "$urls"' EXIT
@@ -26,13 +26,13 @@ grep -ohE 'https?://[^][:space:])<>"'"'"'`]+' $files \
 check() {
   local u="$1" out="" code="000" pages p
   for try in 1 2 3; do
-    out=$(curl -s -o /dev/null -L --max-redirs 8 --max-time 25 \
+    out=$(curl -s -o /dev/null -L --max-redirs 8 --max-time 30 --connect-timeout 8 \
       -A 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156 Safari/537.36' \
       -H 'Accept-Language: de,en;q=0.8' -w '%{http_code}\t%{url_effective}' "$u" || true)
     code="${out%%$'\t'*}"
     # only "no connection" (000) and rate limiting (429) are retried; other HTTP answers are final
     [ "$code" != "000" ] && [ "$code" != "429" ] && break
-    sleep $((try * 4))
+    sleep $((try * 2))
   done
   [ -n "$out" ] || out=$'000\t'"$u"
   if [ "$code" != "200" ]; then
