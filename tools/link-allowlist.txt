@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# URL prefixes that always block automated requests but open fine in a browser.
+# tools/check_links.sh reports them with status SKIP instead of the real status.
+# Format: one URL prefix per line; lines starting with # are ignored.
+https://www.linkedin.com/
+https://github.com/signup
+https://berlin.mfa.ir/
+https://mikhak.mfa.gov.ir/
+https://www.make-it-in-germany.com/

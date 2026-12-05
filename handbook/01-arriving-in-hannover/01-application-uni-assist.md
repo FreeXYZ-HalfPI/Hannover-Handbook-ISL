@@ -43,7 +43,7 @@
 | مورد | الزامی / احتمالی | توضیح | منبع |
 |----|----|----|----|
 | VPD از uni-assist | الزامی (غیراروپایی با مدرک خارجی) | اعتبار یک سال | [uni-assist](https://www.uni-assist.de/en/how-to-apply/plan-your-application/vpd/) |
-| هزینه uni-assist | الزامی | مبلغ را دانشگاه‌ها تعیین می‌کنند؛ مستقل از نتیجه پرداخت می‌شود. | [uni-assist – Handling fees](https://www.uni-assist.de/en/how-to-apply/pay-all-fees/handling-fees/) |
+| هزینه uni-assist | الزامی | مبلغ را دانشگاه‌ها تعیین می‌کنند؛ مستقل از نتیجه پرداخت می‌شود. | [uni-assist – Handling fees](https://www.uni-assist.de/en/how-to-apply/apply-online/pay-submit/) |
 | ترجمه رسمی مدارک | الزامی (مدارک غیرآلمانی و غیرانگلیسی) | — | [uni-assist – FAQs](https://www.uni-assist.de/en/faqs/plan-your-application/) |
 | مدرک زبان | الزامی | بسته به رشته | [LUH](https://www.uni-hannover.de/studium/vor-dem-studium/bewerbung-zulassung/voraussetzungen-zum-studium/sprachnachweise) |
 | گواهی مقایسه‌پذیری ZAB | احتمالی | ۲۰۸ یورو؛ معمولاً حدود سه ماه | [ZAB – Fees](https://zab.kmk.org/en/statement-comparability/fees) |
@@ -67,7 +67,7 @@
 | ۵ | [uni-assist – FAQs](https://www.uni-assist.de/en/faqs/plan-your-application/) | uni-assist | 2026-11-23 | ✅ باز شد |
 | ۶ | [Assessment of higher education qualifications](https://www.anerkennung-in-deutschland.de/html/en/pro/assessment-higher-education-qualifications.php) | Anerkennung in Deutschland – دولت فدرال | 2026-11-23 | ✅ باز شد |
 | ۷ | [ZAB – Fees](https://zab.kmk.org/en/statement-comparability/fees) | KMK / ZAB | 2026-10-23 | ❌ سایت در روز دسترسی پاسخ نداد (چند بار بررسی شد) |
-| ۸ | [uni-assist – Handling fees](https://www.uni-assist.de/en/how-to-apply/pay-all-fees/handling-fees/) | uni-assist | 2026-11-23 | ✅ باز شد |
+| ۸ | [uni-assist – Handling fees](https://www.uni-assist.de/en/how-to-apply/apply-online/pay-submit/) | uni-assist | 2026-11-23 | ✅ باز شد |
 | ۹ | [uni-assist.de](https://www.uni-assist.de/) | uni-assist | 2026-11-23 | ✅ باز شد |
 | ۱۰ | [zab.kmk.org](https://zab.kmk.org/) | KMK / ZAB | 2026-10-23 | ❌ سایت در روز دسترسی پاسخ نداد (چند بار بررسی شد) |
 | ۱۱ | [anabin](https://anabin.kmk.org/) | KMK | 2026-11-23 | ✅ باز شد |
