@@ -75,7 +75,7 @@ A practical, step-by-step handbook in Persian for (Iranian) students of Leibniz 
 | `pdf/` | Where `tools/build_pdf.py` writes the PDF; the file is not committed — download it from [Releases](https://github.com/FreeXYZ-HalfPI/Hannover-Handbook-ISL/releases) |
 | `handbook/images/` | Diagrams used in the handbook (SVG) |
 | `tools/build_pdf.py` | Builds the PDF (needs pandoc ≥ 3.1 and Chrome/Chromium; Vazirmatn font recommended) |
-| `tools/check_links.sh` | Checks every external link in `handbook/` and reports its HTTP status |
+| `tools/check_links.sh` | Checks every external link in `handbook/` and the root `.md` files (retries, allowlist in `tools/link-allowlist.txt`) |
 | `tools/refresh.py` | Re-checks all links, sets the access date of sources that answer 200 (never the review date, which a person sets after re-reading a page), refreshes the page boxes; `--build` also rebuilds the search index and PDF |
 | `tools/reviewers.py` | Rebuilds REVIEWERS.md (page, last review date, open ⚠️ items, reviewer) and keeps typed names |
 | `tools/confluence_to_markdown.py` | One-off importer used to move the handbook from Confluence |

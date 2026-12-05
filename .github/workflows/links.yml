@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyleft 🄯 2026 ISL and contributors
 # Every Monday: check all external links with tools/check_links.sh.
-# Links that do not answer 200 are listed in one open issue (label "links"),
+# Links that do not answer 200 (except those in tools/link-allowlist.txt) are listed in one open issue (label "links"),
 # which is updated each week and closed when every link works again.
 name: Link check
 
@@ -20,6 +20,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Check links
+        id: check
+        continue-on-error: true
         run: bash tools/check_links.sh
       - uses: actions/upload-artifact@v4
         with:
@@ -30,8 +32,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           title="🔗 Broken or blocked links — weekly link check"
-          issue=$(gh issue list --label links --state open --json number --jq '.[0].number // empty')
-          bad=$(awk -F'\t' '$1 != "200"' link-report.tsv)
+          # Only the bot's own issue (exact title) is touched; hand-written issues with the "links" label are left alone.
+          issue=$(gh issue list --label links --state open --json number,title | jq -r --arg t "$title" '[.[] | select(.title == $t)][0].number // empty')
+          bad=$(awk -F'\t' '$1 != "200" && $1 != "SKIP"' link-report.tsv)
           if [ -z "$bad" ]; then
             [ -n "$issue" ] && gh issue close "$issue" --comment "All $(wc -l < link-report.tsv) links answered 200 on $(date -I). ✅"
             exit 0
@@ -52,3 +55,8 @@ jobs:
           else
             gh issue create --title "$title" --label links --body-file body.md
           fi
+      - name: Fail the run if links are broken
+        if: steps.check.outcome == 'failure'
+        run: |
+          echo "Broken links found; see the issue and the link-report artifact."
+          exit 1
