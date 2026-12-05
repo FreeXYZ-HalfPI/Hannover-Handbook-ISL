@@ -7,3 +7,7 @@ https://github.com/signup
 https://berlin.mfa.ir/
 https://mikhak.mfa.gov.ir/
 https://www.make-it-in-germany.com/
+# Reachable in a browser, but GitHub's runners get no answer (000, issue #33) or a 403.
+# Confirmed working by hand on 2026-12-05. Check them locally: ALLOWLIST=0 bash tools/check_links.sh
+https://www.gesetze-im-internet.de/
+https://www.daad.de/

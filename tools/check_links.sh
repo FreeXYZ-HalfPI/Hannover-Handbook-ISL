@@ -6,6 +6,7 @@
 #   STATUS<TAB>FINAL_URL<TAB>URL<TAB>PAGES
 # Status 000 = no connection after 3 tries; 429 = rate limited after 3 tries. Status SKIP = URL is listed in
 # tools/link-allowlist.txt (sites that block bots; open those in a browser).
+# ALLOWLIST=0 ignores the allowlist (use it locally to check the sites GitHub cannot reach).
 # Exit code 1 if any link is neither 200 nor SKIP.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -35,7 +36,7 @@ check() {
     sleep $((try * 2))
   done
   [ -n "$out" ] || out=$'000\t'"$u"
-  if [ "$code" != "200" ]; then
+  if [ "$code" != "200" ] && [ "${ALLOWLIST:-1}" != "0" ]; then
     while IFS= read -r p; do
       case "$p" in ''|'#'*) continue ;; esac
       if [[ "$u" == "$p"* ]]; then out="SKIP"$'\t'"${out#*$'\t'}"; break; fi
