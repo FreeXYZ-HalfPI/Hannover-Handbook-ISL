@@ -39,7 +39,7 @@
 
 - **HiWi (studentische Hilfskraft):** دستیار دانشجویی در مؤسسه‌های دانشگاه؛ آگهی‌ها در سایت مؤسسه‌ها و [صفحه فرصت‌های شغلی دانشگاه](https://www.uni-hannover.de/en/universitaet/stellenangebote-arbeit-an-der-uni).
 - **Werkstudent:** کار مرتبط با رشته در شرکت‌ها، معمولاً حداکثر ۲۰ ساعت در هفته در طول ترم.
-- **Minijob:** درآمد حداکثر **۶۰۳ یورو در ماه** در سال ۲۰۲۶ (۷٬۲۳۶ یورو در سال) ([Deutsche Rentenversicherung](https://www.deutsche-rentenversicherung.de/DRV/DE/Experten/Arbeitgeber-und-Steuerberater/summa-summarum/Lexikon/W/werkstudentenprivileg.html)؛ [Minijob-Zentrale](https://www.minijob-zentrale.de/DE/die-minijobs/minijob-mit-verdienstgrenze)).
+- **Minijob:** درآمد حداکثر **۶۰۳ یورو در ماه** در سال ۲۰۲۶ (۷٬۲۳۶ یورو در سال)؛ **از ۱ ژانویه ۲۰۲۷: ۶۳۳ یورو در ماه (۷٬۵۹۶ یورو در سال)** چون حداقل دستمزد به ۱۴٫۶۰ یورو می‌رسد ([Deutsche Rentenversicherung – سقف مینی‌جاب ۲۰۲۷](https://www.deutsche-rentenversicherung.de/DRV/DE/Ueber-uns-und-Presse/Presse/Meldungen/2026/261209_minijob_grenze_erhoeht)) ([Deutsche Rentenversicherung](https://www.deutsche-rentenversicherung.de/DRV/DE/Experten/Arbeitgeber-und-Steuerberater/summa-summarum/Lexikon/W/werkstudentenprivileg.html)؛ [Minijob-Zentrale](https://www.minijob-zentrale.de/DE/die-minijobs/minijob-mit-verdienstgrenze)).
 
 1.  **حداقل دستمزد:** ۱۳٫۹۰ یورو در ساعت در ۲۰۲۶ و ۱۴٫۶۰ یورو از ۱ ژانویه ۲۰۲۷ ([finanz.de](https://www.finanz.de/news/artikel-10559/) — منبع غیررسمی).
 2.  **شماره بیمه اجتماعی (Sozialversicherungsnummer):** با نخستین کارِ مشمول بیمه، به‌صورت خودکار و رایگان صادر و برایتان فرستاده می‌شود ([Deutsche Rentenversicherung](https://www.deutsche-rentenversicherung.de/DRV/DE/Ueber-uns-und-Presse/Presse/Meldungen/2024/240312-versicherungsnummernachweis)).
@@ -78,6 +78,7 @@
 | ۸ | [Deutsche Rentenversicherung](https://www.deutsche-rentenversicherung.de/DRV/DE/Ueber-uns-und-Presse/Presse/Meldungen/2024/240312-versicherungsnummernachweis) | Deutsche Rentenversicherung | 2026-12-18 | ✅ باز شد |
 | ۹ | [AStA](https://www.asta-hannover.de/angebote-beratung/internationale-studierende) | AStA Hannover | 2026-12-18 | ✅ باز شد |
 | ۱۰ | [Minijob-Zentrale](https://www.minijob-zentrale.de/) | minijob-zentrale.de | 2026-12-18 | ✅ باز شد |
+| ۱۱ | [Deutsche Rentenversicherung – سقف مینی‌جاب ۲۰۲۷](https://www.deutsche-rentenversicherung.de/DRV/DE/Ueber-uns-und-Presse/Presse/Meldungen/2026/261209_minijob_grenze_erhoeht) | Deutsche Rentenversicherung | 2026-12-18 | ✅ باز شد (۶۳۳ یورو در ماه از ژانویه ۲۰۲۷) |
 
 ## ۷. تجربه دانشجویان (غیررسمی)
 
