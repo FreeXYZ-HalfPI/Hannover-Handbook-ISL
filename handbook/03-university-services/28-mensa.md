@@ -16,7 +16,7 @@
 <!-- disclaimer:end -->
 
 > [!TIP]
-> **تاریخ آخرین بررسی:** 2026-10-23 · **بخش:** [بخش ۳ — خدمات و نهادهای دانشگاه](README.md) · **تاریخ دسترسی به منابع:** 2026-11-23 · **راهنما:** ⚠️ = نیازمند تأیید یا تکمیل؛ ℹ️ = نکته
+> **تاریخ آخرین بررسی:** 2026-10-23 · **بخش:** [بخش ۳ — خدمات و نهادهای دانشگاه](README.md) · **تاریخ دسترسی به منابع:** 2026-12-18 · **راهنما:** ⚠️ = نیازمند تأیید یا تکمیل؛ ℹ️ = نکته
 
 ## ۱. هدف
 
@@ -86,30 +86,30 @@
 
 | \# | منبع | ناشر | تاریخ دسترسی | نتیجه بررسی |
 |----|----|----|----|----|
-| ۱ | [LUH Study Checklist](https://www.uni-hannover.de/en/studium/im-studium/start-ins-studium/study-checklist) | دانشگاه لایبنیتس هانوفر | 2026-11-23 | ✅ باز شد |
-| ۲ | [Studentenwerk – Canteen-FAQ](https://www.studentenwerk-hannover.de/en/food/canteen-faq) | Studentenwerk Hannover | 2026-11-23 | ✅ باز شد |
-| ۳ | [Canteens & Cafeterias](https://www.studentenwerk-hannover.de/en/food/canteens-cafeterias) | Studentenwerk Hannover | 2026-11-23 | ✅ باز شد |
-| ۴ | [Opening times at a glance](https://www.studentenwerk-hannover.de/en/food/opening-times-at-a-glance) | Studentenwerk Hannover | 2026-11-23 | ✅ باز شد |
-| ۵ | [LUH – Finanzielle Beihilfen](https://www.uni-hannover.de/studium/finanzierung-foerderung/finanzielle-beihilfen-fuer-internationale-studierende) | دانشگاه لایبنیتس هانوفر | 2026-11-23 | ✅ باز شد |
-| ۶ | [Studentenwerk](https://www.studentenwerk-hannover.de/unternehmen/news/detail/niedersachsen-menue-studi-preis-im-speiseplan) | Studentenwerk Hannover | 2026-11-23 | ✅ باز شد |
-| ۷ | [Studentenwerk – 5 Mensa-Tipps](https://www.studentenwerk-hannover.de/unternehmen/news/detail/5-mensa-tipps) | Studentenwerk Hannover | 2026-11-23 | ✅ باز شد |
-| ۸ | [Studentenwerk – Hauptmensa](https://www.studentenwerk-hannover.de/en/food/canteens-cafeterias/Hauptmensa) | Studentenwerk Hannover | 2026-12-01 | ✅ باز شد |
-| ۹ | [Studentenwerk – Contine](https://www.studentenwerk-hannover.de/en/food/canteens-cafeterias/Contine) | Studentenwerk Hannover | 2026-12-01 | ✅ باز شد |
-| ۱۰ | [Studentenwerk – Mensa Garbsen](https://www.studentenwerk-hannover.de/en/food/canteens-cafeterias/Mensa%20Garbsen) | Studentenwerk Hannover | 2026-12-01 | ✅ باز شد |
-| ۱۱ | [Studentenwerk – Mensa Campus Linden](https://www.studentenwerk-hannover.de/en/food/canteens-cafeterias/Mensa%20Campus%20Linden) | Studentenwerk Hannover | 2026-12-01 | ✅ باز شد |
-| ۱۲ | [Studentenwerk – Mensa Herrenhausen](https://www.studentenwerk-hannover.de/en/food/canteens-cafeterias/Mensa%20Herrenhausen) | Studentenwerk Hannover | 2026-12-01 | ✅ باز شد |
-| ۱۳ | [Studentenwerk – Mensa TiHo-Tower](https://www.studentenwerk-hannover.de/en/food/canteens-cafeterias/Mensa%20TiHo-Tower) | Studentenwerk Hannover | 2026-12-01 | ✅ باز شد |
-| ۱۴ | [Studentenwerk – Mensa Caballus](https://www.studentenwerk-hannover.de/en/food/canteens-cafeterias/Mensa%20Caballus) | Studentenwerk Hannover | 2026-12-01 | ✅ باز شد |
-| ۱۵ | [Studentenwerk – Mensa HMTMH](https://www.studentenwerk-hannover.de/en/food/canteens-cafeterias/Mensa%20HMTMH) | Studentenwerk Hannover | 2026-12-01 | ✅ باز شد |
-| ۱۶ | [Studentenwerk – Mensa Blumhardtstraße](https://www.studentenwerk-hannover.de/en/food/canteens-cafeterias/Mensa%20Blumhardtstra%C3%9Fe) | Studentenwerk Hannover | 2026-12-01 | ✅ باز شد |
-| ۱۷ | [Studentenwerk – Mensa Große Pause](https://www.studentenwerk-hannover.de/en/food/canteens-cafeterias/Mensa%20Gro%C3%9Fe%20Pause) | Studentenwerk Hannover | 2026-12-01 | ✅ باز شد |
-| ۱۸ | [Studentenwerk – Leibniz - The café in the Hauptmensa](https://www.studentenwerk-hannover.de/en/food/canteens-cafeterias/Leibniz%20-%20The%20caf%C3%A9%20in%20the%20Hauptmensa) | Studentenwerk Hannover | 2026-12-01 | ✅ باز شد |
-| ۱۹ | [Studentenwerk – Café-bar in the Contine](https://www.studentenwerk-hannover.de/en/food/canteens-cafeterias/Caf%C3%A9-bar%20in%20the%20Contine) | Studentenwerk Hannover | 2026-12-01 | ✅ باز شد |
-| ۲۰ | [Studentenwerk – Moccabar](https://www.studentenwerk-hannover.de/en/food/canteens-cafeterias/Moccabar) | Studentenwerk Hannover | 2026-12-01 | ✅ باز شد |
-| ۲۱ | [Studentenwerk – Coffee-Shop Appelstraße](https://www.studentenwerk-hannover.de/en/food/canteens-cafeterias/Coffee-Shop%20Appelstra%C3%9Fe) | Studentenwerk Hannover | 2026-12-01 | ✅ باز شد |
-| ۲۲ | [Studentenwerk – Cafeteria Sprengelstube](https://www.studentenwerk-hannover.de/en/food/canteens-cafeterias/Cafeteria%20Sprengelstube) | Studentenwerk Hannover | 2026-12-01 | ✅ باز شد |
-| ۲۳ | [Studentenwerk – Cafeteria Ahlem](https://www.studentenwerk-hannover.de/en/food/canteens-cafeterias/Cafeteria%20Ahlem) | Studentenwerk Hannover | 2026-12-01 | ✅ باز شد |
-| ۲۴ | [Studentenwerk – Café Seeblick](https://www.studentenwerk-hannover.de/en/food/canteens-cafeterias/Caf%C3%A9%20Seeblick) | Studentenwerk Hannover | 2026-12-01 | ✅ باز شد |
+| ۱ | [LUH Study Checklist](https://www.uni-hannover.de/en/studium/im-studium/start-ins-studium/study-checklist) | دانشگاه لایبنیتس هانوفر | 2026-12-18 | ✅ باز شد |
+| ۲ | [Studentenwerk – Canteen-FAQ](https://www.studentenwerk-hannover.de/en/food/canteen-faq) | Studentenwerk Hannover | 2026-12-18 | ✅ باز شد |
+| ۳ | [Canteens & Cafeterias](https://www.studentenwerk-hannover.de/en/food/canteens-cafeterias) | Studentenwerk Hannover | 2026-12-18 | ✅ باز شد |
+| ۴ | [Opening times at a glance](https://www.studentenwerk-hannover.de/en/food/opening-times-at-a-glance) | Studentenwerk Hannover | 2026-12-18 | ✅ باز شد |
+| ۵ | [LUH – Finanzielle Beihilfen](https://www.uni-hannover.de/studium/finanzierung-foerderung/finanzielle-beihilfen-fuer-internationale-studierende) | دانشگاه لایبنیتس هانوفر | 2026-12-18 | ✅ باز شد |
+| ۶ | [Studentenwerk](https://www.studentenwerk-hannover.de/unternehmen/news/detail/niedersachsen-menue-studi-preis-im-speiseplan) | Studentenwerk Hannover | 2026-12-18 | ✅ باز شد |
+| ۷ | [Studentenwerk – 5 Mensa-Tipps](https://www.studentenwerk-hannover.de/unternehmen/news/detail/5-mensa-tipps) | Studentenwerk Hannover | 2026-12-18 | ✅ باز شد |
+| ۸ | [Studentenwerk – Hauptmensa](https://www.studentenwerk-hannover.de/en/food/canteens-cafeterias/Hauptmensa) | Studentenwerk Hannover | 2026-12-18 | ✅ باز شد |
+| ۹ | [Studentenwerk – Contine](https://www.studentenwerk-hannover.de/en/food/canteens-cafeterias/Contine) | Studentenwerk Hannover | 2026-12-18 | ✅ باز شد |
+| ۱۰ | [Studentenwerk – Mensa Garbsen](https://www.studentenwerk-hannover.de/en/food/canteens-cafeterias/Mensa%20Garbsen) | Studentenwerk Hannover | 2026-12-18 | ✅ باز شد |
+| ۱۱ | [Studentenwerk – Mensa Campus Linden](https://www.studentenwerk-hannover.de/en/food/canteens-cafeterias/Mensa%20Campus%20Linden) | Studentenwerk Hannover | 2026-12-18 | ✅ باز شد |
+| ۱۲ | [Studentenwerk – Mensa Herrenhausen](https://www.studentenwerk-hannover.de/en/food/canteens-cafeterias/Mensa%20Herrenhausen) | Studentenwerk Hannover | 2026-12-18 | ✅ باز شد |
+| ۱۳ | [Studentenwerk – Mensa TiHo-Tower](https://www.studentenwerk-hannover.de/en/food/canteens-cafeterias/Mensa%20TiHo-Tower) | Studentenwerk Hannover | 2026-12-18 | ✅ باز شد |
+| ۱۴ | [Studentenwerk – Mensa Caballus](https://www.studentenwerk-hannover.de/en/food/canteens-cafeterias/Mensa%20Caballus) | Studentenwerk Hannover | 2026-12-18 | ✅ باز شد |
+| ۱۵ | [Studentenwerk – Mensa HMTMH](https://www.studentenwerk-hannover.de/en/food/canteens-cafeterias/Mensa%20HMTMH) | Studentenwerk Hannover | 2026-12-18 | ✅ باز شد |
+| ۱۶ | [Studentenwerk – Mensa Blumhardtstraße](https://www.studentenwerk-hannover.de/en/food/canteens-cafeterias/Mensa%20Blumhardtstra%C3%9Fe) | Studentenwerk Hannover | 2026-12-18 | ✅ باز شد |
+| ۱۷ | [Studentenwerk – Mensa Große Pause](https://www.studentenwerk-hannover.de/en/food/canteens-cafeterias/Mensa%20Gro%C3%9Fe%20Pause) | Studentenwerk Hannover | 2026-12-18 | ✅ باز شد |
+| ۱۸ | [Studentenwerk – Leibniz - The café in the Hauptmensa](https://www.studentenwerk-hannover.de/en/food/canteens-cafeterias/Leibniz%20-%20The%20caf%C3%A9%20in%20the%20Hauptmensa) | Studentenwerk Hannover | 2026-12-18 | ✅ باز شد |
+| ۱۹ | [Studentenwerk – Café-bar in the Contine](https://www.studentenwerk-hannover.de/en/food/canteens-cafeterias/Caf%C3%A9-bar%20in%20the%20Contine) | Studentenwerk Hannover | 2026-12-18 | ✅ باز شد |
+| ۲۰ | [Studentenwerk – Moccabar](https://www.studentenwerk-hannover.de/en/food/canteens-cafeterias/Moccabar) | Studentenwerk Hannover | 2026-12-18 | ✅ باز شد |
+| ۲۱ | [Studentenwerk – Coffee-Shop Appelstraße](https://www.studentenwerk-hannover.de/en/food/canteens-cafeterias/Coffee-Shop%20Appelstra%C3%9Fe) | Studentenwerk Hannover | 2026-12-18 | ✅ باز شد |
+| ۲۲ | [Studentenwerk – Cafeteria Sprengelstube](https://www.studentenwerk-hannover.de/en/food/canteens-cafeterias/Cafeteria%20Sprengelstube) | Studentenwerk Hannover | 2026-12-18 | ✅ باز شد |
+| ۲۳ | [Studentenwerk – Cafeteria Ahlem](https://www.studentenwerk-hannover.de/en/food/canteens-cafeterias/Cafeteria%20Ahlem) | Studentenwerk Hannover | 2026-12-18 | ✅ باز شد |
+| ۲۴ | [Studentenwerk – Café Seeblick](https://www.studentenwerk-hannover.de/en/food/canteens-cafeterias/Caf%C3%A9%20Seeblick) | Studentenwerk Hannover | 2026-12-18 | ✅ باز شد |
 
 ## ۷. تجربه دانشجویان (غیررسمی)
 

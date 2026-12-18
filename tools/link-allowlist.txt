@@ -11,3 +11,4 @@ https://www.make-it-in-germany.com/
 # Confirmed working by hand on 2026-12-05. Check them locally: ALLOWLIST=0 bash tools/check_links.sh
 https://www.gesetze-im-internet.de/
 https://www.daad.de/
+https://www.tiho-hannover.de/
