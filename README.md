@@ -8,7 +8,7 @@ A practical, step-by-step handbook in Persian for (Iranian) students of Leibniz 
 
 📖 **Start reading on GitHub:** [handbook/README.md](handbook/README.md) 
 
-🔖 **Current version · نسخه فعلی:** 1.4.1 ([Versioning](CONTRIBUTING.md))
+🔖 **Current version · نسخه فعلی:** 1.5.0 ([Versioning](CONTRIBUTING.md))
 
 🏷️ **Latest release (PDF):** [v1.2.0](https://github.com/FreeXYZ-HalfPI/Hannover-Handbook-ISL/releases/latest) 
 
