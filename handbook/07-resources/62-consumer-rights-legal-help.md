@@ -19,7 +19,7 @@
 > این صفحه اطلاعات عمومی است و مشاوره حقوقی به شمار نمی‌آید. در هر اختلاف جدی، پیش از پرداخت پول یا امضای چیزی، از یکی از مراکز مشاوره رایگان پایین کمک بگیرید.
 
 > [!TIP]
-> **تاریخ آخرین بررسی:** 2026-10-25 · **بخش:** [بخش ۷ — منابع و پیوست‌ها](README.md) · **تاریخ دسترسی به منابع:** 2026-11-23 · **راهنما:** ⚠️ = نیازمند تأیید یا تکمیل؛ ℹ️ = نکته
+> **تاریخ آخرین بررسی:** 2026-10-25 · **بخش:** [بخش ۷ — منابع و پیوست‌ها](README.md) · **تاریخ دسترسی به منابع:** 2026-12-18 · **راهنما:** ⚠️ = نیازمند تأیید یا تکمیل؛ ℹ️ = نکته
 
 ## ۱. هدف
 
@@ -56,7 +56,7 @@
 
 1.  **مرکز حمایت از مصرف‌کننده نیدرزاکسن (Verbraucherzentrale):** قراردادها، اشتراک‌ها، انرژی، مسائل مالی؛ **مشاوره تلفنی رایگان**، مشاوره حضوری با نوبت آنلاین ([Verbraucherzentrale – Beratungsstelle Hannover](https://www.verbraucherzentrale-niedersachsen.de/beratungsstellen/beratungsstelle-hannover-121455?page=1)).
 2.  **Legal Clinic دانشکده حقوق LUH:** مشاوره حقوقی **رایگان و بیرون از دادگاه** برای دانشجویان همه دانشکده‌های LUH؛ دانشجویان حقوق زیر نظر وکلای باتجربه مشاوره می‌دهند ([Legal Clinic Hannover](https://www.jura.uni-hannover.de/de/legalclinic)).
-3.  **Studentenwerk Hannover:** برای دانشجویان بین‌المللی **مشاوره حقوقی رایگان** دارد ([hannover.de – Service für ausländische Studierende](https://www.hannover.de/Wirtschaft-Wissenschaft/Wissenschaft/Studieren-in-Hannover/Internationales/Service-f%C3%BCr-ausl%C3%A4ndische-Studierende))؛ مشاوره اجتماعی هم با نوبت آنلاین ممکن است ([Studentenwerk – Beratung](https://www.studentenwerk-hannover.de/beratung/uebersicht)). ← [۲۳. Studentenwerk](../03-university-services/23-studentenwerk.md)
+3.  **Studentenwerk Hannover:** برای دانشجویان بین‌المللی **مشاوره حقوقی رایگان** دارد ([Studentenwerk – Rechtsberatung](https://www.studentenwerk-hannover.de/en/advice/legal-advice))؛ مشاوره اجتماعی هم با نوبت آنلاین ممکن است ([Studentenwerk – Beratung](https://www.studentenwerk-hannover.de/beratung/uebersicht)). ← [۲۳. Studentenwerk](../03-university-services/23-studentenwerk.md)
 4.  **AStA:** مشاوره برای دانشجویان بین‌المللی، از جمله حقوق کار. ← [۲۴. AStA](../03-university-services/24-asta.md)
 
 ### ج) دزدی، تهدید و کلاه‌برداری
@@ -86,15 +86,15 @@
 
 | \# | منبع | ناشر | تاریخ دسترسی | نتیجه بررسی |
 |----|----|----|----|----|
-| ۱ | [§ 312g BGB](https://www.gesetze-im-internet.de/bgb/__312g.html) | متن قانون – وزارت دادگستری فدرال | 2026-11-23 | ✅ باز شد |
-| ۲ | [§ 355 BGB](https://www.gesetze-im-internet.de/bgb/__355.html) | متن قانون – وزارت دادگستری فدرال | 2026-11-23 | ✅ باز شد |
-| ۳ | [§ 540 BGB](https://www.gesetze-im-internet.de/bgb/__540.html) | متن قانون – وزارت دادگستری فدرال | 2026-11-23 | ✅ باز شد |
-| ۴ | [§ 692 ZPO](https://www.gesetze-im-internet.de/zpo/__692.html) | متن قانون – وزارت دادگستری فدرال | 2026-11-23 | ✅ باز شد |
-| ۵ | [§ 31 ZKG](https://www.gesetze-im-internet.de/zkg/__31.html) | متن قانون – وزارت دادگستری فدرال | 2026-11-23 | ✅ باز شد |
-| ۶ | [Verbraucherzentrale – Beratungsstelle Hannover](https://www.verbraucherzentrale-niedersachsen.de/beratungsstellen/beratungsstelle-hannover-121455?page=1) | Verbraucherzentrale Niedersachsen | 2026-11-23 | ✅ باز شد |
-| ۷ | [Legal Clinic Hannover](https://www.jura.uni-hannover.de/de/legalclinic) | دانشکده حقوق LUH | 2026-11-23 | ✅ باز شد |
-| ۸ | [Service für ausländische Studierende](https://www.hannover.de/Wirtschaft-Wissenschaft/Wissenschaft/Studieren-in-Hannover/Internationales/Service-f%C3%BCr-ausl%C3%A4ndische-Studierende) | شهر و منطقه هانوفر | 2026-11-23 | ✅ باز شد |
-| ۹ | [Studentenwerk – Beratung](https://www.studentenwerk-hannover.de/beratung/uebersicht) | Studentenwerk Hannover | 2026-11-23 | ✅ باز شد |
+| ۱ | [§ 312g BGB](https://www.gesetze-im-internet.de/bgb/__312g.html) | متن قانون – وزارت دادگستری فدرال | 2026-12-18 | ✅ باز شد |
+| ۲ | [§ 355 BGB](https://www.gesetze-im-internet.de/bgb/__355.html) | متن قانون – وزارت دادگستری فدرال | 2026-12-18 | ✅ باز شد |
+| ۳ | [§ 540 BGB](https://www.gesetze-im-internet.de/bgb/__540.html) | متن قانون – وزارت دادگستری فدرال | 2026-12-18 | ✅ باز شد |
+| ۴ | [§ 692 ZPO](https://www.gesetze-im-internet.de/zpo/__692.html) | متن قانون – وزارت دادگستری فدرال | 2026-12-18 | ✅ باز شد |
+| ۵ | [§ 31 ZKG](https://www.gesetze-im-internet.de/zkg/__31.html) | متن قانون – وزارت دادگستری فدرال | 2026-12-18 | ✅ باز شد |
+| ۶ | [Verbraucherzentrale – Beratungsstelle Hannover](https://www.verbraucherzentrale-niedersachsen.de/beratungsstellen/beratungsstelle-hannover-121455?page=1) | Verbraucherzentrale Niedersachsen | 2026-12-18 | ✅ باز شد |
+| ۷ | [Legal Clinic Hannover](https://www.jura.uni-hannover.de/de/legalclinic) | دانشکده حقوق LUH | 2026-12-18 | ✅ باز شد |
+| ۸ | [Studentenwerk – Legal advice](https://www.studentenwerk-hannover.de/en/advice/legal-advice) | Studentenwerk Hannover | 2026-12-18 | ✅ باز شد |
+| ۹ | [Studentenwerk – Beratung](https://www.studentenwerk-hannover.de/beratung/uebersicht) | Studentenwerk Hannover | 2026-12-18 | ✅ باز شد |
 | ۱۰ | [Onlinewache Polizei Niedersachsen](https://www.onlinewache.polizei.niedersachsen.de/) | پلیس نیدرزاکسن | 2026-10-25 | ❌ در زمان بررسی در حال تعمیر بود |
 
 ## ۷. تجربه دانشجویان (غیررسمی)
