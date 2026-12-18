@@ -225,6 +225,8 @@ body[data-md-color-scheme="slate"] {
 .md-typeset a.isl-btn--solid { padding: 0 1.3rem; background: var(--isl-ink); color: var(--md-default-bg-color); }
 .md-typeset a.isl-btn--solid:hover { background: var(--md-primary-fg-color); color: #fff; }
 [data-md-color-scheme="slate"] .md-typeset a.isl-btn--solid:hover { background: #fff; color: #0d1b2e; }
+.md-typeset a.isl-btn--line { padding: 0 1.1rem; border: 1.5px solid var(--isl-ink); color: var(--isl-ink); }
+.md-typeset a.isl-btn--line:hover { background: var(--isl-ink); color: var(--md-default-bg-color); }
 .md-typeset a.isl-btn--text { padding: 0 0.4rem; color: var(--isl-muted); }
 .md-typeset a.isl-btn--text:hover { color: var(--isl-ink); }
 .md-typeset a.isl-btn:focus-visible { outline: 2px solid var(--md-accent-fg-color); outline-offset: 3px; }
