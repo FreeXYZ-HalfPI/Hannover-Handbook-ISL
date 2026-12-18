@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 670" role="img" aria-labelledby="t d">
+<title id="t">Schematic student map of Hannover</title>
+<desc id="d">Numbered places for students: free outdoor places, museums and culture, places to meet locals, campus. Not to scale.</desc>
+<rect width="920" height="670" fill="#f4efe4"/>
+<polygon points="484.2,78.8 677.9,55.2 847.4,157.6 798.9,315.3 605.3,338.9 508.4,260.1 469.7,157.6" fill="#cfe8c3"/>
+<polygon points="125.9,74.9 208.2,74.9 208.2,153.7 125.9,153.7" fill="#cfe8c3"/>
+<polygon points="372.8,382.3 426.1,382.3 445.5,433.5 440.6,496.6 401.9,512.4 372.8,472.9 358.3,417.8" fill="#a9d3ee"/>
+<polyline points="271.2,670.0 300.2,512.4 319.6,378.4 329.3,291.6 324.4,228.6 271.2,157.6 203.4,78.8 154.9,0.0" fill="none" stroke="#a9d3ee" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="397.1" y="271.9" font-family="sans-serif" font-size="15" fill="#9a8f78" font-style="italic" text-anchor="middle">Mitte</text>
+<text x="324.4" y="141.9" font-family="sans-serif" font-size="15" fill="#9a8f78" font-style="italic" text-anchor="middle">Nordstadt</text>
+<text x="232.4" y="362.6" font-family="sans-serif" font-size="15" fill="#9a8f78" font-style="italic" text-anchor="middle">Linden</text>
+<text x="484.2" y="70.9" font-family="sans-serif" font-size="15" fill="#9a8f78" font-style="italic" text-anchor="middle">List</text>
+<text x="493.9" y="409.9" font-family="sans-serif" font-size="15" fill="#9a8f78" font-style="italic" text-anchor="middle">Suedstadt</text>
+<text x="532.6" y="244.4" font-family="sans-serif" font-size="15" fill="#9a8f78" font-style="italic" text-anchor="middle">Oststadt</text>
+<text x="493.9" y="591.2" font-family="sans-serif" font-size="15" fill="#9a8f78" font-style="italic" text-anchor="middle">Doehren</text>
+<text x="239.8" y="139.8" font-family="sans-serif" font-size="12" fill="#4a86b0" font-style="italic" text-anchor="end">Leine</text>
+<text x="298.9" y="191.8" font-family="sans-serif" font-size="17" font-weight="600" fill="#222" text-anchor="start" stroke="#f4efe4" stroke-width="4" paint-order="stroke">LUH Campus (Welfengarten)</text>
+<circle cx="278.9" cy="186.8" r="15" fill="#d97706" stroke="#fff" stroke-width="2.5"/>
+<text x="278.9" y="192.8" font-family="sans-serif" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="412.2" y="228.9" font-family="sans-serif" font-size="17" font-weight="600" fill="#222" text-anchor="start" stroke="#f4efe4" stroke-width="4" paint-order="stroke">Hauptbahnhof</text>
+<circle cx="392.2" cy="223.9" r="15" fill="#4b5563" stroke="#fff" stroke-width="2.5"/>
+<text x="392.2" y="229.9" font-family="sans-serif" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<text x="331.8" y="264.8" font-family="sans-serif" font-size="17" font-weight="600" fill="#222" text-anchor="end" stroke="#f4efe4" stroke-width="4" paint-order="stroke">Altstadt / Marktkirche</text>
+<circle cx="351.8" cy="259.8" r="15" fill="#2e8b57" stroke="#fff" stroke-width="2.5"/>
+<text x="351.8" y="265.8" font-family="sans-serif" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="374.7" y="284.3" font-family="sans-serif" font-size="17" font-weight="600" fill="#222" text-anchor="middle" stroke="#f4efe4" stroke-width="4" paint-order="stroke">Neues Rathaus + Maschpark</text>
+<circle cx="374.7" cy="306.3" r="15" fill="#7b4fb3" stroke="#fff" stroke-width="2.5"/>
+<text x="374.7" y="312.3" font-family="sans-serif" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<text x="421.8" y="314.8" font-family="sans-serif" font-size="17" font-weight="600" fill="#222" text-anchor="start" stroke="#f4efe4" stroke-width="4" paint-order="stroke">Landesmuseum</text>
+<circle cx="401.8" cy="309.8" r="15" fill="#7b4fb3" stroke="#fff" stroke-width="2.5"/>
+<text x="401.8" y="315.8" font-family="sans-serif" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<text x="357.2" y="384.9" font-family="sans-serif" font-size="17" font-weight="600" fill="#222" text-anchor="end" stroke="#f4efe4" stroke-width="4" paint-order="stroke">Sprengel Museum</text>
+<circle cx="377.2" cy="379.9" r="15" fill="#7b4fb3" stroke="#fff" stroke-width="2.5"/>
+<text x="377.2" y="385.9" font-family="sans-serif" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">6</text>
+<text x="421.9" y="462.2" font-family="sans-serif" font-size="17" font-weight="600" fill="#222" text-anchor="start" stroke="#f4efe4" stroke-width="4" paint-order="stroke">Maschsee</text>
+<circle cx="401.9" cy="457.2" r="15" fill="#2e8b57" stroke="#fff" stroke-width="2.5"/>
+<text x="401.9" y="463.2" font-family="sans-serif" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">7</text>
+<text x="649.5" y="202.1" font-family="sans-serif" font-size="17" font-weight="600" fill="#222" text-anchor="start" stroke="#f4efe4" stroke-width="4" paint-order="stroke">Eilenriede</text>
+<circle cx="629.5" cy="197.1" r="15" fill="#2e8b57" stroke="#fff" stroke-width="2.5"/>
+<text x="629.5" y="203.1" font-family="sans-serif" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">8</text>
+<text x="187.1" y="120.9" font-family="sans-serif" font-size="17" font-weight="600" fill="#222" text-anchor="start" stroke="#f4efe4" stroke-width="4" paint-order="stroke">Herrenhaeuser Gaerten</text>
+<circle cx="167.1" cy="115.9" r="15" fill="#2e8b57" stroke="#fff" stroke-width="2.5"/>
+<text x="167.1" y="121.9" font-family="sans-serif" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">9</text>
+<text x="436.1" y="340.5" font-family="sans-serif" font-size="17" font-weight="600" fill="#222" text-anchor="start" stroke="#f4efe4" stroke-width="4" paint-order="stroke">Stadtbibliothek (Sprachcafe)</text>
+<circle cx="416.1" cy="335.5" r="15" fill="#2b6cb0" stroke="#fff" stroke-width="2.5"/>
+<text x="416.1" y="341.5" font-family="sans-serif" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">10</text>
+<text x="231.8" y="320.3" font-family="sans-serif" font-size="17" font-weight="600" fill="#222" text-anchor="end" stroke="#f4efe4" stroke-width="4" paint-order="stroke">Freizeitheim Linden</text>
+<circle cx="251.8" cy="315.3" r="15" fill="#2b6cb0" stroke="#fff" stroke-width="2.5"/>
+<text x="251.8" y="321.3" font-family="sans-serif" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">11</text>
+<text x="392.8" y="99.6" font-family="sans-serif" font-size="17" font-weight="600" fill="#222" text-anchor="start" stroke="#f4efe4" stroke-width="4" paint-order="stroke">Freizeitheim Vahrenwald</text>
+<circle cx="372.8" cy="94.6" r="15" fill="#2b6cb0" stroke="#fff" stroke-width="2.5"/>
+<text x="372.8" y="100.6" font-family="sans-serif" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">12</text>
+<text x="716.0" y="556.8" font-family="sans-serif" font-size="17" font-weight="600" fill="#222" text-anchor="end" stroke="#f4efe4" stroke-width="4" paint-order="stroke">KroKuS Kronsberg</text>
+<circle cx="736.0" cy="551.8" r="15" fill="#2b6cb0" stroke="#fff" stroke-width="2.5"/>
+<text x="736.0" y="557.8" font-family="sans-serif" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">13</text>
+<text x="908" y="658" font-family="sans-serif" font-size="12" fill="#6b6455" text-anchor="end">Schematic, not to scale · use the Google Maps links for routes</text>
+</svg>

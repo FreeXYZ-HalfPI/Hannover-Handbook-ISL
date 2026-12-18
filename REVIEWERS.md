@@ -75,6 +75,7 @@
 | [۵۱. رویدادها، شبکه‌سازی و آشنایی با دانشجویان دیگر](handbook/06-student-community/51-events-networking.md) | 2026-10-29 | — |  |
 | [۵۲. مشارکت دانشجویی و نمایندگی در نهادهای دانشگاه](handbook/06-student-community/52-student-representation.md) | 2026-10-23 | 1 |  |
 | [۶۷. احساس تعلق در هانوفر — فرهنگ، آشنایی با مردم و داوطلبی](handbook/06-student-community/67-belonging-in-hannover.md) | 2026-10-29 | — |  |
+| [۶۹. نقشه هانوفر برای دانشجویان — جاهای رایگان و ارزان](handbook/06-student-community/69-hannover-student-map.md) | 2026-12-18 | 4 |  |
 | [۵۳. واژه‌نامه فارسی–آلمانی اصطلاحات اداری و دانشگاهی](handbook/07-resources/53-glossary.md) | 2026-10-23 | — |  |
 | [۵۴. چک‌لیست هفته اول، ماه اول و ترم اول](handbook/07-resources/54-checklist.md) | 2026-10-23 | — |  |
 | [۵۵. فهرست پیوندهای رسمی و راه‌های تماس](handbook/07-resources/55-contacts.md) | 2026-10-23 | — |  |
