@@ -281,7 +281,7 @@ body[data-md-color-scheme="slate"] {
 .md-typeset .isl-news__t a { color: var(--isl-ink); text-decoration: none; outline: 0; }
 .md-typeset .isl-news__t a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
 .md-typeset .isl-news__text { flex: 1; margin: 0; font-size: 0.72rem; line-height: 1.9; color: var(--isl-muted); }
-.md-typeset .isl-news__foot { margin-top: 0.35rem; }
+.md-typeset .isl-news__foot { margin-top: 0.35rem; flex-wrap: wrap; }
 .md-typeset a.isl-news__src { position: relative; z-index: 1; font-size: 0.64rem; color: var(--isl-muted); text-decoration: none; white-space: nowrap; }
 .md-typeset a.isl-news__src:hover, .md-typeset a.isl-news__src:focus-visible { color: var(--md-accent-fg-color); text-decoration: underline; }
 .md-typeset .isl-news__due { padding: 0.12rem 0.55rem; border-radius: 1rem; font-size: 0.62rem; font-weight: 700; white-space: nowrap;
@@ -791,7 +791,7 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
 .isl-foot__sign strong { font-size: 0.7rem; color: var(--md-footer-fg-color); }
 .isl-foot__de { font-size: 0.56rem; color: var(--md-footer-fg-color--lighter); text-align: right; }
 .md-footer-meta .isl-foot__licence { margin: 1.1rem 0 0; padding-inline-start: 3.5rem; font-size: 0.56rem; color: var(--md-footer-fg-color--lighter); }
-.md-footer-meta .isl-foot__social { display: flex; align-items: center; gap: 0.6rem; margin: 0; padding: 0; }
+.md-footer-meta .isl-foot__social { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin: 0; padding: 0; }
 .md-footer-meta .isl-foot__social .isl-foot__by { margin-inline-end: 0.3rem; }
 .md-footer-meta .md-social__link.isl-foot__link { display: inline-flex; align-items: center; gap: 0.4rem; width: auto; height: auto; padding: 0.45rem 0.9rem; border-radius: 2rem; background: rgba(255, 255, 255, 0.08); color: var(--md-footer-fg-color); font-size: 0.6rem; }
 .md-footer-meta .md-social__link.isl-foot__link svg { width: 0.85rem; height: 0.85rem; max-height: none; fill: currentColor; }
@@ -883,7 +883,7 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
 .md-typeset .isl-kv a[href^="mailto:"], .md-typeset .isl-kv a[href^="tel:"] { display: inline-block; max-width: 100%; }   /* an address or number wraps as a whole */
 
 /* Section start pages: the pages of the section as cards (tools/mkdocs_hooks.py _section_cards) */
-.md-typeset .isl-pcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 0.7rem; margin: 1rem 0 1.6rem; }
+.md-typeset .isl-pcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr)); gap: 0.7rem; margin: 1rem 0 1.6rem; }
 .md-typeset a.isl-pcard { position: relative; display: flex; align-items: flex-start; gap: 0.85rem; padding: 0.95rem 1rem; border: 1px solid var(--md-default-fg-color--lightest); border-radius: 0.9rem; background: var(--md-default-bg-color); color: var(--md-default-fg-color); text-decoration: none; overflow: hidden; transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease; }
 .md-typeset a.isl-pcard::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; width: 3px; background: var(--md-primary-fg-color); opacity: 0; transition: opacity 0.15s ease; }
 .md-typeset a.isl-pcard:hover, .md-typeset a.isl-pcard:focus-visible { border-color: color-mix(in srgb, var(--md-primary-fg-color) 35%, transparent); box-shadow: 0 8px 24px rgba(15, 35, 70, 0.08); transform: translateY(-2px); }
@@ -984,7 +984,8 @@ body { background-color: var(--md-default-bg-color); }
 .md-typeset .isl-news__list--old .isl-news__card { opacity: 0.7; }
 @media screen and (max-width: 59.9375em) {
   .md-typeset .isl-newspage h1 { font-size: 1.45rem; }
-  .md-typeset .isl-news__list--all { display: grid; grid-template-columns: 1fr; margin: 0; padding: 0; overflow: visible; }
+  .md-typeset .isl-news__list--all { display: grid; grid-template-columns: minmax(0, 1fr); margin: 0; padding: 0; overflow: visible; }
+  .md-typeset .isl-news__list--all .isl-news__card { min-width: 0; }
 }
 @media print { .md-typeset .isl-newspage__foot, .md-typeset a.isl-back { display: none; } }
 @media screen and (max-width: 59.9375em) {
