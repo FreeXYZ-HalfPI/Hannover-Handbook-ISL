@@ -28,14 +28,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       # Both handbooks side by side, so the Handbook Searcher covers both.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           path: Hannover-Handbook-ISL
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: FreeXYZ-HalfPI/Hannover-Handbook-InternationalStudents
           path: Hannover-Handbook-InternationalStudents
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
