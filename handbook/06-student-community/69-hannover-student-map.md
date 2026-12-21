@@ -116,6 +116,7 @@
 | ۷ | [Neues Rathaus – Broschüre 2026](https://www.visit-hannover.com/content/download/416900/file/WEB-Brosch%C3%BCre-NeuesRathaus-2026-8Seiten_v01-06-Lektoriert.pdf) | Visit Hannover | 2026-12-21 | ✅ باز شد |
 | ۸ | [Herrenhäuser Gärten – Besucherinformationen](https://www.visit-hannover.com/Sehensw%C3%BCrdigkeiten-Stadttouren/Sehensw%C3%BCrdigkeiten/Die-Herrenh%C3%A4user-G%C3%A4rten/Besucher%C2%ADinformationen) | Visit Hannover | 2026-12-21 | ✅ باز شد |
 | ۹ | [Veranstaltungskalender](https://www.hannover.de/Veranstaltungskalender) | شهر هانوفر | 2026-12-21 | ✅ باز شد |
+| ۱۰ | [Freizeitheime und Stadtteilzentren](https://www.hannover.de/Kultur-Freizeit/Freizeit-Sport/Freizeiteinrichtungen/Freizeitheime-Stadtteilzentren) | شهر هانوفر | 2026-12-21 | ✅ باز شد |
 
 ## ۷. تجربه دانشجویان (غیررسمی)
 

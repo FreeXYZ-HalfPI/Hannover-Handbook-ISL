@@ -69,6 +69,7 @@
 | ۵ | [uestra.de (GVH)](https://www.uestra.de/) | ÜSTRA | 2026-12-21 | ✅ باز شد |
 | ۶ | [LUH – Re-registration](https://www.uni-hannover.de/en/studium/im-studium/organising-your-studies/rueckmeldung) | دانشگاه لایبنیتس هانوفر | 2026-12-21 | ✅ باز شد |
 | ۷ | [AStA – Fahrradwerkstatt](https://www.asta-hannover.de/angebote-beratung/fahrradwerkstaette) | AStA Hannover | 2026-12-21 | ✅ باز شد |
+| ۸ | [AStA – Semester ticket refunds and exemptions](https://www.asta-hannover.de/en/semester-ticket/refunds-exemptions) | AStA Hannover | 2026-12-21 | ✅ باز شد |
 
 ## ۷. تجربه دانشجویان (غیررسمی)
 

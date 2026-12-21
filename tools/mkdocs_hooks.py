@@ -1023,6 +1023,11 @@ def on_post_page(output, page, config, **kwargs):
     start, end = output.find('md-nav--primary'), output.find('md-sidebar--secondary')
     if start != -1 and end > start:
         output = output[:start] + _nav_look(output[start:end]) + output[end:]
+    # the «skip to content» link points at the page title's id; pages whose title is built by
+    # a hook (home, news list) have none, so the link went nowhere: give the first h1 that id
+    skip = re.search(r'<a href="#([^"]+)" class="md-skip"', output)
+    if skip and f'id="{skip.group(1)}"' not in output:
+        output = output.replace("<h1>", f'<h1 id="{skip.group(1)}">', 1)
     return output
 
 
