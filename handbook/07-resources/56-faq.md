@@ -115,6 +115,12 @@
 | ۱۵ | [Auswärtiges Amt](https://www.auswaertiges-amt.de/de/service/visa-und-aufenthalt/schengen-207786) | وزارت امور خارجه آلمان | 2026-12-18 | ✅ باز شد |
 | ۱۶ | [§ 19 BMG](https://www.gesetze-im-internet.de/bmg/__19.html) | متن قانون – وزارت دادگستری فدرال | 2026-12-21 | ✅ باز شد |
 | ۱۷ | [Zoll – Cash](https://www.zoll.de/EN/Private-individuals/Travel/Entering-Germany/Restrictions/Cash/cash_node.html) | گمرک آلمان (Zoll) | 2026-12-21 | ✅ باز شد |
+| ۱۸ | [§ 31 ZKG](https://www.gesetze-im-internet.de/zkg/__31.html) | gesetze-im-internet.de | 2026-12-21 | ✅ باز شد |
+| ۱۹ | [§ 355 BGB](https://www.gesetze-im-internet.de/bgb/__355.html) | gesetze-im-internet.de | 2026-12-21 | ✅ باز شد |
+| ۲۰ | [Legal Clinic](https://www.jura.uni-hannover.de/de/legalclinic) | jura.uni-hannover.de | 2026-12-21 | ✅ باز شد |
+| ۲۱ | [LUH – Beglaubigungsstelle](https://www.uni-hannover.de/universitaet/campus-stadt/beglaubigungsstelle) | uni-hannover.de | 2026-12-21 | ✅ باز شد |
+| ۲۲ | [شهر هانوفر – Verpflichtungserklärung](https://hannover.gov.de/buergerservice/dienstleistungen/verpflichtungserklaerung-abgeben-1322-0.html?myMedium=1) | hannover.gov.de | 2026-12-21 | ✅ باز شد |
+| ۲۳ | [§ 5 SGB V](https://www.gesetze-im-internet.de/sgb_5/__5.html) | gesetze-im-internet.de | 2026-12-21 | ✅ باز شد |
 
 ---
 

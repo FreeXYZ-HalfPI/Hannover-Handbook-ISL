@@ -55,6 +55,8 @@ td.nw { white-space: nowrap; direction: ltr; }
 .box.warning h3 { color: #92400e; }
 .box p { margin: 1pt 0; }
 img { max-width: 100%; height: auto; display: block; margin: 6pt auto; }
+/* the student map is wide: keep it short enough to sit under the intro instead of jumping to a new page */
+img[src$="hannover-student-map.svg"] { max-height: 90mm; width: auto; }
 .en-sub { display: block; font-size: 13pt; font-weight: 400; color: #4b5563; text-align: right; }
 .cover { page: cover; height: 297mm; box-sizing: border-box; padding: 60mm 22mm 0; background: linear-gradient(160deg, #1e3a8a 0%, #2563eb 100%); color: #fff; }
 .cover h1 { color: #fff; font-size: 30pt; line-height: 1.4; margin: 0 0 10pt; }

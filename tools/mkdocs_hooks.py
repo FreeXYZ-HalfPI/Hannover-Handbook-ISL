@@ -995,6 +995,24 @@ def _section_cards(html):
     return SECTION_LIST.sub(cards, html, count=1)
 
 
+def _drop_toc(html):
+    """Remove every <nav class="md-nav md-nav--secondary"> block (nested navs included)."""
+    tag = re.compile(r'<nav\b[^>]*md-nav--secondary[^>]*>')
+    while True:
+        m = tag.search(html)
+        if not m:
+            return html
+        depth, pos = 1, m.end()
+        while depth:
+            n = re.compile(r"<(/?)nav\b").search(html, pos)
+            if not n:
+                return html
+            depth += -1 if n.group(1) else 1
+            pos = n.end()
+        end = html.find(">", pos) + 1
+        html = html[:m.start()] + html[end:]
+
+
 def on_post_page(output, page, config, **kwargs):
     """Side menu and prev/next links: the German or English tail of a long title
     («— Anmeldung / Bürgeramt», «(Arriving in Hannover)») is marked so CSS can hide it."""
@@ -1025,6 +1043,10 @@ def on_post_page(output, page, config, **kwargs):
         output = output[:start] + _nav_look(output[start:end]) + output[end:]
     # the «skip to content» link points at the page title's id; pages whose title is built by
     # a hook (home, news list) have none, so the link went nowhere: give the first h1 that id
+    if page.file.src_uri == "README.md":
+        # the home page's headings are replaced by the hero, so its «On this page» lists (side
+        # column and mobile menu) would link to ids that do not exist: leave them out
+        output = _drop_toc(output)
     skip = re.search(r'<a href="#([^"]+)" class="md-skip"', output)
     if skip and f'id="{skip.group(1)}"' not in output:
         output = output.replace("<h1>", f'<h1 id="{skip.group(1)}">', 1)
