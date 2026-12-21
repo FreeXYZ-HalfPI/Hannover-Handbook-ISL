@@ -66,10 +66,10 @@
 | ۴ | [uni-assist – VPD](https://www.uni-assist.de/en/how-to-apply/plan-your-application/vpd/) | uni-assist | 2026-12-21 | ✅ باز شد |
 | ۵ | [uni-assist – FAQs](https://www.uni-assist.de/en/faqs/plan-your-application/) | uni-assist | 2026-12-21 | ✅ باز شد |
 | ۶ | [Assessment of higher education qualifications](https://www.anerkennung-in-deutschland.de/html/en/pro/assessment-higher-education-qualifications.php) | Anerkennung in Deutschland – دولت فدرال | 2026-12-21 | ✅ باز شد |
-| ۷ | [ZAB – Fees](https://zab.kmk.org/en/statement-comparability/fees) | KMK / ZAB | 2026-10-23 | ❌ سایت در روز دسترسی پاسخ نداد (چند بار بررسی شد) |
+| ۷ | [ZAB – Fees](https://zab.kmk.org/en/statement-comparability/fees) | KMK / ZAB | 2026-12-21 | ✅ باز شد |
 | ۸ | [uni-assist – Handling fees](https://www.uni-assist.de/en/how-to-apply/apply-online/pay-submit/) | uni-assist | 2026-12-21 | ✅ باز شد |
 | ۹ | [uni-assist.de](https://www.uni-assist.de/) | uni-assist | 2026-12-21 | ✅ باز شد |
-| ۱۰ | [zab.kmk.org](https://zab.kmk.org/) | KMK / ZAB | 2026-10-23 | ❌ سایت در روز دسترسی پاسخ نداد (چند بار بررسی شد) |
+| ۱۰ | [zab.kmk.org](https://zab.kmk.org/) | KMK / ZAB | 2026-12-21 | ✅ باز شد |
 | ۱۱ | [anabin](https://anabin.kmk.org/) | KMK | 2026-12-21 | ✅ باز شد |
 
 ## ۷. تجربه دانشجویان (غیررسمی)

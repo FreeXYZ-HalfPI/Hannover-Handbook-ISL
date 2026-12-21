@@ -54,7 +54,10 @@ def update_row(line, ok):
     urls = [u.rstrip(".,;:") for u in URL.findall(line)]
     if not urls or any(u not in ok for u in urls):
         return line, False
-    new = ACCESS.sub(TODAY, line, count=1)
+    # the access date is the last date in the row; a date inside the URL (e.g. a PDF named
+    # 2015-12-17_...) must stay as it is
+    last = list(ACCESS.finditer(line))[-1]
+    new = line[:last.start()] + TODAY + line[last.end():]
     return new, new != line
 
 
@@ -68,7 +71,7 @@ def refresh_pages(ok):
             lines.append(new)
             touched |= did
         body = "\n".join(lines)
-        dates = [d for line in lines if line.startswith("|") and ("✅" in line or "❌" in line) and "http" in line for d in ACCESS.findall(line)]
+        dates = [d for line in lines if line.startswith("|") and ("✅" in line or "❌" in line) and "http" in line for d in ACCESS.findall(line)[-1:]]
         if dates:
             newest = max(dates)
             body = ACCESSED.sub(lambda m: m.group(1) + newest, body, count=1)
