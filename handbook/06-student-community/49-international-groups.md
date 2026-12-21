@@ -16,7 +16,7 @@
 <!-- disclaimer:end -->
 
 > [!TIP]
-> **تاریخ آخرین بررسی:** 2026-10-23 · **بخش:** [بخش ۶ — جامعه دانشجویی و مشارکت اجتماعی](README.md) · **تاریخ دسترسی به منابع:** 2026-12-18 · **راهنما:** ⚠️ = نیازمند تأیید یا تکمیل؛ ℹ️ = نکته
+> **تاریخ آخرین بررسی:** 2026-10-23 · **بخش:** [بخش ۶ — جامعه دانشجویی و مشارکت اجتماعی](README.md) · **تاریخ دسترسی به منابع:** 2026-12-21 · **راهنما:** ⚠️ = نیازمند تأیید یا تکمیل؛ ℹ️ = نکته
 
 ## ۱. هدف
 
@@ -51,10 +51,10 @@
 
 | \# | منبع | ناشر | تاریخ دسترسی | نتیجه بررسی |
 |----|----|----|----|----|
-| ۱ | [Studentische Vereinigungen](https://www.uni-hannover.de/en/studium/im-studium/campusleben-und-engagement/gruppen-selbstverwaltung/studentische-vereinigungen) | دانشگاه لایبنیتس هانوفر | 2026-12-18 | ✅ باز شد |
-| ۲ | [LUH Study Checklist](https://www.uni-hannover.de/en/studium/im-studium/start-ins-studium/study-checklist) | دانشگاه لایبنیتس هانوفر | 2026-12-18 | ✅ باز شد |
-| ۳ | [Internationale Studierende](https://www.asta-hannover.de/angebote-beratung/internationale-studierende) | AStA Hannover | 2026-12-18 | ✅ باز شد |
-| ۴ | [Study Buddy Programme](https://www.uni-hannover.de/en/studium/im-studium/international/internationale-studierende/betreuungsangebote/study-buddy) | دانشگاه لایبنیتس هانوفر | 2026-12-18 | ✅ باز شد |
+| ۱ | [Studentische Vereinigungen](https://www.uni-hannover.de/en/studium/im-studium/campusleben-und-engagement/gruppen-selbstverwaltung/studentische-vereinigungen) | دانشگاه لایبنیتس هانوفر | 2026-12-21 | ✅ باز شد |
+| ۲ | [LUH Study Checklist](https://www.uni-hannover.de/en/studium/im-studium/start-ins-studium/study-checklist) | دانشگاه لایبنیتس هانوفر | 2026-12-21 | ✅ باز شد |
+| ۳ | [Internationale Studierende](https://www.asta-hannover.de/angebote-beratung/internationale-studierende) | AStA Hannover | 2026-12-21 | ✅ باز شد |
+| ۴ | [Study Buddy Programme](https://www.uni-hannover.de/en/studium/im-studium/international/internationale-studierende/betreuungsangebote/study-buddy) | دانشگاه لایبنیتس هانوفر | 2026-12-21 | ✅ باز شد |
 
 ## ۷. تجربه دانشجویان (غیررسمی)
 

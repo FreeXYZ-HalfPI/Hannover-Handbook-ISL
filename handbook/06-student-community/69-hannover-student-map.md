@@ -16,7 +16,7 @@
 <!-- disclaimer:end -->
 
 > [!TIP]
-> **تاریخ آخرین بررسی:** 2026-12-18 · **بخش:** [بخش ۶ — جامعه دانشجویی و مشارکت اجتماعی](README.md) · **تاریخ دسترسی به منابع:** 2026-12-18 · **راهنما:** ⚠️ = نیازمند تأیید یا تکمیل؛ ℹ️ = نکته
+> **تاریخ آخرین بررسی:** 2026-12-18 · **بخش:** [بخش ۶ — جامعه دانشجویی و مشارکت اجتماعی](README.md) · **تاریخ دسترسی به منابع:** 2026-12-21 · **راهنما:** ⚠️ = نیازمند تأیید یا تکمیل؛ ℹ️ = نکته
 
 ## ۱. هدف
 
@@ -107,15 +107,15 @@
 
 | \# | منبع | ناشر | تاریخ دسترسی | نتیجه بررسی |
 |----|----|----|----|----|
-| ۱ | [KroKuS – Offenes Sprachcafé](https://www.hannover.de/Kultur-Freizeit/Freizeit-Sport/Freizeiteinrichtungen/Freizeitheime-Stadtteilzentren/Stadtteilzentrum-KroKuS/Erwachsene-Familie/Kurse-und-st%C3%A4ndige-Angebote/Offenes-Sprachcaf%C3%A9) | شهر هانوفر | 2026-12-18 | ✅ باز شد |
-| ۲ | [Stadtbibliothek – Gesprächskreis Deutsch](https://www.hannover.de/Leben-in-der-Region-Hannover/Bildung/Bibliotheken-Archive/Stadtbibliothek-Hannover/Veranstaltungen/Gespr%C3%A4chskreis-Deutsch-f%C3%BCr-Migrantinnen-und-Migranten) | شهر هانوفر | 2026-12-18 | ✅ باز شد |
-| ۳ | [Freizeitheim Vahrenwald – Sprachcafé](https://www.hannover.de/Kultur-Freizeit/Freizeit-Sport/Freizeiteinrichtungen/Freizeitheime-Stadtteilzentren/Freizeitheim-Vahrenwald/Angebote/Offene-Gruppen/Sprachcafe-DaF-f%C3%BCr-Fortgeschrittene) | شهر هانوفر | 2026-12-18 | ✅ باز شد |
-| ۴ | [Sprengel Museum – Eintrittspreise](https://www.hannover.de/Kultur-Freizeit/Museen-Ausstellungen/Museumsf%C3%BChrer/Meldungen/Neues-von-den-hannoverschen-Museen/Sprengel-Museum-Neue-Eintrittspreise-ab-1.-September) | شهر هانوفر | 2026-12-18 | ✅ باز شد |
-| ۵ | [Kostenlos ins Museum](https://www.hannover.de/Kultur-Freizeit/Freizeit-Sport/Feste-Saisonales/Hannover-kostenlos/B%C3%BCcher,-Bilder,-Busstops/Kostenlos-ins-Museum) | شهر هانوفر | 2026-12-18 | ✅ باز شد |
-| ۶ | [Landesmuseum – Weitere Informationen zum Besuch](https://www.landesmuseum-hannover.de/wp-content/uploads/weitere-informationen-zum-besuch-landesmuseum-hannover.pdf) | Landesmuseum Hannover | 2026-12-18 | ✅ باز شد |
-| ۷ | [Neues Rathaus – Broschüre 2026](https://www.visit-hannover.com/content/download/416900/file/WEB-Brosch%C3%BCre-NeuesRathaus-2026-8Seiten_v01-06-Lektoriert.pdf) | Visit Hannover | 2026-12-18 | ✅ باز شد |
-| ۸ | [Herrenhäuser Gärten – Besucherinformationen](https://www.visit-hannover.com/Sehensw%C3%BCrdigkeiten-Stadttouren/Sehensw%C3%BCrdigkeiten/Die-Herrenh%C3%A4user-G%C3%A4rten/Besucher%C2%ADinformationen) | Visit Hannover | 2026-12-18 | ✅ باز شد |
-| ۹ | [Veranstaltungskalender](https://www.hannover.de/Veranstaltungskalender) | شهر هانوفر | 2026-12-18 | ✅ باز شد |
+| ۱ | [KroKuS – Offenes Sprachcafé](https://www.hannover.de/Kultur-Freizeit/Freizeit-Sport/Freizeiteinrichtungen/Freizeitheime-Stadtteilzentren/Stadtteilzentrum-KroKuS/Erwachsene-Familie/Kurse-und-st%C3%A4ndige-Angebote/Offenes-Sprachcaf%C3%A9) | شهر هانوفر | 2026-12-21 | ✅ باز شد |
+| ۲ | [Stadtbibliothek – Gesprächskreis Deutsch](https://www.hannover.de/Leben-in-der-Region-Hannover/Bildung/Bibliotheken-Archive/Stadtbibliothek-Hannover/Veranstaltungen/Gespr%C3%A4chskreis-Deutsch-f%C3%BCr-Migrantinnen-und-Migranten) | شهر هانوفر | 2026-12-21 | ✅ باز شد |
+| ۳ | [Freizeitheim Vahrenwald – Sprachcafé](https://www.hannover.de/Kultur-Freizeit/Freizeit-Sport/Freizeiteinrichtungen/Freizeitheime-Stadtteilzentren/Freizeitheim-Vahrenwald/Angebote/Offene-Gruppen/Sprachcafe-DaF-f%C3%BCr-Fortgeschrittene) | شهر هانوفر | 2026-12-21 | ✅ باز شد |
+| ۴ | [Sprengel Museum – Eintrittspreise](https://www.hannover.de/Kultur-Freizeit/Museen-Ausstellungen/Museumsf%C3%BChrer/Meldungen/Neues-von-den-hannoverschen-Museen/Sprengel-Museum-Neue-Eintrittspreise-ab-1.-September) | شهر هانوفر | 2026-12-21 | ✅ باز شد |
+| ۵ | [Kostenlos ins Museum](https://www.hannover.de/Kultur-Freizeit/Freizeit-Sport/Feste-Saisonales/Hannover-kostenlos/B%C3%BCcher,-Bilder,-Busstops/Kostenlos-ins-Museum) | شهر هانوفر | 2026-12-21 | ✅ باز شد |
+| ۶ | [Landesmuseum – Weitere Informationen zum Besuch](https://www.landesmuseum-hannover.de/wp-content/uploads/weitere-informationen-zum-besuch-landesmuseum-hannover.pdf) | Landesmuseum Hannover | 2026-12-21 | ✅ باز شد |
+| ۷ | [Neues Rathaus – Broschüre 2026](https://www.visit-hannover.com/content/download/416900/file/WEB-Brosch%C3%BCre-NeuesRathaus-2026-8Seiten_v01-06-Lektoriert.pdf) | Visit Hannover | 2026-12-21 | ✅ باز شد |
+| ۸ | [Herrenhäuser Gärten – Besucherinformationen](https://www.visit-hannover.com/Sehensw%C3%BCrdigkeiten-Stadttouren/Sehensw%C3%BCrdigkeiten/Die-Herrenh%C3%A4user-G%C3%A4rten/Besucher%C2%ADinformationen) | Visit Hannover | 2026-12-21 | ✅ باز شد |
+| ۹ | [Veranstaltungskalender](https://www.hannover.de/Veranstaltungskalender) | شهر هانوفر | 2026-12-21 | ✅ باز شد |
 
 ## ۷. تجربه دانشجویان (غیررسمی)
 

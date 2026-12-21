@@ -12,3 +12,12 @@ https://www.make-it-in-germany.com/
 https://www.gesetze-im-internet.de/
 https://www.daad.de/
 https://www.tiho-hannover.de/
+# German foreign-office sites answer curl with a bot challenge (HTTP 400, "enodia"); they open in a browser.
+# Confirmed working by hand in a browser on 2026-12-21. Check them locally: ALLOWLIST=0 bash tools/check_links.sh
+https://www.auswaertiges-amt.de/
+https://teheran.diplo.de/
+https://italien.diplo.de/
+https://luxemburg.diplo.de/
+https://managua.diplo.de/
+https://san-jose.diplo.de/
+https://vietnam.diplo.de/
