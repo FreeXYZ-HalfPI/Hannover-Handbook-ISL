@@ -6,7 +6,7 @@
 >
 > **قوانین، مبالغ، مهلت‌ها و روندهای اداری ممکن است هر زمان و بدون اطلاع قبلی تغییر کنند.** انجمن دانشجویان ایرانی دانشگاه لایبنیتس هانوفر (ISL) و نویسندگان این کتابچه **هیچ مسئولیتی** در قبال درستی، کامل بودن یا به‌روز بودن مطالب و پیامد استفاده از آن‌ها ندارند. پیش از هر اقدام، اطلاعات را از نهاد رسمی مسئول بپرسید؛ ملاک نهایی همیشه همان نهاد است.
 >
-> ### 🗓️ آخرین به‌روزرسانی این صفحه: ⁦2026-10-25⁩
+> ### 🗓️ آخرین به‌روزرسانی این صفحه: ⁦2026-12-29⁩
 >
 > از تغییرات بعدی باخبر شوید: [فهرست تغییرات (CHANGELOG)](../../CHANGELOG.md) · در GitHub روی **Watch** بزنید · [کانال تلگرام ISL](https://t.me/hannover_iranian_students)
 >
@@ -16,7 +16,7 @@
 <!-- disclaimer:end -->
 
 > [!TIP]
-> **تاریخ آخرین بررسی:** 2026-10-25 · **بخش:** [بخش ۱ — ورود به هانوفر و کارهای اولیه](README.md) · **تاریخ دسترسی به منابع:** 2026-12-21 · **راهنما:** ⚠️ = نیازمند تأیید یا تکمیل؛ ℹ️ = نکته
+> **تاریخ آخرین بررسی:** 2026-12-29 · **بخش:** [بخش ۱ — ورود به هانوفر و کارهای اولیه](README.md) · **تاریخ دسترسی به منابع:** 2026-12-21 · **راهنما:** ⚠️ = نیازمند تأیید یا تکمیل؛ ℹ️ = نکته
 
 ## ۱. هدف
 
@@ -41,7 +41,7 @@
 | مورد | الزامی / احتمالی | توضیح | منبع |
 |----|----|----|----|
 | بلیت تک‌سفره GVH | احتمالی | فقط پیش از فعال‌شدن بلیت ترم؛ فرودگاه در منطقه B؛ قیمت روز در ÜSTRA | [ÜSTRA](https://www.uestra.de/en/tickets-prices/tickets-and-subscriptions/) |
-| Deutschlandsemesterticket | الزامی (در هزینه ترم) | ۲۲۶٫۸۰ یورو از هزینه ترم زمستان ۲۰۲۶/۲۷ | [LUH – Re-registration](https://www.uni-hannover.de/en/studium/im-studium/organising-your-studies/rueckmeldung) |
+| Deutschlandsemesterticket | الزامی (در هزینه ترم) | ۲۲۶٫۸۰ یورو از هزینه ترم (زمستان ۲۰۲۶/۲۷ و تابستان ۲۰۲۷) | [LUH – Re-registration](https://www.uni-hannover.de/en/studium/im-studium/organising-your-studies/rueckmeldung) |
 | اقامت موقت | احتمالی | هاستل و مانند آن | [Studentenwerk](https://www.studentenwerk-hannover.de/en/wohnen/wohnungssuche) |
 | اعلام پول نقد به گمرک | احتمالی | فقط برای ۱۰٬۰۰۰ یورو یا بیشتر هنگام ورود از بیرون اتحادیه اروپا؛ رایگان | [Zoll – Cash](https://www.zoll.de/EN/Private-individuals/Travel/Entering-Germany/Restrictions/Cash/cash_node.html) |
 
@@ -64,7 +64,7 @@
 | ۶ | [Standortfinder](https://standortfinder.uni-hannover.de/) | دانشگاه لایبنیتس هانوفر | 2026-12-21 | ✅ باز شد |
 | ۷ | [LUH Study Checklist](https://www.uni-hannover.de/en/studium/im-studium/start-ins-studium/study-checklist) | دانشگاه لایبنیتس هانوفر | 2026-12-21 | ✅ باز شد |
 | ۸ | [Studentenwerk – Housing search](https://www.studentenwerk-hannover.de/en/wohnen/wohnungssuche) | Studentenwerk Hannover | 2026-12-21 | ✅ باز شد |
-| ۹ | [LUH – Re-registration](https://www.uni-hannover.de/en/studium/im-studium/organising-your-studies/rueckmeldung) | دانشگاه لایبنیتس هانوفر | 2026-12-21 | ✅ باز شد |
+| ۹ | [LUH – Re-registration](https://www.uni-hannover.de/en/studium/im-studium/organising-your-studies/rueckmeldung) | دانشگاه لایبنیتس هانوفر | 2026-12-29 | ✅ باز شد |
 | ۱۰ | [uestra.de (GVH)](https://www.uestra.de/) | ÜSTRA | 2026-12-21 | ✅ باز شد |
 | ۱۱ | [Zoll – Cash](https://www.zoll.de/EN/Private-individuals/Travel/Entering-Germany/Restrictions/Cash/cash_node.html) | گمرک آلمان (Zoll) | 2026-12-21 | ✅ باز شد |
 

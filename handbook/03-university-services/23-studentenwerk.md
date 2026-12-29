@@ -6,7 +6,7 @@
 >
 > **قوانین، مبالغ، مهلت‌ها و روندهای اداری ممکن است هر زمان و بدون اطلاع قبلی تغییر کنند.** انجمن دانشجویان ایرانی دانشگاه لایبنیتس هانوفر (ISL) و نویسندگان این کتابچه **هیچ مسئولیتی** در قبال درستی، کامل بودن یا به‌روز بودن مطالب و پیامد استفاده از آن‌ها ندارند. پیش از هر اقدام، اطلاعات را از نهاد رسمی مسئول بپرسید؛ ملاک نهایی همیشه همان نهاد است.
 >
-> ### 🗓️ آخرین به‌روزرسانی این صفحه: ⁦2026-10-23⁩
+> ### 🗓️ آخرین به‌روزرسانی این صفحه: ⁦2026-12-29⁩
 >
 > از تغییرات بعدی باخبر شوید: [فهرست تغییرات (CHANGELOG)](../../CHANGELOG.md) · در GitHub روی **Watch** بزنید · [کانال تلگرام ISL](https://t.me/hannover_iranian_students)
 >
@@ -16,11 +16,11 @@
 <!-- disclaimer:end -->
 
 > [!TIP]
-> **تاریخ آخرین بررسی:** 2026-10-23 · **بخش:** [بخش ۳ — خدمات و نهادهای دانشگاه](README.md) · **تاریخ دسترسی به منابع:** 2026-12-21 · **راهنما:** ⚠️ = نیازمند تأیید یا تکمیل؛ ℹ️ = نکته
+> **تاریخ آخرین بررسی:** 2026-12-29 · **بخش:** [بخش ۳ — خدمات و نهادهای دانشگاه](README.md) · **تاریخ دسترسی به منابع:** 2026-12-21 · **راهنما:** ⚠️ = نیازمند تأیید یا تکمیل؛ ℹ️ = نکته
 
 ## ۱. هدف
 
-**Studentenwerk Hannover** (خدمات رفاهی دانشجویان) سازمانی مستقل از دانشگاه است که خوابگاه‌ها، غذاخوری‌ها، مشاوره اجتماعی و BAföG را اداره می‌کند. بخشی از هزینه ترم شما (۱۳۰ یورو) به آن پرداخت می‌شود ([LUH – Re-registration](https://www.uni-hannover.de/en/studium/im-studium/organising-your-studies/rueckmeldung)).
+**Studentenwerk Hannover** (خدمات رفاهی دانشجویان) سازمانی مستقل از دانشگاه است که خوابگاه‌ها، غذاخوری‌ها، مشاوره اجتماعی و BAföG را اداره می‌کند. بخشی از هزینه ترم شما (از تابستان ۲۰۲۷: ۱۵۵ یورو) به آن پرداخت می‌شود ([LUH – Re-registration](https://www.uni-hannover.de/en/studium/im-studium/organising-your-studies/rueckmeldung)).
 
 ## ۲. چه کسی به آن نیاز دارد؟
 
@@ -38,7 +38,7 @@
 
 | مورد | الزامی / احتمالی | توضیح | منبع |
 |----|----|----|----|
-| سهم Studentenwerk | الزامی | ۱۳۰ یورو در هر ترم، جزو هزینه ترم | [LUH](https://www.uni-hannover.de/en/studium/im-studium/organising-your-studies/rueckmeldung) |
+| سهم Studentenwerk | الزامی | ۱۵۵ یورو در هر ترم از تابستان ۲۰۲۷ (زمستان ۲۰۲۶/۲۷: ۱۳۰ یورو)، جزو هزینه ترم | [LUH](https://www.uni-hannover.de/en/studium/im-studium/organising-your-studies/rueckmeldung) |
 | گواهی اشتغال به تحصیل | احتمالی | برای خوابگاه و برخی خدمات | [LUH – Housing](https://www.uni-hannover.de/en/universitaet/campus-und-stadt/housing) |
 
 ## ۵. نهاد مسئول
@@ -54,7 +54,7 @@
 
 | \# | منبع | ناشر | تاریخ دسترسی | نتیجه بررسی |
 |----|----|----|----|----|
-| ۱ | [LUH – Re-registration](https://www.uni-hannover.de/en/studium/im-studium/organising-your-studies/rueckmeldung) | دانشگاه لایبنیتس هانوفر | 2026-12-21 | ✅ باز شد |
+| ۱ | [LUH – Re-registration](https://www.uni-hannover.de/en/studium/im-studium/organising-your-studies/rueckmeldung) | دانشگاه لایبنیتس هانوفر | 2026-12-29 | ✅ باز شد |
 | ۲ | [LUH – Housing](https://www.uni-hannover.de/en/universitaet/campus-und-stadt/housing) | دانشگاه لایبنیتس هانوفر | 2026-12-21 | ✅ باز شد |
 | ۳ | [LUH Study Checklist](https://www.uni-hannover.de/en/studium/im-studium/start-ins-studium/study-checklist) | دانشگاه لایبنیتس هانوفر | 2026-12-21 | ✅ باز شد |
 | ۴ | [stwh-portal.de](https://stwh-portal.de/terminreservierung-soziales/) | Studentenwerk Hannover | 2026-12-21 | ✅ باز شد |

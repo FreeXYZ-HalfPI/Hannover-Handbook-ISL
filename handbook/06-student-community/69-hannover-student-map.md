@@ -6,7 +6,7 @@
 >
 > **قوانین، مبالغ، مهلت‌ها و روندهای اداری ممکن است هر زمان و بدون اطلاع قبلی تغییر کنند.** انجمن دانشجویان ایرانی دانشگاه لایبنیتس هانوفر (ISL) و نویسندگان این کتابچه **هیچ مسئولیتی** در قبال درستی، کامل بودن یا به‌روز بودن مطالب و پیامد استفاده از آن‌ها ندارند. پیش از هر اقدام، اطلاعات را از نهاد رسمی مسئول بپرسید؛ ملاک نهایی همیشه همان نهاد است.
 >
-> ### 🗓️ آخرین به‌روزرسانی این صفحه: ⁦2026-12-18⁩
+> ### 🗓️ آخرین به‌روزرسانی این صفحه: ⁦2026-12-29⁩
 >
 > از تغییرات بعدی باخبر شوید: [فهرست تغییرات (CHANGELOG)](../../CHANGELOG.md) · در GitHub روی **Watch** بزنید · [کانال تلگرام ISL](https://t.me/hannover_iranian_students)
 >
@@ -16,7 +16,7 @@
 <!-- disclaimer:end -->
 
 > [!TIP]
-> **تاریخ آخرین بررسی:** 2026-12-18 · **بخش:** [بخش ۶ — جامعه دانشجویی و مشارکت اجتماعی](README.md) · **تاریخ دسترسی به منابع:** 2026-12-21 · **راهنما:** ⚠️ = نیازمند تأیید یا تکمیل؛ ℹ️ = نکته
+> **تاریخ آخرین بررسی:** 2026-12-29 · **بخش:** [بخش ۶ — جامعه دانشجویی و مشارکت اجتماعی](README.md) · **تاریخ دسترسی به منابع:** 2026-12-21 · **راهنما:** ⚠️ = نیازمند تأیید یا تکمیل؛ ℹ️ = نکته
 
 ## ۱. هدف
 
@@ -74,10 +74,10 @@
 11. 🔵 **Freizeitheim Linden** — خانه محله در Linden؛ گروه‌ها، کلاس‌ها و رویدادهای محله — برنامه را در سایت ببینید.
     - **هزینه:** بسته به برنامه · [Google Maps](https://www.google.com/maps/search/?api=1&query=Freizeitheim+Linden+Hannover)
 
-12. 🔵 **Freizeitheim Vahrenwald — Sprachcafé** — کافه زبان DaF: سطح پیشرفته چهارشنبه ۱۱:۳۰ تا ۱۳:۳۰، سطح مبتدی پنج‌شنبه؛ ثبت‌نام با ایمیل. نشانی: Vahrenwalder Str. 92.
+12. 🔵 **Freizeitheim Vahrenwald — Sprachcafé** — کافه زبان DaF: سطح پیشرفته چهارشنبه ۱۱:۳۰ تا ۱۳:۳۰، سطح مبتدی پنج‌شنبه؛ ثبت‌نام با ایمیل. ⚠️ این زمان‌ها برای ۲۰۲۶ است؛ زمان‌های ۲۰۲۷ را بپرسید. نشانی: Vahrenwalder Str. 92.
     - **هزینه:** رایگان (طبق تقویم شهر) · [Google Maps](https://www.google.com/maps/search/?api=1&query=Freizeitheim+Vahrenwald+Hannover+Vahrenwalder+Stra%C3%9Fe+92)
 
-13. 🔵 **KroKuS (Kronsberg) — کافه زبان باز** — Offenes Sprachcafé چهارشنبه ۱۵:۳۰ تا ۱۷:۰۰، بدون ثبت‌نام؛ نه در تعطیلات و ایام تعطیل. نشانی: Thie 6.
+13. 🔵 **KroKuS (Kronsberg) — کافه زبان باز** — Offenes Sprachcafé چهارشنبه ۱۵:۳۰ تا ۱۷:۰۰، بدون ثبت‌نام؛ نه در تعطیلات و ایام تعطیل. ⚠️ این زمان‌ها برای ۲۰۲۶ است؛ زمان‌های ۲۰۲۷ را بپرسید. نشانی: Thie 6.
     - **هزینه:** رایگان · [Google Maps](https://www.google.com/maps/search/?api=1&query=KroKuS+Stadtteilzentrum+Thie+6+Hannover)
 
 ℹ️ «کافه زبان» (Sprachcafé) جایی رایگان یا ارزان برای تمرین گفتار آلمانی است؛ شما و ساکنان محلی با هم حرف می‌زنید، لازم نیست آلمانی‌تان خوب باشد.
@@ -107,9 +107,9 @@
 
 | \# | منبع | ناشر | تاریخ دسترسی | نتیجه بررسی |
 |----|----|----|----|----|
-| ۱ | [KroKuS – Offenes Sprachcafé](https://www.hannover.de/Kultur-Freizeit/Freizeit-Sport/Freizeiteinrichtungen/Freizeitheime-Stadtteilzentren/Stadtteilzentrum-KroKuS/Erwachsene-Familie/Kurse-und-st%C3%A4ndige-Angebote/Offenes-Sprachcaf%C3%A9) | شهر هانوفر | 2026-12-21 | ✅ باز شد |
+| ۱ | [Stadtteilzentrum KroKuS](https://www.hannover.de/Kultur-Freizeit/Freizeit-Sport/Freizeiteinrichtungen/Freizeitheime-Stadtteilzentren/Stadtteilzentrum-KroKuS) | شهر هانوفر | 2026-12-29 | ✅ باز شد (صفحه مرکز؛ صفحه قبلی کافه زبان حالا ورود با رمز می‌خواهد) |
 | ۲ | [Stadtbibliothek – Gesprächskreis Deutsch](https://www.hannover.de/Leben-in-der-Region-Hannover/Bildung/Bibliotheken-Archive/Stadtbibliothek-Hannover/Veranstaltungen/Gespr%C3%A4chskreis-Deutsch-f%C3%BCr-Migrantinnen-und-Migranten) | شهر هانوفر | 2026-12-21 | ✅ باز شد |
-| ۳ | [Freizeitheim Vahrenwald – Sprachcafé](https://www.hannover.de/Kultur-Freizeit/Freizeit-Sport/Freizeiteinrichtungen/Freizeitheime-Stadtteilzentren/Freizeitheim-Vahrenwald/Angebote/Offene-Gruppen/Sprachcafe-DaF-f%C3%BCr-Fortgeschrittene) | شهر هانوفر | 2026-12-21 | ✅ باز شد |
+| ۳ | [Freizeitheim Vahrenwald – Offene Gruppen](https://www.hannover.de/Kultur-Freizeit/Freizeit-Sport/Freizeiteinrichtungen/Freizeitheime-Stadtteilzentren/Freizeitheim-Vahrenwald/Begegnungen-Offene-Gruppen) | شهر هانوفر | 2026-12-29 | ✅ باز شد (صفحه مرکز؛ صفحه قبلی کافه زبان حالا ورود با رمز می‌خواهد) |
 | ۴ | [Sprengel Museum – Eintrittspreise](https://www.hannover.de/Kultur-Freizeit/Museen-Ausstellungen/Museumsf%C3%BChrer/Meldungen/Neues-von-den-hannoverschen-Museen/Sprengel-Museum-Neue-Eintrittspreise-ab-1.-September) | شهر هانوفر | 2026-12-21 | ✅ باز شد |
 | ۵ | [Kostenlos ins Museum](https://www.hannover.de/Kultur-Freizeit/Freizeit-Sport/Feste-Saisonales/Hannover-kostenlos/B%C3%BCcher,-Bilder,-Busstops/Kostenlos-ins-Museum) | شهر هانوفر | 2026-12-21 | ✅ باز شد |
 | ۶ | [Landesmuseum – Weitere Informationen zum Besuch](https://www.landesmuseum-hannover.de/wp-content/uploads/weitere-informationen-zum-besuch-landesmuseum-hannover.pdf) | Landesmuseum Hannover | 2026-12-21 | ✅ باز شد |

@@ -6,7 +6,7 @@
 >
 > **قوانین، مبالغ، مهلت‌ها و روندهای اداری ممکن است هر زمان و بدون اطلاع قبلی تغییر کنند.** انجمن دانشجویان ایرانی دانشگاه لایبنیتس هانوفر (ISL) و نویسندگان این کتابچه **هیچ مسئولیتی** در قبال درستی، کامل بودن یا به‌روز بودن مطالب و پیامد استفاده از آن‌ها ندارند. پیش از هر اقدام، اطلاعات را از نهاد رسمی مسئول بپرسید؛ ملاک نهایی همیشه همان نهاد است.
 >
-> ### 🗓️ آخرین به‌روزرسانی این صفحه: ⁦2026-11-10⁩
+> ### 🗓️ آخرین به‌روزرسانی این صفحه: ⁦2026-12-29⁩
 >
 > از تغییرات بعدی باخبر شوید: [فهرست تغییرات (CHANGELOG)](../../CHANGELOG.md) · در GitHub روی **Watch** بزنید · [کانال تلگرام ISL](https://t.me/hannover_iranian_students)
 >
@@ -16,7 +16,7 @@
 <!-- disclaimer:end -->
 
 > [!TIP]
-> **تاریخ آخرین بررسی:** 2026-11-10 · **بخش:** [بخش ۴ — زندگی روزمره در هانوفر](README.md) · **تاریخ دسترسی به منابع:** 2026-12-21 · **راهنما:** ⚠️ = نیازمند تأیید یا تکمیل؛ ℹ️ = نکته
+> **تاریخ آخرین بررسی:** 2026-12-29 · **بخش:** [بخش ۴ — زندگی روزمره در هانوفر](README.md) · **تاریخ دسترسی به منابع:** 2026-12-21 · **راهنما:** ⚠️ = نیازمند تأیید یا تکمیل؛ ℹ️ = نکته
 
 ## ۱. هدف
 
@@ -45,7 +45,7 @@
 
 | مورد | الزامی / احتمالی | توضیح | منبع |
 |----|----|----|----|
-| Deutschlandsemesterticket | الزامی | ۲۲۶٫۸۰ یورو، جزو هزینه ترم زمستان ۲۰۲۶/۲۷ | [LUH](https://www.uni-hannover.de/en/studium/im-studium/organising-your-studies/rueckmeldung) |
+| Deutschlandsemesterticket | الزامی | ۲۲۶٫۸۰ یورو، جزو هزینه ترم (زمستان ۲۰۲۶/۲۷ و تابستان ۲۰۲۷) | [LUH](https://www.uni-hannover.de/en/studium/im-studium/organising-your-studies/rueckmeldung) |
 | بلیت قطار راه دور | احتمالی | جداگانه خریداری می‌شود. | [AStA](https://www.asta-hannover.de/semesterticket) |
 | مدارک بازپرداخت | احتمالی | Learning Agreement یا مدرک کارآموزی | [AStA](https://www.asta-hannover.de/en/semester-ticket/refunds-exemptions) |
 
@@ -67,7 +67,7 @@
 | ۳ | [AStA – Semester ticket](https://www.asta-hannover.de/en/semester-ticket) | AStA Hannover | 2026-12-21 | ✅ باز شد (نشانی قبلی ۴۰۴ می‌داد) |
 | ۴ | [AStA – پرتال درخواست صندوق سختی](https://staff.asta-hannover.de/) | AStA Hannover | 2026-12-21 | ✅ باز شد |
 | ۵ | [uestra.de (GVH)](https://www.uestra.de/) | ÜSTRA | 2026-12-21 | ✅ باز شد |
-| ۶ | [LUH – Re-registration](https://www.uni-hannover.de/en/studium/im-studium/organising-your-studies/rueckmeldung) | دانشگاه لایبنیتس هانوفر | 2026-12-21 | ✅ باز شد |
+| ۶ | [LUH – Re-registration](https://www.uni-hannover.de/en/studium/im-studium/organising-your-studies/rueckmeldung) | دانشگاه لایبنیتس هانوفر | 2026-12-29 | ✅ باز شد |
 | ۷ | [AStA – Fahrradwerkstatt](https://www.asta-hannover.de/angebote-beratung/fahrradwerkstaette) | AStA Hannover | 2026-12-21 | ✅ باز شد |
 | ۸ | [AStA – Semester ticket refunds and exemptions](https://www.asta-hannover.de/en/semester-ticket/refunds-exemptions) | AStA Hannover | 2026-12-21 | ✅ باز شد |
 
