@@ -6,7 +6,7 @@
 >
 > **قوانین، مبالغ، مهلت‌ها و روندهای اداری ممکن است هر زمان و بدون اطلاع قبلی تغییر کنند.** انجمن دانشجویان ایرانی دانشگاه لایبنیتس هانوفر (ISL) و نویسندگان این کتابچه **هیچ مسئولیتی** در قبال درستی، کامل بودن یا به‌روز بودن مطالب و پیامد استفاده از آن‌ها ندارند. پیش از هر اقدام، اطلاعات را از نهاد رسمی مسئول بپرسید؛ ملاک نهایی همیشه همان نهاد است.
 >
-> ### 🗓️ آخرین به‌روزرسانی این صفحه: ⁦2026-10-25⁩
+> ### 🗓️ آخرین به‌روزرسانی این صفحه: ⁦2026-12-29⁩
 >
 > از تغییرات بعدی باخبر شوید: [فهرست تغییرات (CHANGELOG)](../../CHANGELOG.md) · در GitHub روی **Watch** بزنید · [کانال تلگرام ISL](https://t.me/hannover_iranian_students)
 >
@@ -16,7 +16,7 @@
 <!-- disclaimer:end -->
 
 > [!TIP]
-> **تاریخ آخرین بررسی:** 2026-10-25 · **بخش:** [بخش ۷ — منابع و پیوست‌ها](README.md) · **تاریخ دسترسی به منابع:** 2026-12-21 · **راهنما:** ⚠️ = نیازمند تأیید یا تکمیل؛ ℹ️ = نکته
+> **تاریخ آخرین بررسی:** 2026-12-29 · **بخش:** [بخش ۷ — منابع و پیوست‌ها](README.md) · **تاریخ دسترسی به منابع:** 2026-12-21 · **راهنما:** ⚠️ = نیازمند تأیید یا تکمیل؛ ℹ️ = نکته
 
 ## ۱. هدف
 
@@ -34,11 +34,11 @@
 
 **از ایران نوبت ویزا چطور بگیرم؟** از طریق فهرست‌های انتظار TLScontact که از ۱۵ ژوئیه ۲۰۲۶ باز شده‌اند؛ برای کارشناسی، ارشد و دکتری، و Studienkolleg فهرست‌های جداگانه وجود دارد ([سفارت آلمان در تهران](https://teheran.diplo.de/ir-de/02-service/2403868-2403868)). ← [۲. قبل از ورود به هانوفر](../01-arriving-in-hannover/02-before-arrival-visa.md)
 
-**هزینه ترم چقدر است؟** ۴۵۳٫۱۶ یورو برای ترم زمستان ۲۰۲۶/۲۷، شامل بلیت ترم ([LUH](https://www.uni-hannover.de/en/studium/im-studium/organising-your-studies/rueckmeldung)). ← [۱۳. پرداخت هزینه ترم و دریافت کارت دانشجویی](../02-starting-your-studies/13-semester-fee-leibnizcard.md)
+**هزینه ترم چقدر است؟** ۴۷۸٫۱۶ یورو برای ترم تابستان ۲۰۲۷ (زمستان ۲۰۲۶/۲۷: ۴۵۳٫۱۶ یورو)، شامل بلیت ترم ([LUH](https://www.uni-hannover.de/en/studium/im-studium/organising-your-studies/rueckmeldung)). ← [۱۳. پرداخت هزینه ترم و دریافت کارت دانشجویی](../02-starting-your-studies/13-semester-fee-leibnizcard.md)
 
 **دانشگاه شهریه دارد؟** جز هزینه ترم شهریه‌ای ندارد؛ فقط اگر «اعتبار تحصیلی» تمام شود (معمولاً پس از ۱۲ ترم در کارشناسی)، ۵۰۰ یورو در هر ترم شهریه تحصیل طولانی‌مدت گرفته می‌شود ([LUH – Studienkosten](https://www.uni-hannover.de/studium/finanzierung-foerderung/studienkosten)). ← [۱۳. پرداخت هزینه ترم و دریافت کارت دانشجویی](../02-starting-your-studies/13-semester-fee-leibnizcard.md)
 
-**بیمه درمانی ماهانه چقدر است؟** حدود ۱۴۶ تا ۱۵۱ یورو برای بیمه دولتی دانشجویی در ۲۰۲۶ ([BARMER](https://www.barmer.de/unsere-leistungen/beitraege-tarife/krankenversicherung-studierende)). ← [۷. بیمه درمانی](../01-arriving-in-hannover/07-health-insurance.md)
+**بیمه درمانی ماهانه چقدر است؟** از ۱ ژانویه ۲۰۲۷ مثلاً در TK: ۱۴۱٫۱۶ یورو (زیر ۲۳ سال، بدون فرزند) یا ۱۴۸٫۸۶ یورو (۲۳ سال و بالاتر، بدون فرزند) ([TK](https://www.tk.de/techniker/versicherung/gut-versichert-in-jeder-lebenslage/versichert-als-studierende/beitrag-studierende-2131472))؛ صندوق‌های دولتی دیگر کمی فرق دارند. ← [۷. بیمه درمانی](../01-arriving-in-hannover/07-health-insurance.md)
 
 **چقدر می‌توانم کار کنم؟** دانشجویان غیراروپایی: ۱۴۰ روز کامل یا ۲۸۰ نیم‌روز در سال؛ کار دستیار دانشجویی (فعالیت جانبی دانشجویی) از این سقف کم نمی‌شود ([§ 16b AufenthG](https://www.gesetze-im-internet.de/aufenthg_2004/__16b.html)). ← [۴۰. کار دانشجویی](../05-work-finance-career/40-student-jobs.md)
 
@@ -80,7 +80,7 @@
 
 **می‌خواهم پدر و مادرم را برای دیدار دعوت کنم.** تعهدنامه (Verpflichtungserklärung) در Ausländerbehörde، ۲۹ یورو ([شهر هانوفر](https://hannover.gov.de/buergerservice/dienstleistungen/verpflichtungserklaerung-abgeben-1322-0.html?myMedium=1)). ← [۱۱. خانواده](../01-arriving-in-hannover/11-family-reunification.md)
 
-**۳۰ ساله می‌شوم؛ بیمه دانشجویی‌ام چه می‌شود؟** بیمه اجباری دانشجویی حداکثر تا پایان ۳۰ سالگی است ([§ 5 SGB V](https://www.gesetze-im-internet.de/sgb_5/__5.html)). از صندوق بیمه زودتر بپرسید. ← [۷. بیمه درمانی](../01-arriving-in-hannover/07-health-insurance.md)
+**۳۰ ساله می‌شوم؛ بیمه دانشجویی‌ام چه می‌شود؟** بیمه اجباری دانشجویی با پایان ترمی تمام می‌شود که در آن ۳۰ ساله می‌شوید؛ فقط با دلیل پذیرفته‌شده تمدید می‌شود ([§ 190 Abs. 9 SGB V](https://www.gesetze-im-internet.de/sgb_5/__190.html)؛ [§ 5 SGB V](https://www.gesetze-im-internet.de/sgb_5/__5.html)). از صندوق بیمه زودتر بپرسید. ← [۷. بیمه درمانی](../01-arriving-in-hannover/07-health-insurance.md)
 
 **دیر به دکتر رسیدم؛ گواهی بیماری عقب‌تر می‌دهند؟** فقط استثنائاً و معمولاً تا سه روز. ← [۳۳. پزشک](../04-everyday-life/33-doctor-pharmacy.md)
 
@@ -101,9 +101,9 @@
 | ۱ | [Studentenwerk](https://www.studentenwerk-hannover.de/en/international-students/first-steps-in-germany) | Studentenwerk Hannover | 2026-12-21 | ✅ باز شد |
 | ۲ | [hannover.gov.de](https://hannover.gov.de/buergerservice/dienstleistungen/anmeldung-einer-wohnung-zuzug-nach-hannover-900000016-0.html?myMedium=1) | شهر هانوفر | 2026-12-21 | ✅ باز شد |
 | ۳ | [سفارت آلمان در تهران](https://teheran.diplo.de/ir-de/02-service/2403868-2403868) | وزارت امور خارجه آلمان | 2026-12-18 | ✅ باز شد |
-| ۴ | [LUH](https://www.uni-hannover.de/en/studium/im-studium/organising-your-studies/rueckmeldung) | دانشگاه لایبنیتس هانوفر | 2026-12-21 | ✅ باز شد |
+| ۴ | [LUH](https://www.uni-hannover.de/en/studium/im-studium/organising-your-studies/rueckmeldung) | دانشگاه لایبنیتس هانوفر | 2026-12-29 | ✅ باز شد |
 | ۵ | [LUH – Studienkosten](https://www.uni-hannover.de/studium/finanzierung-foerderung/studienkosten) | دانشگاه لایبنیتس هانوفر | 2026-12-21 | ✅ باز شد |
-| ۶ | [BARMER](https://www.barmer.de/unsere-leistungen/beitraege-tarife/krankenversicherung-studierende) | BARMER (صندوق بیمه) | 2026-12-21 | ✅ باز شد |
+| ۶ | [TK](https://www.tk.de/techniker/versicherung/gut-versichert-in-jeder-lebenslage/versichert-als-studierende/beitrag-studierende-2131472) | TK (صندوق بیمه) | 2026-12-29 | ✅ باز شد |
 | ۷ | [§ 16b AufenthG](https://www.gesetze-im-internet.de/aufenthg_2004/__16b.html) | متن قانون – وزارت دادگستری فدرال | 2026-12-21 | ✅ باز شد |
 | ۸ | [§ 81 AufenthG](https://www.gesetze-im-internet.de/aufenthg_2004/__81.html) | متن قانون – وزارت دادگستری فدرال | 2026-12-21 | ✅ باز شد |
 | ۹ | [LUH Study Checklist](https://www.uni-hannover.de/en/studium/im-studium/start-ins-studium/study-checklist) | دانشگاه لایبنیتس هانوفر | 2026-12-21 | ✅ باز شد |
@@ -121,6 +121,7 @@
 | ۲۱ | [LUH – Beglaubigungsstelle](https://www.uni-hannover.de/universitaet/campus-stadt/beglaubigungsstelle) | uni-hannover.de | 2026-12-21 | ✅ باز شد |
 | ۲۲ | [شهر هانوفر – Verpflichtungserklärung](https://hannover.gov.de/buergerservice/dienstleistungen/verpflichtungserklaerung-abgeben-1322-0.html?myMedium=1) | hannover.gov.de | 2026-12-21 | ✅ باز شد |
 | ۲۳ | [§ 5 SGB V](https://www.gesetze-im-internet.de/sgb_5/__5.html) | gesetze-im-internet.de | 2026-12-21 | ✅ باز شد |
+| ۲۴ | [§ 190 Abs. 9 SGB V](https://www.gesetze-im-internet.de/sgb_5/__190.html) | متن قانون – وزارت دادگستری فدرال | 2026-12-29 | ✅ باز شد |
 
 ---
 

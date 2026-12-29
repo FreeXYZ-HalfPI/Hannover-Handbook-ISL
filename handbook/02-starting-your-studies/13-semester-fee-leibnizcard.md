@@ -6,7 +6,7 @@
 >
 > **قوانین، مبالغ، مهلت‌ها و روندهای اداری ممکن است هر زمان و بدون اطلاع قبلی تغییر کنند.** انجمن دانشجویان ایرانی دانشگاه لایبنیتس هانوفر (ISL) و نویسندگان این کتابچه **هیچ مسئولیتی** در قبال درستی، کامل بودن یا به‌روز بودن مطالب و پیامد استفاده از آن‌ها ندارند. پیش از هر اقدام، اطلاعات را از نهاد رسمی مسئول بپرسید؛ ملاک نهایی همیشه همان نهاد است.
 >
-> ### 🗓️ آخرین به‌روزرسانی این صفحه: ⁦2026-10-25⁩
+> ### 🗓️ آخرین به‌روزرسانی این صفحه: ⁦2026-12-29⁩
 >
 > از تغییرات بعدی باخبر شوید: [فهرست تغییرات (CHANGELOG)](../../CHANGELOG.md) · در GitHub روی **Watch** بزنید · [کانال تلگرام ISL](https://t.me/hannover_iranian_students)
 >
@@ -16,7 +16,7 @@
 <!-- disclaimer:end -->
 
 > [!TIP]
-> **تاریخ آخرین بررسی:** 2026-10-25 · **بخش:** [بخش ۲ — شروع تحصیل در دانشگاه لایبنیتس](README.md) · **تاریخ دسترسی به منابع:** 2026-12-21 · **راهنما:** ⚠️ = نیازمند تأیید یا تکمیل؛ ℹ️ = نکته
+> **تاریخ آخرین بررسی:** 2026-12-29 · **بخش:** [بخش ۲ — شروع تحصیل در دانشگاه لایبنیتس](README.md) · **تاریخ دسترسی به منابع:** 2026-12-21 · **راهنما:** ⚠️ = نیازمند تأیید یا تکمیل؛ ℹ️ = نکته
 
 ## ۱. هدف
 
@@ -31,7 +31,7 @@
 1.  **ترم اول:** از شماره مرجع (Verwendungszweck) ذکرشده در نامه پذیرش استفاده کنید ([LUH – Re-registration](https://www.uni-hannover.de/en/studium/im-studium/organising-your-studies/rueckmeldung)).
 2.  **ترم‌های بعد:** با نام کاربری IdM وارد پرتال شوید و در بخش «My Account Balance» مبلغ و شماره مرجع را ببینید ([LUH – Re-registration](https://www.uni-hannover.de/en/studium/im-studium/organising-your-studies/rueckmeldung)).
 3.  مبلغ کامل را به این حساب واریز کنید: Stiftung Gottfried Wilhelm Leibniz Universität Hannover · IBAN: DE51 2505 0000 0151 8129 06 · BIC: NOLADE2HXXX ([LUH – Re-registration](https://www.uni-hannover.de/en/studium/im-studium/organising-your-studies/rueckmeldung)).
-4.  **شماره مرجع ترم زمستان ۲۰۲۶/۲۷:** برای شماره دانشجویی هفت‌رقمی «26200» + شماره + «7» و برای شماره هشت‌رقمی «2620» + شماره + «7» ([LUH – Re-registration](https://www.uni-hannover.de/en/studium/im-studium/organising-your-studies/rueckmeldung)). ℹ️ این پیشوند هر ترم تغییر می‌کند.
+4.  **شماره مرجع ترم تابستان ۲۰۲۷:** برای شماره دانشجویی هفت‌رقمی «27100» + شماره + «7» و برای شماره هشت‌رقمی «2710» + شماره + «7» ([LUH – Re-registration](https://www.uni-hannover.de/en/studium/im-studium/organising-your-studies/rueckmeldung)). ℹ️ این پیشوند هر ترم تغییر می‌کند.
 5.  تا یک هفته طول می‌کشد تا وضعیت پرداخت «Cleared» شود ([LUH – Re-registration](https://www.uni-hannover.de/en/studium/im-studium/organising-your-studies/rueckmeldung)).
 6.  **عکس** را پیش از ثبت‌نام در [photo.idm.uni-hannover.de](https://photo.idm.uni-hannover.de/en/students/) بارگذاری کنید. LeibnizCard از نیمه سپتامبر (ترم زمستان) یا مارس (ترم تابستان) با پست می‌رسد، همراه با LUH-ID و رمز اولیه ([LUH Study Checklist](https://www.uni-hannover.de/en/studium/im-studium/start-ins-studium/study-checklist)).
 7.  کارت ترم اول از پیش معتبر است؛ از ترم دوم باید آن را در دستگاه‌های اعتبارسنجی **دوباره معتبر** کنید ([LUH Study Checklist](https://www.uni-hannover.de/en/studium/im-studium/start-ins-studium/study-checklist)).
@@ -42,11 +42,11 @@
 
 ## ۴. مدارک و هزینه‌ها
 
-**هزینه ترم زمستان ۲۰۲۶/۲۷: ۴۵۳٫۱۶ یورو** ([LUH – Re-registration](https://www.uni-hannover.de/en/studium/im-studium/organising-your-studies/rueckmeldung))
+**هزینه ترم تابستان ۲۰۲۷: ۴۷۸٫۱۶ یورو** (زمستان ۲۰۲۶/۲۷: ۴۵۳٫۱۶ یورو) ([LUH – Re-registration](https://www.uni-hannover.de/en/studium/im-studium/organising-your-studies/rueckmeldung))
 
 | جزء                                        | مبلغ (یورو) |
 |--------------------------------------------|-------------|
-| Studentenwerk                              | ۱۳۰٫۰۰      |
+| Studentenwerk                              | ۱۵۵٫۰۰      |
 | Deutschlandsemesterticket                  | ۲۲۶٫۸۰      |
 | انجمن عمومی دانشجویان (Studierendenschaft) | ۱۵٫۸۰       |
 | کارگاه دوچرخه                              | ۱٫۱۱        |
@@ -57,7 +57,7 @@
 
 | مورد | الزامی / احتمالی | توضیح | منبع |
 |----|----|----|----|
-| هزینه ترم | الزامی | در هر ترم؛ مهلت تمدید ثبت‌نام برای زمستان ۲۰۲۶/۲۷: ۱۸ ژوئیه ۲۰۲۶ | [LUH](https://www.uni-hannover.de/en/studium/im-studium/organising-your-studies/rueckmeldung) |
+| هزینه ترم | الزامی | در هر ترم؛ مهلت تمدید ثبت‌نام برای تابستان ۲۰۲۷: **۳۰ ژانویه ۲۰۲۷**؛ برای زمستان ۲۰۲۷/۲۸: ۲۴ ژوئیه ۲۰۲۷ | [LUH](https://www.uni-hannover.de/en/studium/im-studium/organising-your-studies/rueckmeldung) |
 | عکس برای کارت | الزامی | پیش از ثبت‌نام | [LUH](https://www.uni-hannover.de/en/studium/im-studium/start-ins-studium/study-checklist) |
 | شهریه تحصیل طولانی‌مدت (Langzeitstudiengebühr) | احتمالی | ۵۰۰ یورو در ترم، وقتی «اعتبار تحصیلی» (Studienguthaben) تمام شود: کارشناسی معمولاً پس از ۱۲ ترم و کارشناسی ارشد پیوسته معمولاً پس از ۱۶ ترم. ترم‌های مرخصی، نگهداری فرزند زیر ۱۴ سال و مراقبت از خویشاوند حساب نمی‌شوند؛ تحصیل پاره‌وقت ۲۵۰ یورو. برای ارشد با مدرک کارشناسی خارجی محاسبه متفاوت است. | [LUH – Studienkosten](https://www.uni-hannover.de/studium/finanzierung-foerderung/studienkosten) |
 
@@ -74,7 +74,7 @@
 
 | \# | منبع | ناشر | تاریخ دسترسی | نتیجه بررسی |
 |----|----|----|----|----|
-| ۱ | [Re-registration (Rückmeldung)](https://www.uni-hannover.de/en/studium/im-studium/organising-your-studies/rueckmeldung) | دانشگاه لایبنیتس هانوفر | 2026-12-21 | ✅ باز شد |
+| ۱ | [Re-registration (Rückmeldung)](https://www.uni-hannover.de/en/studium/im-studium/organising-your-studies/rueckmeldung) | دانشگاه لایبنیتس هانوفر | 2026-12-29 | ✅ باز شد |
 | ۲ | [LUH Study Checklist](https://www.uni-hannover.de/en/studium/im-studium/start-ins-studium/study-checklist) | دانشگاه لایبنیتس هانوفر | 2026-12-21 | ✅ باز شد |
 | ۳ | [photo.idm.uni-hannover.de](https://photo.idm.uni-hannover.de/en/students/) | دانشگاه لایبنیتس هانوفر | 2026-12-21 | ✅ باز شد |
 | ۴ | [پرتال QIS](https://qis.verwaltung.uni-hannover.de/) | دانشگاه لایبنیتس هانوفر | 2026-12-21 | ✅ باز شد |
@@ -82,7 +82,7 @@
 | ۶ | [LUH – Studienkosten](https://www.uni-hannover.de/studium/finanzierung-foerderung/studienkosten) | دانشگاه لایبنیتس هانوفر | 2026-12-21 | ✅ باز شد |
 | ۷ | [ServiceCenter](https://www.uni-hannover.de/en/studium/beratung-hilfe/servicecenter) | دانشگاه لایبنیتس هانوفر | 2026-12-21 | ✅ باز شد |
 | ۸ | [LeibnizCard](https://www.uni-hannover.de/en/studium/im-studium/organising-your-studies/leibnizcard) | دانشگاه لایبنیتس هانوفر | 2026-12-21 | ✅ باز شد |
-| ۹ | [Semester dates](https://www.uni-hannover.de/en/studium/semestertermine) | دانشگاه لایبنیتس هانوفر | 2026-12-21 | ✅ باز شد |
+| ۹ | [Semester dates](https://www.uni-hannover.de/en/studium/semestertermine) | دانشگاه لایبنیتس هانوفر | 2026-12-29 | ✅ باز شد |
 
 ## ۷. تجربه دانشجویان (غیررسمی)
 

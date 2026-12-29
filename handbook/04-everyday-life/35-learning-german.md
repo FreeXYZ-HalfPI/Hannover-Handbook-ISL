@@ -6,7 +6,7 @@
 >
 > **قوانین، مبالغ، مهلت‌ها و روندهای اداری ممکن است هر زمان و بدون اطلاع قبلی تغییر کنند.** انجمن دانشجویان ایرانی دانشگاه لایبنیتس هانوفر (ISL) و نویسندگان این کتابچه **هیچ مسئولیتی** در قبال درستی، کامل بودن یا به‌روز بودن مطالب و پیامد استفاده از آن‌ها ندارند. پیش از هر اقدام، اطلاعات را از نهاد رسمی مسئول بپرسید؛ ملاک نهایی همیشه همان نهاد است.
 >
-> ### 🗓️ آخرین به‌روزرسانی این صفحه: ⁦2026-11-15⁩
+> ### 🗓️ آخرین به‌روزرسانی این صفحه: ⁦2026-12-29⁩
 >
 > از تغییرات بعدی باخبر شوید: [فهرست تغییرات (CHANGELOG)](../../CHANGELOG.md) · در GitHub روی **Watch** بزنید · [کانال تلگرام ISL](https://t.me/hannover_iranian_students)
 >
@@ -16,7 +16,7 @@
 <!-- disclaimer:end -->
 
 > [!TIP]
-> **تاریخ آخرین بررسی:** 2026-11-15 · **بخش:** [بخش ۴ — زندگی روزمره در هانوفر](README.md) · **تاریخ دسترسی به منابع:** 2026-12-21 · **راهنما:** ⚠️ = نیازمند تأیید یا تکمیل؛ ℹ️ = نکته
+> **تاریخ آخرین بررسی:** 2026-12-29 · **بخش:** [بخش ۴ — زندگی روزمره در هانوفر](README.md) · **تاریخ دسترسی به منابع:** 2026-12-21 · **راهنما:** ⚠️ = نیازمند تأیید یا تکمیل؛ ℹ️ = نکته
 
 ## ۱. هدف
 
@@ -39,8 +39,8 @@
 ### کافه زبان (Sprachcafé)
 
 8.  **کافه زبان چیست؟** جایی رایگان و بی‌تکلف که آدم‌ها با سطح‌های مختلف دور یک میز می‌نشینند و به آلمانی حرف می‌زنند؛ کلاس و آزمون نیست. بهترین تمرین برای بیرون آمدن از «منطقه امن»، صحبت با آلمانی‌زبان‌ها و پیدا کردن آشنا در شهر است. چند نمونه در هانوفر (زمان‌ها برای ترم زمستانی ۲۰۲۶):
-    - **Offenes Sprachcafé — Stadtteilzentrum KroKuS** (Thie 6, 30539 Hannover): چهارشنبه‌ها ۱۵:۳۰ تا ۱۷:۰۰، همه سطح‌ها از A1 تا C2، رایگان و بدون ثبت‌نام؛ در تعطیلات رسمی و تعطیلات مدارس برگزار نمی‌شود ([hannover.de – Offenes Sprachcafé](https://www.hannover.de/Kultur-Freizeit/Freizeit-Sport/Freizeiteinrichtungen/Freizeitheime-Stadtteilzentren/Stadtteilzentrum-KroKuS/Erwachsene-Familie/Kurse-und-st%C3%A4ndige-Angebote/Offenes-Sprachcaf%C3%A9)).
-    - **Sprachcafé DaF — Freizeitheim Vahrenwald** (Vahrenwalder Straße 92, 30165 Hannover): چهارشنبه‌ها ۱۷:۰۰ تا ۱۹:۰۰ برای همه سطح‌ها (تا ۱۶ دسامبر ۲۰۲۶)، به‌علاوه گروه‌های صبح برای مبتدی و پیشرفته؛ ورود آزاد، ثبت‌نام با Stadtteilkultur-Vahrenwald@Hannover-Stadt.de یا ‎0511 168-40609 ([hannover.de – Sprachcafé Vahrenwald](https://www.hannover.de/Kultur-Freizeit/Freizeit-Sport/Freizeiteinrichtungen/Freizeitheime-Stadtteilzentren/Freizeitheim-Vahrenwald/Angebote/Offene-Gruppen/Sprachcafe-DaF-alle-Level-%7C-English-Translation)).
+    - **Offenes Sprachcafé — Stadtteilzentrum KroKuS** (Thie 6, 30539 Hannover): چهارشنبه‌ها ۱۵:۳۰ تا ۱۷:۰۰، همه سطح‌ها از A1 تا C2، رایگان و بدون ثبت‌نام؛ در تعطیلات رسمی و تعطیلات مدارس برگزار نمی‌شود ([hannover.de – Offenes Sprachcafé](https://www.hannover.de/Kultur-Freizeit/Freizeit-Sport/Freizeiteinrichtungen/Freizeitheime-Stadtteilzentren/Stadtteilzentrum-KroKuS)).
+    - **Sprachcafé DaF — Freizeitheim Vahrenwald** (Vahrenwalder Straße 92, 30165 Hannover): چهارشنبه‌ها ۱۷:۰۰ تا ۱۹:۰۰ برای همه سطح‌ها (برنامه ۲۰۲۶ در ۱۶ دسامبر تمام شد؛ ⚠️ زمان‌های ۲۰۲۷ را از مرکز بپرسید)، به‌علاوه گروه‌های صبح برای مبتدی و پیشرفته؛ ورود آزاد، ثبت‌نام با Stadtteilkultur-Vahrenwald@Hannover-Stadt.de یا ‎0511 168-40609 ([hannover.de – Sprachcafé Vahrenwald](https://www.hannover.de/Kultur-Freizeit/Freizeit-Sport/Freizeiteinrichtungen/Freizeitheime-Stadtteilzentren/Freizeitheim-Vahrenwald/Begegnungen-Offene-Gruppen)).
     - **Gesprächskreis Deutsch — کتابخانه مرکزی شهر** (Hildesheimer Straße 12, 30169 Hannover): سه‌شنبه‌ها ۱۵:۰۰ تا ۱۶:۳۰؛ سطح B1 پیشنهاد می‌شود؛ برای جای ثابت تا یکشنبه پیش از جلسه به gespraechskreis@bibliotheksfreunde-hannover.de ایمیل بزنید ([hannover.de – Gesprächskreis Deutsch](https://www.hannover.de/Leben-in-der-Region-Hannover/Bildung/Bibliotheken-Archive/Stadtbibliothek-Hannover/Veranstaltungen/Gespr%C3%A4chskreis-Deutsch-f%C3%BCr-Migrantinnen-und-Migranten)).
     - **کافه‌های زبان دیگر:** بیشتر خانه‌های محله (Freizeitheime و Stadtteilzentren) گروه‌های زبان و گفت‌وگو دارند ([hannover.de – Freizeitheime und Stadtteilzentren](https://www.hannover.de/Kultur-Freizeit/Freizeit-Sport/Freizeiteinrichtungen/Freizeitheime-Stadtteilzentren)). در [تقویم رویدادهای شهر](https://www.hannover.de/Veranstaltungskalender) عبارت «Sprachcafé» را جست‌وجو کنید.
 
@@ -65,7 +65,7 @@
 |----|----|----|----|
 | مدرک زبان (B1، C1 یا DSH) | احتمالی | بسته به رشته و نامه پذیرش | [LUH](https://www.uni-hannover.de/studium/vor-dem-studium/bewerbung-zulassung/voraussetzungen-zum-studium/sprachnachweise) |
 | شهریه دوره LLC | احتمالی | طبق آیین‌نامه هزینه‌های LLC | [LLC](https://www.llc.uni-hannover.de/en/leibniz-language-centre/guidelines-for-courses-and-fee-regulation) |
-| کافه زبان (Sprachcafé) | — | رایگان؛ برخی گروه‌ها ثبت‌نام می‌خواهند | [hannover.de](https://www.hannover.de/Kultur-Freizeit/Freizeit-Sport/Freizeiteinrichtungen/Freizeitheime-Stadtteilzentren/Stadtteilzentrum-KroKuS/Erwachsene-Familie/Kurse-und-st%C3%A4ndige-Angebote/Offenes-Sprachcaf%C3%A9) |
+| کافه زبان (Sprachcafé) | — | رایگان؛ برخی گروه‌ها ثبت‌نام می‌خواهند | [hannover.de](https://www.hannover.de/Kultur-Freizeit/Freizeit-Sport/Freizeiteinrichtungen/Freizeitheime-Stadtteilzentren/Stadtteilzentrum-KroKuS) |
 | شهریه دوره VHS | احتمالی | ⚠️ در منابع بررسی‌شده نیامده است؛ در سایت VHS ببینید. | [vhs-hannover.de](https://www.vhs-hannover.de/) |
 
 ## ۵. نهاد مسئول
@@ -92,8 +92,8 @@
 | ۱۰ | [VHS Hannover – Deutschkurse](https://www.vhs-hannover.de/vhs-programm/deutsch-integration/deutschkurse) | Volkshochschule Hannover | 2026-11-15 | ⚠️ خطای سرور (HTTP 504) در تاریخ بررسی؛ سایت VHS در دسترس نبود، بعداً دوباره بررسی شود |
 | ۱۱ | [VHS Hannover – Deutschberatung](https://www.vhs-hannover.de/vhs-programm/deutsch-integration/deutschberatung-1) | Volkshochschule Hannover | 2026-11-15 | ⚠️ خطای سرور (HTTP 504) در تاریخ بررسی؛ سایت VHS در دسترس نبود، بعداً دوباره بررسی شود |
 | ۱۲ | [Linksammlung Online-Sprachlernangebote Deutsch (PDF)](https://www.arbeitsagentur.de/vor-ort/datei/linksammlung-online-sprachlernangebote-deutsch_ba232254.pdf) | Bundesagentur für Arbeit | 2026-12-21 | ✅ باز شد |
-| ۱۳ | [Offenes Sprachcafé – KroKuS](https://www.hannover.de/Kultur-Freizeit/Freizeit-Sport/Freizeiteinrichtungen/Freizeitheime-Stadtteilzentren/Stadtteilzentrum-KroKuS/Erwachsene-Familie/Kurse-und-st%C3%A4ndige-Angebote/Offenes-Sprachcaf%C3%A9) | شهر هانوفر | 2026-12-21 | ✅ باز شد |
-| ۱۴ | [Sprachcafé DaF – Freizeitheim Vahrenwald](https://www.hannover.de/Kultur-Freizeit/Freizeit-Sport/Freizeiteinrichtungen/Freizeitheime-Stadtteilzentren/Freizeitheim-Vahrenwald/Angebote/Offene-Gruppen/Sprachcafe-DaF-alle-Level-%7C-English-Translation) | شهر هانوفر | 2026-12-21 | ✅ باز شد |
+| ۱۳ | [Stadtteilzentrum KroKuS](https://www.hannover.de/Kultur-Freizeit/Freizeit-Sport/Freizeiteinrichtungen/Freizeitheime-Stadtteilzentren/Stadtteilzentrum-KroKuS) | شهر هانوفر | 2026-12-29 | ✅ باز شد (صفحه مرکز؛ صفحه قبلی کافه زبان حالا ورود با رمز می‌خواهد) |
+| ۱۴ | [Freizeitheim Vahrenwald – Offene Gruppen](https://www.hannover.de/Kultur-Freizeit/Freizeit-Sport/Freizeiteinrichtungen/Freizeitheime-Stadtteilzentren/Freizeitheim-Vahrenwald/Begegnungen-Offene-Gruppen) | شهر هانوفر | 2026-12-29 | ✅ باز شد (صفحه مرکز؛ صفحه قبلی کافه زبان حالا ورود با رمز می‌خواهد) |
 | ۱۵ | [Gesprächskreis Deutsch – Stadtbibliothek](https://www.hannover.de/Leben-in-der-Region-Hannover/Bildung/Bibliotheken-Archive/Stadtbibliothek-Hannover/Veranstaltungen/Gespr%C3%A4chskreis-Deutsch-f%C3%BCr-Migrantinnen-und-Migranten) | شهر هانوفر | 2026-12-21 | ✅ باز شد |
 | ۱۶ | [Freizeitheime und Stadtteilzentren](https://www.hannover.de/Kultur-Freizeit/Freizeit-Sport/Freizeiteinrichtungen/Freizeitheime-Stadtteilzentren) | شهر هانوفر | 2026-12-21 | ✅ باز شد |
 | ۱۷ | [Veranstaltungskalender](https://www.hannover.de/Veranstaltungskalender) | شهر هانوفر | 2026-12-21 | ✅ باز شد |

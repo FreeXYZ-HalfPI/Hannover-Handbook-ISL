@@ -6,7 +6,7 @@
 >
 > **قوانین، مبالغ، مهلت‌ها و روندهای اداری ممکن است هر زمان و بدون اطلاع قبلی تغییر کنند.** انجمن دانشجویان ایرانی دانشگاه لایبنیتس هانوفر (ISL) و نویسندگان این کتابچه **هیچ مسئولیتی** در قبال درستی، کامل بودن یا به‌روز بودن مطالب و پیامد استفاده از آن‌ها ندارند. پیش از هر اقدام، اطلاعات را از نهاد رسمی مسئول بپرسید؛ ملاک نهایی همیشه همان نهاد است.
 >
-> ### 🗓️ آخرین به‌روزرسانی این صفحه: ⁦2026-10-25⁩
+> ### 🗓️ آخرین به‌روزرسانی این صفحه: ⁦2026-12-29⁩
 >
 > از تغییرات بعدی باخبر شوید: [فهرست تغییرات (CHANGELOG)](../../CHANGELOG.md) · در GitHub روی **Watch** بزنید · [کانال تلگرام ISL](https://t.me/hannover_iranian_students)
 >
@@ -21,7 +21,7 @@
 <!-- disclaimer:end -->
 
 > [!TIP]
-> **تاریخ آخرین بررسی:** 2026-10-25 · **بخش:** [بخش ۱ — ورود به هانوفر و کارهای اولیه](README.md) · **تاریخ دسترسی به منابع:** 2026-12-21 · **راهنما:** ⚠️ = نیازمند تأیید یا تکمیل؛ ℹ️ = نکته
+> **تاریخ آخرین بررسی:** 2026-12-29 · **بخش:** [بخش ۱ — ورود به هانوفر و کارهای اولیه](README.md) · **تاریخ دسترسی به منابع:** 2026-12-21 · **راهنما:** ⚠️ = نیازمند تأیید یا تکمیل؛ ℹ️ = نکته
 
 ## ۱. هدف
 
@@ -32,7 +32,7 @@
 - **همه** دانشجویان.
 - **دانشجویان اروپایی:** تا ۳۶۰ روز با کارت بیمه اروپایی (EHIC)؛ برای اقامت طولانی‌تر بیمه آلمانی توصیه می‌شود ([LUH – Entry and Residence](https://www.uni-hannover.de/en/universitaet/internationales/wege-nach-hannover/einreise-aufenthalt)).
 - **دانشجویان غیراروپایی:** باید برای کل مدت اقامت بیمه داشته باشند؛ دانشجویان تمام‌وقتِ ثبت‌نام‌شده می‌توانند بیمه دولتی با نرخ دانشجویی بگیرند ([LUH – Entry and Residence](https://www.uni-hannover.de/en/universitaet/internationales/wege-nach-hannover/einreise-aufenthalt)).
-- بیمه دولتی دانشجویی اصولاً تا پایان ۳۰ سالگی ارائه می‌شود ([gesetzlichekrankenkassen.de](https://www.gesetzlichekrankenkassen.de/kassenbeitraege/studenten) — منبع غیررسمی).
+- بیمه دولتی دانشجویی اصولاً تا پایان ترمی ارائه می‌شود که در آن ۳۰ ساله می‌شوید ([§ 190 Abs. 9 SGB V](https://www.gesetze-im-internet.de/sgb_5/__190.html)).
 
 ## ۳. مراحل انجام کار
 
@@ -41,7 +41,7 @@
 3.  اگر بیمه خصوصی دارید، باید شرایط بندهای ۱ تا ۳ ماده ۱۱ کتاب پنجم قانون تأمین اجتماعی (SGB V) را داشته باشد ([LUH – Entry and Residence](https://www.uni-hannover.de/en/universitaet/internationales/wege-nach-hannover/einreise-aufenthalt)).
 4.  دانشجویان ثبت‌نام‌شده به‌طور خودکار **بیمه حوادث دولتی** دارند ([LUH – Entry and Residence](https://www.uni-hannover.de/en/universitaet/internationales/wege-nach-hannover/einreise-aufenthalt)).
 5.  پس از عضویت، کارت بیمه را همیشه همراه داشته باشید و در مطب و داروخانه نشان دهید. ← [۳۳. پزشک، داروخانه و خدمات درمانی](../04-everyday-life/33-doctor-pharmacy.md)
-6.  **پس از ۳۰ سالگی:** بیمه اجباری دانشجویی **حداکثر تا پایان ۳۰ سالگی** است؛ فقط اگر نوع تحصیل یا شرایط خانوادگی یا شخصی دلیل موجهی باشد، بیشتر ادامه پیدا می‌کند ([§ 5 Abs. 1 Nr. 9 SGB V](https://www.gesetze-im-internet.de/sgb_5/__5.html)). چند ماه پیش از تولد ۳۰ سالگی از صندوق بیمه بپرسید پس از آن چه گزینه‌ای دارید و چقدر باید بپردازید. این پرسش در تجربه دانشجویی بارها تکرار شده است.
+6.  **پس از ۳۰ سالگی:** بیمه اجباری دانشجویی **با پایان ترمی تمام می‌شود که در آن ۳۰ ساله می‌شوید**، نه در روز تولد ([§ 190 Abs. 9 SGB V](https://www.gesetze-im-internet.de/sgb_5/__190.html))؛ فقط اگر نوع تحصیل یا شرایط خانوادگی یا شخصی دلیل موجهی باشد، بیشتر ادامه پیدا می‌کند ([§ 5 Abs. 1 Nr. 9 SGB V](https://www.gesetze-im-internet.de/sgb_5/__5.html)). چند ماه پیش از تولد ۳۰ سالگی از صندوق بیمه بپرسید پس از آن چه گزینه‌ای دارید و چقدر باید بپردازید. این پرسش در تجربه دانشجویی بارها تکرار شده است.
 7.  **بیمه خصوصی ارزان را با دقت بخوانید:** پیش از امضا ببینید سقف پوشش دندان، فرانشیز (سهم شما) و پوشش درمان‌های غیرفوری چیست. ← [۳۳. پزشک، داروخانه و خدمات درمانی](../04-everyday-life/33-doctor-pharmacy.md)
 
 ## ۴. مدارک و هزینه‌ها
@@ -49,10 +49,10 @@
 | مورد | الزامی / احتمالی | توضیح | منبع |
 |----|----|----|----|
 | M10-Meldung | الزامی | صندوق بیمه مستقیماً به دانشگاه می‌فرستد | [Studentenwerk](https://www.studentenwerk-hannover.de/en/international-students/first-steps-in-germany) |
-| حق بیمه پایه ۲۰۲۶ | الزامی | ۸۷٫۳۸ یورو در ماه | [TK](https://www.tk.de/vertriebspartner/faq/beitragsuebersicht/studenten-und-fachschueler/was-muessen-studierende-beachten-2065514) |
+| حق بیمه پایه ۲۰۲۶/۲۷ | الزامی | ۸۷٫۳۸ یورو در ماه | [TK](https://www.tk.de/vertriebspartner/faq/beitragsuebersicht/studenten-und-fachschueler/was-muessen-studierende-beachten-2065514) |
 | حق بیمه تکمیلی (Zusatzbeitrag) | الزامی | برای هر صندوق متفاوت است؛ مثلاً TK ۲۳ یورو | [TK](https://www.tk.de/vertriebspartner/faq/beitragsuebersicht/studenten-und-fachschueler/was-muessen-studierende-beachten-2065514) |
-| بیمه مراقبت (Pflegeversicherung) | الزامی | زیر ۲۳ سال و بدون فرزند ۳۰٫۷۸ یورو؛ ۲۳ سال و بالاتر و بدون فرزند ۳۵٫۹۱ یورو | [AOK](https://www.aok.de/pp/rechengroessen/kostenueberblick-studentischen-krankenversicherung/) |
-| جمع تقریبی ماهانه | — | حدود ۱۴۶ تا ۱۵۱ یورو (نمونه BARMER) | [BARMER](https://www.barmer.de/unsere-leistungen/beitraege-tarife/krankenversicherung-studierende) |
+| بیمه مراقبت (Pflegeversicherung) | الزامی | زیر ۲۳ سال و بدون فرزند ۳۰٫۷۸ یورو؛ ۲۳ سال و بالاتر و بدون فرزند ۳۵٫۹۱ یورو در ۲۰۲۶ و ۳۸٫۴۸ یورو از ۱ ژانویه ۲۰۲۷ (محاسبه‌شده از جمع TK در ردیف بعد) | [AOK](https://www.aok.de/pp/rechengroessen/kostenueberblick-studentischen-krankenversicherung/) |
+| جمع تقریبی ماهانه | — | از ۱ ژانویه ۲۰۲۷، نمونه TK: ۱۴۱٫۱۶ یورو (زیر ۲۳ سال، یا با یک فرزند)، ۱۴۸٫۸۶ یورو (۲۳ سال و بالاتر و بدون فرزند). BARMER در ۲۰۲۶: حدود ۱۴۶ تا ۱۵۱ یورو؛ ⚠️ مبلغ ۲۰۲۷ را از خودش بپرسید | [TK](https://www.tk.de/techniker/versicherung/gut-versichert-in-jeder-lebenslage/versichert-als-studierende/beitrag-studierende-2131472)، [BARMER](https://www.barmer.de/unsere-leistungen/beitraege-tarife/krankenversicherung-studierende) |
 | بیمه مسافرتی یا خصوصی پیش از ثبت‌نام | احتمالی | برای دانشجویان غیراروپایی | [LUH](https://www.uni-hannover.de/en/universitaet/internationales/wege-nach-hannover/einreise-aufenthalt) |
 
 ## ۵. نهاد مسئول
@@ -69,14 +69,14 @@
 |----|----|----|----|----|
 | ۱ | [Studentenwerk Hannover](https://www.studentenwerk-hannover.de/en/international-students/first-steps-in-germany) | Studentenwerk Hannover | 2026-12-21 | ✅ باز شد |
 | ۲ | [LUH – Entry and Residence](https://www.uni-hannover.de/en/universitaet/internationales/wege-nach-hannover/einreise-aufenthalt) | دانشگاه لایبنیتس هانوفر | 2026-12-21 | ✅ باز شد |
-| ۳ | [gesetzlichekrankenkassen.de](https://www.gesetzlichekrankenkassen.de/kassenbeitraege/studenten) | gesetzlichekrankenkassen.de | 2026-12-21 | ✅ باز شد |
+| ۳ | [§ 190 Abs. 9 SGB V](https://www.gesetze-im-internet.de/sgb_5/__190.html) | متن قانون – وزارت دادگستری فدرال | 2026-12-29 | ✅ باز شد |
 | ۴ | [LUH – Einschreibung](https://www.uni-hannover.de/studium/vor-dem-studium/bewerbung-zulassung/nach-der-bewerbung/einschreibung) | دانشگاه لایبنیتس هانوفر | 2026-12-21 | ✅ باز شد |
 | ۵ | [TK](https://www.tk.de/vertriebspartner/faq/beitragsuebersicht/studenten-und-fachschueler/was-muessen-studierende-beachten-2065514) | TK (صندوق بیمه) | 2026-12-21 | ✅ باز شد |
 | ۶ | [AOK](https://www.aok.de/pp/rechengroessen/kostenueberblick-studentischen-krankenversicherung/) | AOK (صندوق بیمه) | 2026-12-21 | ✅ باز شد |
 | ۷ | [BARMER](https://www.barmer.de/unsere-leistungen/beitraege-tarife/krankenversicherung-studierende) | BARMER (صندوق بیمه) | 2026-12-21 | ✅ باز شد |
 | ۸ | [صفحه مشاوره](https://www.studentenwerk-hannover.de/geld/alles-zum-bafoeg/bafoeg-faq) | Studentenwerk Hannover | 2026-12-21 | ✅ باز شد |
 | ۹ | [Krankenversicherung – LUH](https://www.uni-hannover.de/studium/im-studium/studienorganisation/krankenversicherung) | دانشگاه لایبنیتس هانوفر | 2026-12-21 | ✅ باز شد |
-| ۱۰ | [Beitrag Studierende](https://www.tk.de/techniker/versicherung/gut-versichert-in-jeder-lebenslage/versichert-als-studierende/beitrag-studierende-2131472) | TK (صندوق بیمه) | 2026-12-21 | ✅ باز شد |
+| ۱۰ | [Beitrag Studierende](https://www.tk.de/techniker/versicherung/gut-versichert-in-jeder-lebenslage/versichert-als-studierende/beitrag-studierende-2131472) | TK (صندوق بیمه) | 2026-12-29 | ✅ باز شد |
 | ۱۱ | [Health insurance](https://www.euraxess.de/germany/information-assistance/social-security-and-optional-insurances/health-insurance) | euraxess.de | 2026-12-21 | ✅ باز شد |
 | ۱۲ | [§ 5 SGB V](https://www.gesetze-im-internet.de/sgb_5/__5.html) | متن قانون – وزارت دادگستری فدرال | 2026-12-21 | ✅ باز شد |
 
